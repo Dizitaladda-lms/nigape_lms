@@ -34,6 +34,14 @@ export default async function AdminBlogPage() {
             <p>Manage articles and publication status.</p>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
+            <a
+              href="/sitemap.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--ghost"
+            >
+              View sitemap.xml
+            </a>
             <ExportBlogsButton />
             <ImportBlogsButton />
             <Link href="/admin/blog/create" className="btn btn--primary">
@@ -78,7 +86,17 @@ export default async function AdminBlogPage() {
                       >
                         {blog.title}
                       </Link>
-                      <span className="admin-table__meta">/blog/{blog.slug}</span>
+                      <span className="admin-table__meta">
+                        <a
+                          href={`/blog/${blog.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "inherit", textDecoration: "underline" }}
+                        >
+                          /blog/{blog.slug}
+                        </a>
+                        {blog.published ? " • In sitemap.xml" : " • Not in sitemap (Draft)"}
+                      </span>
                     </td>
                     <td>{blog.published ? "Published" : "Draft"}</td>
                     <td>{new Date(blog.updatedAt).toLocaleDateString("en-IN")}</td>

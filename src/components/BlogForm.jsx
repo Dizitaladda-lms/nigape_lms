@@ -213,6 +213,15 @@ const BlogForm = ({ initialData = null, mode = "create" }) => {
           <span>{wordCount} words</span>
           <span>{readTime} min read</span>
           <span>{tagCount} tags</span>
+          <a
+            href="/sitemap.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--ghost"
+            style={{ padding: "0.3rem 0.7rem", fontSize: "0.82rem" }}
+          >
+            View sitemap.xml
+          </a>
         </div>
       </header>
 
@@ -280,7 +289,13 @@ const BlogForm = ({ initialData = null, mode = "create" }) => {
           <small id={slugHelpId}>Auto-generated from title. You can edit it before publishing.</small>
         </label>
 
-        <p className="slug-preview">Final URL: /blog/{normalizedSlug || "your-post-slug"}</p>
+        <p className="slug-preview">
+          Final URL: /blog/{normalizedSlug || "your-post-slug"}
+          {" • "}
+          {formValues.published
+            ? "Auto-updates in sitemap.xml on save"
+            : "Draft (excluded from sitemap.xml until published)"}
+        </p>
 
         <label className="editor-label">
           <span>Content *</span>

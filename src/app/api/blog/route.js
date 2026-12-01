@@ -72,6 +72,9 @@ export async function POST(request) {
     invalidateBlogCache();
     revalidatePath("/blog");
     revalidatePath(`/blog/${blog.slug}`);
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/sitemap");
+    revalidatePath("/sitemap.html");
     return NextResponse.json({ data: blog }, { status: 201 });
   } catch (error) {
     console.error("POST /api/blog failed:", error);

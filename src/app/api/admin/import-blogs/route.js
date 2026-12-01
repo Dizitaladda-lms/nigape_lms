@@ -57,6 +57,9 @@ export async function POST(request) {
 
   invalidateBlogCache();
   revalidatePath("/blog");
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/sitemap");
+  revalidatePath("/sitemap.html");
 
   return NextResponse.json({
     message: "Blog import completed.",

@@ -35,6 +35,9 @@ export async function PUT(request, { params }) {
     invalidateBlogCache();
     revalidatePath("/blog");
     revalidatePath(`/blog/${blog.slug}`);
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/sitemap");
+    revalidatePath("/sitemap.html");
     return NextResponse.json({ data: blog });
   } catch (error) {
     if (error?.code === "P2025") {
@@ -65,6 +68,9 @@ export async function DELETE(request, { params }) {
     if (deleted?.slug) {
       revalidatePath(`/blog/${deleted.slug}`);
     }
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/sitemap");
+    revalidatePath("/sitemap.html");
     return NextResponse.json({ ok: true });
   } catch (error) {
     if (error?.code === "P2025") {
