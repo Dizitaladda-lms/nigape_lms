@@ -32,16 +32,45 @@ export async function POST(request) {
   }
 
   try {
-    const body = new FormData();
-    body.append("image", file, file.name);
+    const base64Image = Buffer.from(await file.arrayBuffer()).toString("base64");
+    const body = new URLSearchParams();
+    body.set("image", base64Image);
+    if (file.name) {
+      body.set("name", file.name.replace(/\.[^.]+$/, ""));
+    }
+
     const response = await fetch(
       `https://api.imgbb.com/1/upload?key=${encodeURIComponent(apiKey)}`,
-      { method: "POST", body }
+      {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body,
+      }
     );
-    const result = await response.json();
+
+    const rawText = await response.text();
+    let result = null;
+    try {
+      result = JSON.parse(rawText);
+    } catch {
+      console.error(
+        `ImgBB returned non-JSON response (HTTP ${response.status}):`,
+        rawText.slice(0, 300)
+      );
+      return NextResponse.json(
+        { error: `Image host returned an invalid response (HTTP ${response.status}).` },
+        { status: 502 }
+      );
+    }
+
     if (!response.ok || !result?.success || !result?.data?.url) {
       console.error("ImgBB upload failed:", result?.error || response.status);
-      return NextResponse.json({ error: "Image upload failed." }, { status: 502 });
+      return NextResponse.json(
+        { error: result?.error?.message || "Image upload failed." },
+        { status: 502 }
+      );
     }
     return NextResponse.json({ url: result.data.url });
   } catch (error) {
