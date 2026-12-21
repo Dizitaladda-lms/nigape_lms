@@ -16,63 +16,50 @@ const InstagramIcon = () => (
 export default function Footer() {
   return (
     <>
-      <footer className="relative w-full md:pb-0 pb-28 bg-black border-t border-[#FF40EB]/20 overflow-hidden">
+      <footer className="relative w-full md:pb-0 pb-28 bg-gradient-to-b from-[#f8f5ff] to-[#efe8ff] text-[#14122b] border-t border-purple-200/80 overflow-hidden">
 
-        <div className="absolute inset-0 bg-top-glow pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-8 md:py-16 relative z-10">
 
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-2 md:py-16 relative z-10">
-
-          {/*
-            Mobile  < 640px  : 1 col  — sab ek ke neeche ek
-            Tablet  640-1023 : 2 col  — brand + programs | community + legal
-            Desktop > 1024px : 4 col  — sab ek line mein
-          */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 items-start">
 
             {/* ── Brand ── */}
-            {/* Mobile: full width | Tablet: full width top | Desktop: col 1 */}
             <div className="col-span-1 sm:col-span-2 lg:col-span-1 flex flex-col gap-5">
             
               <img
                 src="/Nigapepic/nigape1.png"
                 alt="NIGAPE"
-                className="w-[110px] h-auto object-contain "
+                className="w-[110px] h-auto object-contain brightness-0 opacity-90"
               />
 
-              <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
+              <p className="text-[#4b4866] text-sm leading-relaxed max-w-sm">
                 India-first institute dedicated to Generative AI and Prompt Engineering outcomes.
               </p>
 
               {/* Social icons */}
               <div className="flex items-center gap-3">
                 <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-[#FF40EB]/10 border border-[#FF40EB]/30 flex items-center justify-center hover:bg-[#FF40EB]/20 hover:border-[#FF40EB] transition-all duration-300 group">
-                  <Twitter className="w-4 h-4 text-[#FF40EB] group-hover:scale-110 transition" />
+                  className="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
+                  <Twitter className="w-4 h-4 text-[#6d28d9] group-hover:scale-110 transition" />
                 </a>
                 <a href="https://www.linkedin.com/in/national-institute-genai-and-prompt-engineering-116711381/" target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-[#FF40EB]/10 border border-[#FF40EB]/30 flex items-center justify-center hover:bg-[#FF40EB]/20 hover:border-[#FF40EB] transition-all duration-300 group">
-                  <span className="text-[#FF40EB] group-hover:scale-110 transition"><LinkedInIcon /></span>
+                  className="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
+                  <span className="text-[#6d28d9] group-hover:scale-110 transition"><LinkedInIcon /></span>
                 </a>
                 <a href="https://www.instagram.com/nigape.official/" target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-[#FF40EB]/10 border border-[#FF40EB]/30 flex items-center justify-center hover:bg-[#FF40EB]/20 hover:border-[#FF40EB] transition-all duration-300 group">
-                  <span className="text-[#FF40EB] group-hover:scale-110 transition"><InstagramIcon /></span>
+                  className="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
+                  <span className="text-[#6d28d9] group-hover:scale-110 transition"><InstagramIcon /></span>
                 </a>
                 <a href="/contact-us"
-                  className="w-9 h-9 rounded-full bg-[#FF40EB]/10 border border-[#FF40EB]/30 flex items-center justify-center hover:bg-[#FF40EB]/20 hover:border-[#FF40EB] transition-all duration-300 group">
-                  <Globe className="w-4 h-4 text-[#FF40EB] group-hover:scale-110 transition" />
+                  className="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
+                  <Globe className="w-4 h-4 text-[#6d28d9] group-hover:scale-110 transition" />
                 </a>
               </div>
 
               {/* Contact */}
-              <div className="pt-4 border-t border-[#FF40EB]/20 flex  gap-2">
-                {/* <a href="mailto:info@nigape.com"
-                  className="flex items-center gap-2 text-gray-300 text-sm hover:text-[#FF40EB] transition">
-                  <span className="text-[#FF40EB]">✉</span>
-                  info@nigape.com
-                </a> */}
+              <div className="pt-4 border-t border-purple-200/80 flex gap-2">
                 <a href="tel:+917428114918"
-                  className="flex items-center gap-2 text-gray-300 text-sm hover:text-[#FF40EB] transition">
-                  <span className="text-[#FF40EB]">☎</span>
+                  className="flex items-center gap-2 text-[#1e1b4b] font-semibold text-sm hover:text-[#6d28d9] transition">
+                  <span className="text-[#6d28d9]">☎</span>
                   +91 74281 14918
                 </a>
               </div>
@@ -80,7 +67,7 @@ export default function Footer() {
 
             {/* ── Programs col 1 ── */}
             <div className="col-span-1 flex flex-col gap-4">
-              <h3 className="text-white font-semibold relative inline-block underline-pink pb-2">
+              <h3 className="text-[#14122b] font-bold relative inline-block pb-2 border-b-2 border-[#6d28d9]/30">
                 Programs
               </h3>
               <ul className="flex flex-col gap-3">
@@ -92,7 +79,7 @@ export default function Footer() {
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href}
-                      className="text-gray-400 hover:text-[#FF40EB] transition-all duration-300 hover:translate-x-1 inline-block text-sm">
+                      className="text-[#4b4866] hover:text-[#6d28d9] transition-all duration-300 hover:translate-x-1 inline-block text-sm">
                       {item.label}
                     </Link>
                   </li>
@@ -102,7 +89,7 @@ export default function Footer() {
 
             {/* ── Programs col 2 ── */}
             <div className="col-span-1 flex flex-col gap-4">
-              <h3 className="text-white font-semibold relative inline-block underline-pink pb-2">
+              <h3 className="text-[#14122b] font-bold relative inline-block pb-2 border-b-2 border-[#6d28d9]/30">
                 More Programs
               </h3>
               <ul className="flex flex-col gap-3">
@@ -114,7 +101,7 @@ export default function Footer() {
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href}
-                      className="text-gray-400 hover:text-[#FF40EB] transition-all duration-300 hover:translate-x-1 inline-block text-sm">
+                      className="text-[#4b4866] hover:text-[#6d28d9] transition-all duration-300 hover:translate-x-1 inline-block text-sm">
                       {item.label}
                     </Link>
                   </li>
@@ -123,9 +110,8 @@ export default function Footer() {
             </div>
 
             {/* ── Legal ── */}
-            {/* Mobile: full width | Tablet: left col | Desktop: col 4 */}
             <div className="col-span-1 flex flex-col gap-4">
-              <h3 className="text-white font-semibold relative inline-block underline-pink pb-2">
+              <h3 className="text-[#14122b] font-bold relative inline-block pb-2 border-b-2 border-[#6d28d9]/30">
                 Legal
               </h3>
               <ul className="flex flex-col gap-3">
@@ -141,14 +127,14 @@ export default function Footer() {
                     {item.href === "/sitemap.xml" ? (
                       <a
                         href={item.href}
-                        className="text-gray-400 hover:text-[#FF40EB] transition-all duration-300 hover:translate-x-1 inline-block text-sm"
+                        className="text-[#4b4866] hover:text-[#6d28d9] transition-all duration-300 hover:translate-x-1 inline-block text-sm"
                       >
                         {item.label}
                       </a>
                     ) : (
                       <Link
                         href={item.href}
-                        className="text-gray-400 hover:text-[#FF40EB] transition-all duration-300 hover:translate-x-1 inline-block text-sm"
+                        className="text-[#4b4866] hover:text-[#6d28d9] transition-all duration-300 hover:translate-x-1 inline-block text-sm"
                       >
                         {item.label}
                       </Link>
@@ -160,13 +146,13 @@ export default function Footer() {
 
           </div>
 
-          <div className="mt-12 pt-8 border-t border-[#FF40EB]/20">
+          <div className="mt-12 pt-8 border-t border-purple-200/80">
             <div className="mb-6 flex items-center justify-between gap-3">
-              <h3 className="text-white font-semibold text-lg">Visit Our Campus</h3>
-              <span className="text-xs uppercase tracking-[0.2em] text-[#FF40EB]">Location</span>
+              <h3 className="text-[#14122b] font-bold text-lg">Visit Our Campus</h3>
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#6d28d9]">Location</span>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-[#FF40EB]/30 bg-black/40 shadow-[0_0_30px_rgba(255,64,235,0.12)] max-w-md mx-auto">
+            <div className="overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-[0_12px_32px_rgba(109,40,217,0.12)] max-w-md mx-auto">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.9308349192866!2d77.23825707549749!3d28.54179857571441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce31a443269bd%3A0x3439cdd587d60b18!2sNational%20Institute%20of%20Generative%20Ai%20%26%20Prompt%20Engineering!5e0!3m2!1sen!2sin!4v1790837393023!5m2!1sen!2sin"
                 width="100%"
@@ -181,22 +167,21 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#FF40EB]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+          <div className="mt-8 pt-6 border-t border-purple-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#64748b]">
             <div className="flex items-center gap-2">
               <Copyright className="w-4 h-4" />
               <span>2025 NIGAPE. All rights reserved.</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF40EB] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF40EB]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="text-[#FF40EB] font-semibold">Online</span>
+              <span className="text-[#6d28d9] font-semibold">Online</span>
             </div>
           </div>
 
         </div>
-
 
       </footer>
     </>

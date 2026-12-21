@@ -49,8 +49,8 @@
 }
 
 body {
-  background: black;
-  color: var(--foreground);
+  background: #faf8ff;
+  color: #14122b;
   font-family: "geist";
   margin: 0;
   padding: 0;
@@ -456,4 +456,125 @@ body > .skiptranslate,
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 64, 235, 0.7);
+}
+
+/* Unified Light Lavender & Royal Purple Theme for Legacy Home Sections */
+.legacy-light-theme {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f5ff 50%, #f3edff 100%);
+  color: #14122b;
+}
+.legacy-light-theme h1,
+.legacy-light-theme h2,
+.legacy-light-theme h3,
+.legacy-light-theme h4 {
+  color: #14122b !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+.legacy-light-theme .bg-clip-text.text-transparent,
+.legacy-light-theme .text-transparent.bg-clip-text {
+  background-image: none !important;
+  -webkit-text-fill-color: #14122b !important;
+  color: #14122b !important;
+}
+.legacy-light-theme .bg-black,
+.legacy-light-theme .bg-\[\#0a0a0a\],
+.legacy-light-theme .bg-\[\#050008\],
+.legacy-light-theme .bg-zinc-900,
+.legacy-light-theme .bg-zinc-950,
+.legacy-light-theme .bg-neutral-900,
+.legacy-light-theme .bg-neutral-950,
+.legacy-light-theme .bg-slate-900,
+.legacy-light-theme .bg-slate-950,
+.legacy-light-theme .bg-gray-900,
+.legacy-light-theme .bg-gray-950,
+.legacy-light-theme .bg-purple-950,
+.legacy-light-theme .bg-indigo-950 {
+  background-color: #ffffff !important;
+}
+.legacy-light-theme .bg-black\/90,
+.legacy-light-theme .bg-black\/80,
+.legacy-light-theme .bg-black\/60,
+.legacy-light-theme .bg-black\/40 {
+  background-color: #f8f5ff !important;
+}
+.legacy-light-theme [class*="from-black"],
+.legacy-light-theme [class*="via-black"],
+.legacy-light-theme [class*="to-black"],
+.legacy-light-theme [class*="from-zinc-9"],
+.legacy-light-theme [class*="to-zinc-9"],
+.legacy-light-theme [class*="from-slate-9"],
+.legacy-light-theme [class*="to-slate-9"],
+.legacy-light-theme [class*="from-gray-9"],
+.legacy-light-theme [class*="to-gray-9"] {
+  background-image: linear-gradient(180deg, #ffffff 0%, #f7f3ff 100%) !important;
+  background-color: #ffffff !important;
+}
+.legacy-light-theme .text-white {
+  color: #14122b !important;
+}
+.legacy-light-theme [class*="text-white/"],
+.legacy-light-theme .text-gray-50,
+.legacy-light-theme .text-gray-100,
+.legacy-light-theme .text-gray-200,
+.legacy-light-theme .text-gray-300,
+.legacy-light-theme .text-gray-400,
+.legacy-light-theme .text-gray-500,
+.legacy-light-theme .text-slate-100,
+.legacy-light-theme .text-slate-200,
+.legacy-light-theme .text-slate-300,
+.legacy-light-theme .text-slate-400,
+.legacy-light-theme .text-zinc-100,
+.legacy-light-theme .text-zinc-200,
+.legacy-light-theme .text-zinc-300,
+.legacy-light-theme .text-zinc-400,
+.legacy-light-theme .text-neutral-100,
+.legacy-light-theme .text-neutral-200,
+.legacy-light-theme .text-neutral-300,
+.legacy-light-theme .text-neutral-400,
+.legacy-light-theme .text-purple-100,
+.legacy-light-theme .text-purple-200,
+.legacy-light-theme .text-purple-300,
+.legacy-light-theme .text-pink-100,
+.legacy-light-theme .text-pink-200,
+.legacy-light-theme .text-pink-300,
+.legacy-light-theme .text-violet-100,
+.legacy-light-theme .text-violet-200,
+.legacy-light-theme .text-violet-300,
+.legacy-light-theme .text-indigo-100,
+.legacy-light-theme .text-indigo-200,
+.legacy-light-theme .text-indigo-300,
+.legacy-light-theme .text-cyan-100,
+.legacy-light-theme .text-cyan-200,
+.legacy-light-theme .text-cyan-300 {
+  color: #3b3759 !important;
+  text-shadow: none !important;
+}
+.legacy-light-theme .border-white\/10,
+.legacy-light-theme .border-white\/20,
+.legacy-light-theme .border-gray-700,
+.legacy-light-theme .border-zinc-800 {
+  border-color: #e9d5ff !important;
+}
+.legacy-light-theme .text-\[\#FF40EB\] {
+  color: #6d28d9 !important;
+}
+.legacy-light-theme .bg-\[\#FF40EB\],
+.legacy-light-theme .bg-\[\#FF40EB\] *,
+.legacy-light-theme .bg-\[\#6d28d9\],
+.legacy-light-theme .bg-\[\#6d28d9\] *,
+.legacy-light-theme .bg-purple-600,
+.legacy-light-theme .bg-purple-600 *,
+.legacy-light-theme .bg-purple-700,
+.legacy-light-theme .bg-purple-700 * {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+}
+.legacy-light-theme .ns-wrap {
+  background: #ffffff !important;
+  border-color: #e9d5ff !important;
+}
+.legacy-light-theme .ns-hero {
+  background: linear-gradient(135deg, #f5f0ff 0%, #ffffff 70%) !important;
+  border-bottom-color: #e9d5ff !important;
 }

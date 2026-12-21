@@ -1,71 +1,140 @@
 import Link from "next/link";
-import HeroBackground from "@/Homesections/HeroBackground";
+import { GraduationCap, Play } from "lucide-react";
+import HeroRobotScene from "@/Homesections/HeroRobotScene";
 
 export default function Homee() {
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-black text-white">
-      <HeroBackground />
-      <div
-        className="absolute inset-0 z-[1] bg-gradient-to-b from-black/90 via-transparent to-black/90"
-        aria-hidden="true"
-      />
+    <section className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#faf8ff] via-[#f4eeff] to-[#ebe2ff] text-[#14122b]">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-14 pt-28 sm:px-8 lg:pt-32">
+        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column: Headline, Description, CTAs, Feature Pills */}
+          <div className="space-y-6 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-100/80 px-4 py-1.5 text-xs font-bold tracking-wider text-[#6d28d9] uppercase shadow-sm">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
+              <span>AI Institute for Students</span>
+            </div>
 
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <section className="flex flex-1 items-center">
-          <div className="mx-auto w-full max-w-7xl px-4 pt-5 md:pt-20">
-            <div className="mx-auto max-w-8xl space-y-10 text-center">
-              <h1 className="text-3xl font-black uppercase leading-tight tracking-tight drop-shadow-[0_10px_40px_rgba(0,0,0,0.8)] sm:text-4xl md:text-5xl lg:text-[3.8rem]">
-                Build Your{" "}
-                <span className="text-white drop-shadow-[0_0_35px_rgba(147,51,234,0.7)]">
-                  AI
-                </span>{" "}
-                Career
-                <br />
-                in{" "}
-                <span className="text-white drop-shadow-[0_0_45px_rgba(147,51,234,0.8)]">
-                  GenAI &amp; Prompt Engineering
+            <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-[#14122b] sm:text-5xl lg:text-[3.25rem]">
+              Build Your AI Career in{" "}
+              <span className="text-[#6d28d9]">
+                GenAI &amp; Prompt{" "}
+                <span className="relative inline-block">
+                  Engineering
+                  <svg
+                    viewBox="0 0 220 14"
+                    className="absolute -bottom-2 left-0 h-3 w-full text-[#7c3aed]"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 10C58 2 145 2 217 9"
+                      stroke="currentColor"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </span>
-              </h1>
+              </span>
+            </h1>
 
-              <p className="mx-auto max-w-xl text-sm leading-relaxed text-white/90 sm:text-base lg:text-lg">
-                Join NIGAPE, a Generative AI institute in Delhi, for practical
-                training in Prompt Engineering, AI tools, LLMs, agents, and
-                automation. Build real projects through mentor-led cohorts and
-                prepare for certification and placement opportunities.
+            <p className="max-w-xl text-base leading-relaxed text-[#4b4866] sm:text-lg">
+              Learn Generative AI, master powerful AI tools, build real-world
+              projects, and develop industry-ready skills for tomorrow&apos;s
+              opportunities.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <Link
+                href="?enroll=1"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition hover:scale-[1.03] hover:brightness-110 sm:text-base"
+              >
+                <span>Enroll Now</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link
+                href="/courses"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-[#6d28d9]/35 bg-white/80 px-6 py-3 text-sm font-bold text-[#1e1b4b] shadow-sm backdrop-blur-sm transition hover:border-[#6d28d9] hover:bg-purple-50 sm:text-base"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#6d28d9] text-[#6d28d9]">
+                  <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                </span>
+                <span>Explore Courses</span>
+              </Link>
+            </div>
+
+            {/* Authorised By Section */}
+            <div className="pt-4">
+              <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#475569] uppercase">
+                Authorised By
               </p>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {/* Skill India */}
+                <div className="flex h-16 items-center justify-center rounded-2xl border border-purple-100 bg-white px-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                  <div className="flex flex-col items-center text-center">
+                    <svg viewBox="0 0 36 24" className="mb-0.5 h-5 w-8" aria-hidden="true">
+                      <rect x="6" y="1.5" width="24" height="16" rx="2" fill="#f8fafc" stroke="#1e293b" strokeWidth="1.6" />
+                      <circle cx="18" cy="8" r="2.6" fill="#f97316" />
+                      <path d="M12.5 14.5c1.5-2.6 9.5-2.6 11 0" stroke="#16a34a" strokeWidth="2" fill="none" strokeLinecap="round" />
+                      <path d="M13 21h10" stroke="#1e293b" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
+                    <span className="text-[13px] font-extrabold leading-none tracking-tight text-[#1e293b]">
+                      Skill India
+                    </span>
+                    <span className="mt-0.5 text-[8px] font-semibold text-[#475569]">
+                      कौशल भारत - कुशल भारत
+                    </span>
+                  </div>
+                </div>
 
-              <div className="mx-auto grid max-w-2xl grid-cols-1 gap-5 pt-2 sm:grid-cols-2 sm:gap-x-6">
-                <Link
-                  href="?enroll=1"
-                  className="flex items-center justify-center rounded-full bg-[#FF40EB] px-10 py-1 font-bold text-white shadow-[0_0_35px_rgba(147,51,234,0.6)] transition hover:scale-105 hover:shadow-[0_0_55px_rgba(147,51,234,0.8)]"
-                >
-                  Enroll Now
-                </Link>
-                <Link
-                  href="/courses"
-                  className="flex items-center justify-center rounded-full border-2 border-[#FF40EB] px-10 py-2 font-bold transition hover:bg-purple-600/15"
-                >
-                  Explore Our Courses
-                </Link>
-                <Link
-                  href="/programs/degree-in-ai"
-                  className="flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-[#FF40EB]/60 hover:bg-[#FF40EB]/10"
-                >
-                  UG Degree Programs{" "}
-                  <span className="text-xs text-green-500">(3 Years)</span>
-                </Link>
-                <Link
-                  href="/programs/pg-in-ai"
-                  className="flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-[#9234eb]/60 hover:bg-[#9234eb]/10"
-                >
-                  PG Programs{" "}
-                  <span className="text-xs text-green-500">(2 Years)</span>
-                </Link>
+                {/* Digital India */}
+                <div className="flex h-16 items-center justify-center rounded-2xl border border-purple-100 bg-white px-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                  <div className="flex items-center gap-2">
+                    <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" aria-hidden="true">
+                      <path d="M15 4c6.6 0 12 5.4 12 12s-5.4 12-12 12" fill="none" stroke="#f97316" strokeWidth="4" strokeLinecap="round" />
+                      <path d="M15 9c3.9 0 7 3.1 7 7s-3.1 7-7 7" fill="none" stroke="#16a34a" strokeWidth="3.5" strokeLinecap="round" />
+                      <circle cx="10.5" cy="10.5" r="2.2" fill="#0284c7" />
+                      <path d="M10.5 15v7.5" stroke="#0284c7" strokeWidth="3.2" strokeLinecap="round" />
+                    </svg>
+                    <div className="text-left">
+                      <span className="block text-[13px] font-bold leading-tight text-[#334155]">
+                        Digital India
+                      </span>
+                      <span className="block text-[9px] font-medium text-[#64748b]">
+                        Power To Empower
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Google Partner */}
+                <div className="flex h-16 items-center justify-center rounded-2xl border border-purple-100 bg-white px-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-9 w-1.5 rounded-sm bg-[#4285f4]" aria-hidden="true" />
+                    <div className="text-left leading-tight">
+                      <span className="block text-[13px] font-semibold tracking-tight">
+                        <span className="text-[#4285f4]">G</span>
+                        <span className="text-[#ea4335]">o</span>
+                        <span className="text-[#fbbc05]">o</span>
+                        <span className="text-[#4285f4]">g</span>
+                        <span className="text-[#34a853]">l</span>
+                        <span className="text-[#ea4335]">e</span>
+                      </span>
+                      <span className="block text-[15px] font-medium text-[#5f6368]">
+                        Partner
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </section>
+
+          {/* Right Column: Animated Robot, Pedestal & Orbiting Tools */}
+          <div className="lg:col-span-6">
+            <HeroRobotScene />
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

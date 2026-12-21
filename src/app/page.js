@@ -14,6 +14,9 @@ import Skills from "../Homesections/skills"
 import HomesectionPGP from "@/Homesections/HomesectionPGP";
 import HomesectionPG from "@/Homesections/HomesectionPG";
 import PopularDiplomaCourses from "@/Homesections/PopularDiplomaCourses";
+import WhyChooseNigape from "@/Homesections/WhyChooseNigape";
+import AiArchitectureSection from "@/Homesections/AiArchitectureSection";
+import AiVsCodePlayground from "@/Homesections/AiVsCodePlayground";
 
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -395,11 +398,15 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}
       />
       <Homee />
-      <Homesection1_1/>
+      <PopularDiplomaCourses />
+      <WhyChooseNigape />
+      <AiArchitectureSection />
+      <AiVsCodePlayground />
+      <div className="legacy-light-theme">
+        <Homesection1_1/>
       <HomeSection1 />
       <HomesectionPGP />
       <HomesectionPG />
-      <PopularDiplomaCourses />
       <HomeSection2 />
       <HomeSection3 />
       <HomeSection4 />
@@ -407,6 +414,7 @@ export default function Home() {
       <Skills/>
       <HomeSection5 />
       <Homesection7/>
+      </div>
     </div>
   );
 }

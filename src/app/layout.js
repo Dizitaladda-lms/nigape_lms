@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import { Geist, Geist_Mono, Jost } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Header from "../Homesections/Header.jsx";
 import Footer from "../Homesections/Footer.jsx";
 import ClientWrapper from "./wraper.jsx";
 import EnrollmentPopupGate from "@/components/EnrollmentPopupGate";
 import FloatingContactButtons from "@/components/FloatingContactButtons";
+import NidadsAssistant from "@/components/NidadsAssistant";
 import ScrollToTop from "@/components/ScrollToTop";
 
 const geist = Geist({
@@ -64,11 +66,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="Publisher" content="Team NIGAPE" />
+      </head>
+
+      <body className={`${geist.variable} ${geistMono.variable} ${jost.variable} antialiased`}>
         {/* Google Tag Manager */}
-        <script
+        <Script
+          id="gtm-tstxs6l6"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -78,7 +85,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* Google Tag Manager (GTM-WSRRRM2L) */}
-        <script
+        <Script
+          id="gtm-wsrrrm2l"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -88,9 +97,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
-      </head>
-
-      <body className={`${geist.variable} ${geistMono.variable} ${jost.variable} antialiased`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -121,6 +127,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </Suspense>
           <Footer />
           <FloatingContactButtons />
+          <NidadsAssistant />
         </ClientWrapper>
       </body>
     </html>
