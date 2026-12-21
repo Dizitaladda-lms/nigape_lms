@@ -7,11 +7,11 @@ import { ArrowRight, Send, Sparkles, X } from "lucide-react";
 import { courses } from "@/Data/data";
 
 const AUTO_OPEN_DELAY_MS = 60 * 1000; // 1 minute
-const SESSION_KEY = "nidads_assistance_interacted";
+const SESSION_KEY = "nigape_assistance_interacted";
 
 const GREETING = {
-  en: "Hi! I'm **nidads_assistance**, your AI Career Mentor at NIGAPE. Looking to build a high-paying AI career? Our **12-Month Diploma in Generative AI & Prompt Engineering** turns beginners into job-ready AI engineers. Ask me about courses, fees, salaries, or tools!",
-  hi: "Namaste! Main **nidads_assistance** hoon, NIGAPE ka AI Career Mentor. Agar aap 2026–2027 me high-paying AI career banana chahte hain, to hamara **12-Month Diploma in Generative AI & Prompt Engineering** best track hai! Courses, fees, salary ya tools ke baare me poochein.",
+  en: "Hi! I'm **NIGAPE Assistance**, your AI Career Mentor at NIGAPE. Looking to build a high-paying AI career? Our **12-Month Diploma in Generative AI & Prompt Engineering** turns beginners into job-ready AI engineers. Ask me about courses, fees, salaries, or tools!",
+  hi: "Namaste! Main **NIGAPE Assistance** hoon, NIGAPE ka AI Career Mentor. Agar aap 2026–2027 me high-paying AI career banana chahte hain, to hamara **12-Month Diploma in Generative AI & Prompt Engineering** best track hai! Courses, fees, salary ya tools ke baare me poochein.",
 };
 
 const QUICK_PROMPTS = {
@@ -210,7 +210,7 @@ export default function NidadsAssistant() {
         <div
           className="mb-3 flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-3xl border border-purple-200 bg-white text-[#14122b] shadow-[0_24px_60px_rgba(109,40,217,0.28)]"
           role="dialog"
-          aria-label="nidads_assistance chat"
+          aria-label="NIGAPE Assistance chat"
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#6d28d9] to-[#7c3aed] px-4 py-3 text-white">
@@ -218,13 +218,13 @@ export default function NidadsAssistant() {
               <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-white/80 bg-white shadow-sm">
                 <img
                   src="/Nigapepic/bot-avatar.png"
-                  alt="nidads_assistance"
+                  alt="NIGAPE Assistance"
                   className="h-full w-full object-cover"
                 />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="truncate text-sm font-extrabold">nidads_assistance</span>
+                  <span className="truncate text-sm font-extrabold">NIGAPE Assistance</span>
                   <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
                 </div>
                 <p className="text-[10px] text-purple-100">
@@ -366,14 +366,14 @@ export default function NidadsAssistant() {
             // ignore
           }
         }}
-        aria-label="Open nidads_assistance AI chat"
-        title="Chat with nidads_assistance"
+        aria-label="Open NIGAPE Assistance AI chat"
+        title="Chat with NIGAPE Assistance"
         className="group relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#6d28d9] bg-white p-1 shadow-[0_12px_32px_rgba(109,40,217,0.35)] transition-transform duration-200 hover:scale-105"
       >
         <div className="h-full w-full overflow-hidden rounded-full bg-purple-50">
           <img
             src="/Nigapepic/bot-avatar.png"
-            alt="nidads_assistance bot"
+            alt="NIGAPE Assistance bot"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
