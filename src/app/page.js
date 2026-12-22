@@ -17,6 +17,7 @@ import PopularDiplomaCourses from "@/Homesections/PopularDiplomaCourses";
 import WhyChooseNigape from "@/Homesections/WhyChooseNigape";
 import AiArchitectureSection from "@/Homesections/AiArchitectureSection";
 import AiVsCodePlayground from "@/Homesections/AiVsCodePlayground";
+import StudentReviewVideos from "@/Homesections/StudentReviewVideos";
 
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -402,6 +403,7 @@ export default function Home() {
       <WhyChooseNigape />
       <AiArchitectureSection />
       <AiVsCodePlayground />
+      <StudentReviewVideos />
       <div className="legacy-light-theme">
         <Homesection1_1/>
       <HomeSection1 />

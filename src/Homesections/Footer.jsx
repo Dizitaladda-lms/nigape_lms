@@ -56,7 +56,12 @@ export default function Footer() {
               </div>
 
               {/* Contact */}
-              <div className="pt-4 border-t border-purple-200/80 flex gap-2">
+              <div className="pt-4 border-t border-purple-200/80 flex flex-col gap-2">
+                <a href="mailto:info@nigape.com"
+                  className="flex items-center gap-2 text-[#1e1b4b] font-semibold text-sm hover:text-[#6d28d9] transition">
+                  <span className="text-[#6d28d9]">✉</span>
+                  info@nigape.com
+                </a>
                 <a href="tel:+917428114918"
                   className="flex items-center gap-2 text-[#1e1b4b] font-semibold text-sm hover:text-[#6d28d9] transition">
                   <span className="text-[#6d28d9]">☎</span>
