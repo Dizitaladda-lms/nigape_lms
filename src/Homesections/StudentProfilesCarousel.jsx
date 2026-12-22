@@ -187,16 +187,25 @@ export default function StudentProfilesCarousel() {
 
   useEffect(() => {
     if (paused) return undefined;
-    const interval = setInterval(() => {
+    let frameId;
+    let lastTime = performance.now();
+
+    const step = (now) => {
       const el = trackRef.current;
-      if (!el) return;
-      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 10) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        el.scrollBy({ left: 340, behavior: "smooth" });
+      const dt = now - lastTime;
+      lastTime = now;
+      if (el) {
+        el.scrollLeft += (dt * 0.055); // smooth continuous glide (~55px/sec)
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0 && el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
       }
-    }, 3500);
-    return () => clearInterval(interval);
+      frameId = requestAnimationFrame(step);
+    };
+
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
   }, [paused]);
 
   return (
@@ -238,15 +247,15 @@ export default function StudentProfilesCarousel() {
           </div>
         </div>
 
-        {/* Horizontal Carousel Track */}
+        {/* Continuous Infinite Carousel Track */}
         <div
           ref={trackRef}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {STUDENTS.map((student) => (
+          {[...STUDENTS, ...STUDENTS].map((student, index) => (
             <article
-              key={`${student.name}-${student.course}`}
-              className="flex w-[300px] shrink-0 snap-start flex-col justify-between rounded-3xl border border-purple-100 bg-white p-5 shadow-[0_12px_32px_rgba(109,40,217,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 sm:w-[325px]"
+              key={`${student.name}-${index}`}
+              className="flex w-[300px] shrink-0 flex-col justify-between rounded-3xl border border-purple-100 bg-white p-5 shadow-[0_12px_32px_rgba(109,40,217,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 sm:w-[325px]"
             >
               <div>
                 {/* Student Header */}
