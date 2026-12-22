@@ -55,11 +55,11 @@ export default function HeroRobotScene() {
               }}
               className="pointer-events-auto absolute left-0 top-0"
             >
-              <div className="flex h-[58px] w-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-purple-200/90 bg-white/95 p-1.5 shadow-[0_10px_28px_rgba(109,40,217,0.18)] backdrop-blur-sm sm:h-[68px] sm:w-[68px] lg:h-[74px] lg:w-[74px]">
-                <ToolLogoSvg name={tool.name} className="h-6 w-6 sm:h-7 sm:w-7" />
-                <span className="text-[8px] font-bold leading-none tracking-tight text-[#1e1b4b] sm:text-[10px]">
-                  {tool.name}
-                </span>
+              <div
+                title={tool.name}
+                className="flex h-[54px] w-[54px] items-center justify-center rounded-2xl border border-purple-200/90 bg-white/95 shadow-[0_10px_28px_rgba(109,40,217,0.18)] backdrop-blur-sm transition-transform duration-200 hover:scale-110 sm:h-[64px] sm:w-[64px] lg:h-[70px] lg:w-[70px]"
+              >
+                <ToolLogoSvg name={tool.name} className="h-7 w-7 sm:h-8 sm:w-8 lg:h-9 lg:w-9" />
               </div>
             </div>
           );

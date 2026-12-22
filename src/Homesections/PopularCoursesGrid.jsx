@@ -154,19 +154,23 @@ export default function PopularCoursesGrid({ cards }) {
                 </p>
               </div>
 
-              {/* Real SVG Tool Logo Tiles */}
-              <div className="mt-4 grid grid-cols-4 gap-1.5">
-                {card.tools.map((tool) => (
-                  <div
-                    key={tool.name}
-                    className="flex flex-col items-center justify-center gap-1 rounded-xl border border-purple-100 bg-white px-1 py-2 shadow-[0_4px_12px_rgba(15,23,42,0.04)]"
-                  >
-                    <ToolLogoSvg name={tool.name} className="h-6 w-6" />
-                    <span className="text-[9px] font-bold leading-none text-[#1e1b4b]">
-                      {tool.name}
-                    </span>
-                  </div>
-                ))}
+              {/* Icon-Only Tool Tiles */}
+              <div className="mt-4">
+                <span className="mb-2 block text-[10px] font-bold tracking-wider text-[#6d28d9] uppercase">
+                  Tools Covered
+                </span>
+                <div className="grid grid-cols-4 gap-2">
+                  {card.tools.map((tool) => (
+                    <div
+                      key={tool.name}
+                      title={tool.name}
+                      aria-label={tool.name}
+                      className="flex h-12 items-center justify-center rounded-2xl border border-purple-100 bg-[#faf8ff] shadow-[0_4px_12px_rgba(109,40,217,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-300 hover:bg-white hover:shadow-md"
+                    >
+                      <ToolLogoSvg name={tool.name} className="h-7 w-7" />
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {/* Metadata Row */}
