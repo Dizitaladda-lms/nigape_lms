@@ -11,5 +11,5 @@ export async function generateMetadata() {
 }
 
 export default function CoursesLayout({ children }) {
-  return children;
+  return <div className="legacy-light-theme min-h-screen">{children}</div>;
 }
