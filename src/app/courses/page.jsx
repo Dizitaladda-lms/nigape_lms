@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
+import ToolLogoSvg from "@/components/ToolLogoSvg";
 import { courses as dataCourses } from "../../Data/data";
 
 const courses = Array.isArray(dataCourses) ? dataCourses : [];
@@ -330,22 +331,26 @@ function getDurationMonths(course) {
 
 // ─── Marquee ──────────────────────────────────────────────────────────────────
 const Marquee = () => {
-  const aiTech = [
-    "TensorFlow", "PyTorch", "LangChain", "Llama 3", "Claude 3", "Gemini",
-    "GPT-4", "Hugging Face", "SageMaker", "Vector DBs", "RAG",
-    "Fine-tuning", "AI Agents", "Prompt Engineering", "MLOps", "LLM APIs",
+  const aiTools = [
+    "ChatGPT", "Gemini", "Meta AI", "LangChain", "Python", "Power BI",
+    "Notion", "Midjourney", "DALL·E", "Copilot", "Zapier", "Automation",
   ];
   return (
-    <div className="relative overflow-hidden py-4 bg-black/40 backdrop-blur-md">
-      <div className="flex animate-marquee whitespace-nowrap">
-        {[...aiTech, ...aiTech].map((tech, i) => (
-          <span key={i} className="mx-6 text-cyan-300 font-mono text-sm tracking-wider">
-            {tech} •
-          </span>
+    <div className="relative overflow-hidden border-y border-purple-100 bg-white py-6">
+      <div className="flex w-max animate-marquee items-center gap-4">
+        {[...aiTools, ...aiTools, ...aiTools].map((tool, i) => (
+          <div
+            key={`${tool}-${i}`}
+            title={tool}
+            aria-label={tool}
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-purple-200/80 bg-[#faf8ff] shadow-sm sm:h-16 sm:w-16"
+          >
+            <ToolLogoSvg name={tool} className="h-7 w-7 sm:h-8 sm:w-8" />
+          </div>
         ))}
       </div>
-      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black to-transparent pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black to-transparent pointer-events-none" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent" />
     </div>
   );
 };

@@ -1,94 +1,66 @@
 "use client";
 
-import { useEffect } from 'react';
+import ToolLogoSvg from "@/components/ToolLogoSvg";
 
-const aiTech = [
-  { name: "TensorFlow", logo: "https://cdn.simpleicons.org/tensorflow/9234eb" },
-  { name: "PyTorch", logo: "https://cdn.simpleicons.org/pytorch/9234eb" },
-  { name: "LangChain", logo: "https://cdn.simpleicons.org/langchain/9234eb" },
-  { name: "Llama 3", logo: "https://cdn.simpleicons.org/meta/9234eb" },
-  { name: "Claude 3", logo: "https://cdn.simpleicons.org/anthropic/9234eb" },
-  { name: "Gemini", logo: "https://cdn.simpleicons.org/google/9234eb" },
-  { name: "GPT-4", logo: "/logos/openai.svg" },
-  { name: "Hugging Face", logo: "https://cdn.simpleicons.org/huggingface/9234eb" },
-  { name: "SageMaker", logo: "/logos/sagemaker.svg" },
-  { name: "Vector DBs", logo: "https://cdn.simpleicons.org/databricks/9234eb" },
-  { name: "RAG", logo: "https://cdn.simpleicons.org/bookstack/9234eb" },
-  { name: "Fine-tuning", logo: "/logos/tuning.svg" },
-  { name: "AI Agents", logo: "https://cdn.simpleicons.org/robotframework/9234eb" },
-  { name: "Prompt Engineering", logo: "/logos/openai.svg" },
-  { name: "MLOps", logo: "https://cdn.simpleicons.org/mlflow/9234eb" },
-  { name: "LLM APIs", logo: "/logos/api.svg" },
+const TOOL_LOGOS = [
+  { name: "ChatGPT", type: "svg" },
+  { name: "Gemini", type: "svg" },
+  { name: "Meta AI", type: "svg" },
+  { name: "LangChain", type: "svg" },
+  { name: "Python", type: "svg" },
+  { name: "Power BI", type: "svg" },
+  { name: "Notion", type: "svg" },
+  { name: "Midjourney", type: "svg" },
+  { name: "DALL·E", type: "svg" },
+  { name: "Copilot", type: "svg" },
+  { name: "Zapier", type: "svg" },
+  { name: "Automation", type: "svg" },
 ];
 
-// Dynamically load "Press Start 2P" (pixel font)
-const loadPixelFont = () => {
-  if (typeof document !== 'undefined') {
-    const link = document.createElement('link');
-    link.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-  }
-};
-
 export default function TechMarquee() {
-  useEffect(() => {
-    loadPixelFont();
-  }, []);
-
   return (
-    <>
-      <div className="relative overflow-hidden py-6 md:py-10 bg-black/40 backdrop-blur-md">
-        <div className="flex animate-marquee whitespace-nowrap items-center">
-          {[...aiTech, ...aiTech].map((tech, i) => (
-            <span
-              key={i}
-              // Pixel font + responsive sizing (smaller on mobile for readability)
-              className="mx-4 md:mx-8 inline-flex items-center gap-2 md:gap-4 text-[#9234eb] font-mono text-[10px] xs:text-[12px] sm:text-[14px] md:text-[20px] lg:text-[30px] font-['Press_Start_2P'] tracking-wider"
-              style={{ fontFamily: "'Press Start 2P', monospace" }}
+    <section className="relative overflow-hidden border-y border-purple-100 bg-gradient-to-b from-white to-[#faf8ff] py-10">
+      <div className="mx-auto mb-5 max-w-7xl px-4 text-center">
+        <span className="inline-block rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-[#6d28d9] uppercase">
+          AI Tools &amp; Ecosystem
+        </span>
+      </div>
+
+      <div className="relative overflow-hidden py-2">
+        <div className="flex w-max animate-marquee items-center gap-5">
+          {[...TOOL_LOGOS, ...TOOL_LOGOS, ...TOOL_LOGOS].map((tool, i) => (
+            <div
+              key={`${tool.name}-${i}`}
+              title={tool.name}
+              aria-label={tool.name}
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-purple-200/80 bg-white shadow-[0_8px_24px_rgba(109,40,217,0.08)] transition-transform duration-200 hover:-translate-y-1 hover:border-purple-400 sm:h-20 sm:w-20"
             >
-              <img
-                src={tech.logo}
-                alt={tech.name}
-                width={26}
-                height={26}
-                className="opacity-100"
-              />
-              {tech.name} •
-            </span>
+              <ToolLogoSvg name={tool.name} className="h-8 w-8 sm:h-10 sm:w-10" />
+            </div>
           ))}
         </div>
 
-        <div className="absolute inset-y-0 left-0 w-24 md:w-32 bg-gradient-to-r from-black to-transparent pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-24 md:w-32 bg-gradient-to-l from-black to-transparent pointer-events-none" />
+        {/* Soft side fades */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#faf8ff] to-transparent sm:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#faf8ff] to-transparent sm:w-32" />
       </div>
 
-      <style jsx global>{`
+      <style jsx>{`
         @keyframes marquee {
           0% {
             transform: translateX(0);
           }
           100% {
-            transform: translateX(-50%);
+            transform: translateX(-33.333%);
           }
         }
-
         .animate-marquee {
-          animation: marquee 15s linear infinite;
+          animation: marquee 24s linear infinite;
         }
-
-        /* Ensure pixel font renders crisply */
-        .pixel-text {
-          image-rendering: pixelated;
-          -ms-interpolation-mode: nearest-neighbor;
-        }
-
-        @media (max-width: 640px) {
-          .animate-marquee {
-            animation-duration: 5s;
-          }
+        .animate-marquee:hover {
+          animation-play-state: paused;
         }
       `}</style>
-    </>
+    </section>
   );
 }
