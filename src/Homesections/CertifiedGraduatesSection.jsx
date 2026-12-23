@@ -68,29 +68,29 @@ export default function CertifiedGraduatesSection() {
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
-              {/* Gently Floating Glowing Hologram Frame (No counter/number, infinite smooth crawl) */}
+              {/* Direct Floating Hologram Certificates (No outer container box, joined flush side-by-side) */}
               <motion.div
                 animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
                 transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-                className="relative w-full max-w-[540px] overflow-hidden rounded-2xl border-2 border-[#7c3aed]/70 bg-white/60 p-2 shadow-[0_18px_48px_rgba(109,40,217,0.28)] backdrop-blur-sm"
+                className="relative w-full max-w-[540px] overflow-hidden shadow-[0_18px_48px_rgba(109,40,217,0.28)]"
               >
                 {/* Faint Scan Lines */}
                 <div
-                  className="pointer-events-none absolute inset-0 z-10 rounded-2xl bg-[repeating-linear-gradient(0deg,rgba(109,40,217,0.06)_0px,rgba(109,40,217,0.06)_1px,transparent_1px,transparent_4px)]"
+                  className="pointer-events-none absolute inset-0 z-10 bg-[repeating-linear-gradient(0deg,rgba(109,40,217,0.05)_0px,rgba(109,40,217,0.05)_1px,transparent_1px,transparent_4px)]"
                   aria-hidden="true"
                 />
 
-                {/* Infinite Seamless Crawl Track */}
+                {/* Infinite Seamless Joined Crawl Track */}
                 <div
                   ref={trackRef}
-                  className="flex gap-3 overflow-x-hidden rounded-xl"
+                  className="flex gap-0 overflow-x-hidden"
                 >
                   {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
                     <button
                       key={`${cert.id}-${idx}`}
                       type="button"
                       onClick={() => setZoomCert(cert)}
-                      className="block w-full shrink-0 overflow-hidden rounded-xl bg-white focus:outline-none"
+                      className="block w-full shrink-0 overflow-hidden bg-white focus:outline-none"
                       title="Click to zoom certificate"
                     >
                       <img
