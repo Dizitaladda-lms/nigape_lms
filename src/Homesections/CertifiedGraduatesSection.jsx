@@ -94,19 +94,19 @@ export default function CertifiedGraduatesSection() {
   }, [recalcBeam]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5f0ff] to-[#ede5ff] px-5 py-16 text-[#14122b] sm:px-8">
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5f0ff] to-[#ede5ff] px-5 py-8 text-[#14122b] sm:px-8 sm:py-10">
       <div className="mx-auto max-w-[1400px]">
         {/* Header */}
-        <div className="mb-10 text-center">
+        <div className="mb-5 text-center sm:mb-6">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
             <span>Verified NIGAPE Graduates</span>
           </span>
 
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#14122b] sm:text-4xl">
+          <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#14122b] sm:text-3xl">
             Our Certified <span className="text-[#6d28d9]">AI Achievers</span>
           </h2>
-          <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#4b4866] sm:text-base">
+          <p className="mx-auto mt-1.5 max-w-2xl text-xs text-[#4b4866] sm:text-sm">
             Official ISO-certified Generative AI &amp; Prompt Engineering certificates projected live by our AI Hologram.
           </p>
         </div>
@@ -224,7 +224,7 @@ export default function CertifiedGraduatesSection() {
                       alt="Certificate in Generative AI"
                       onLoad={recalcBeam}
                       decoding="sync"
-                      className="block max-h-[500px] w-auto max-w-full object-contain [image-rendering:-webkit-optimize-contrast]"
+                      className="block max-h-[260px] w-auto max-w-full object-contain [image-rendering:-webkit-optimize-contrast] sm:max-h-[300px] lg:max-h-[320px]"
                     />
                   </button>
                 </motion.div>
@@ -241,8 +241,8 @@ export default function CertifiedGraduatesSection() {
             </button>
           </div>
 
-          {/* Layer 2 (z-20): Large Robot Below Certificate, Shifted Slightly Right so Palm Sits Slightly Left of Center */}
-          <div className="relative z-20 mt-8 w-full max-w-[340px] translate-x-[12%] sm:mt-10 sm:max-w-[430px] lg:max-w-[500px]">
+          {/* Layer 2 (z-20): Robot Below Certificate, Shifted Slightly Right so Palm Sits Slightly Left of Center */}
+          <div className="relative z-20 mt-4 w-full max-w-[220px] translate-x-[12%] sm:mt-5 sm:max-w-[260px] lg:max-w-[290px]">
             {/* Palm Anchor + Glowing Orb on Top of Palm */}
             <div
               ref={palmRef}
