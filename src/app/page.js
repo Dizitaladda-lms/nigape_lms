@@ -15,6 +15,7 @@ import HomesectionPGP from "@/Homesections/HomesectionPGP";
 import HomesectionPG from "@/Homesections/HomesectionPG";
 import PopularDiplomaCourses from "@/Homesections/PopularDiplomaCourses";
 import WhyChooseNigape from "@/Homesections/WhyChooseNigape";
+import LearningJourney from "@/Homesections/LearningJourney";
 import AiArchitectureSection from "@/Homesections/AiArchitectureSection";
 import AiVsCodePlayground from "@/Homesections/AiVsCodePlayground";
 import StudentReviewVideos from "@/Homesections/StudentReviewVideos";
@@ -402,6 +403,7 @@ export default function Home() {
       <Homee />
       <PopularDiplomaCourses />
       <WhyChooseNigape />
+      <LearningJourney />
       <AiArchitectureSection />
       <AiVsCodePlayground />
       <StudentReviewVideos />
