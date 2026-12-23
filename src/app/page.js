@@ -18,6 +18,7 @@ import AiArchitectureSection from "@/Homesections/AiArchitectureSection";
 import AiVsCodePlayground from "@/Homesections/AiVsCodePlayground";
 import StudentReviewVideos from "@/Homesections/StudentReviewVideos";
 import StudentProfilesCarousel from "@/Homesections/StudentProfilesCarousel";
+import CertifiedGraduatesSection from "@/Homesections/CertifiedGraduatesSection";
 
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -406,6 +407,7 @@ export default function Home() {
       <AiVsCodePlayground />
       <StudentReviewVideos />
       <StudentProfilesCarousel />
+      <CertifiedGraduatesSection />
       <div className="legacy-light-theme">
         <Homesection1_1/>
       <HomeSection1 />
