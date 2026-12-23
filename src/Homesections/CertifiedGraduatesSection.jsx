@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { GraduationCap, Sparkles, X } from "lucide-react";
+import { GraduationCap, X } from "lucide-react";
 
 const CERTIFICATES = [
   { id: "rohit", image: "/certs/cert-rohit.png" },
@@ -13,35 +13,36 @@ const CERTIFICATES = [
 ];
 
 export default function CertifiedGraduatesSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const trackRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [zoomCert, setZoomCert] = useState(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    // Preload all certificate images so switching is instant with zero lag
-    CERTIFICATES.forEach((cert) => {
-      const preload = new window.Image();
-      preload.src = cert.image;
-    });
-  }, []);
+    if (paused || zoomCert || prefersReducedMotion) return undefined;
+    let frameId;
+    let lastTime = performance.now();
 
-  useEffect(() => {
-    if (paused || zoomCert) return undefined;
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % CERTIFICATES.length);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, [paused, zoomCert]);
+    const step = (now) => {
+      const el = trackRef.current;
+      const dt = now - lastTime;
+      lastTime = now;
+      if (el) {
+        el.scrollLeft += dt * 0.065;
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0 && el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
+      }
+      frameId = requestAnimationFrame(step);
+    };
 
-  const activeCert = CERTIFICATES[currentIndex];
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, [paused, zoomCert, prefersReducedMotion]);
 
   return (
-    <section
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5f0ff] to-[#ede5ff] px-5 py-16 text-[#14122b] sm:px-8"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5f0ff] to-[#ede5ff] px-5 py-16 text-[#14122b] sm:px-8">
       <div className="mx-auto max-w-[1400px]">
         {/* Header */}
         <div className="mb-10 text-center">
@@ -61,26 +62,17 @@ export default function CertifiedGraduatesSection() {
         {/* Transparent Hologram Projection Stage on Light Theme */}
         <div className="relative py-4">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-4">
-            {/* Left (50% on lg, Top on mobile): Floating Hologram Certificate */}
-            <div className="order-1 relative z-20 flex flex-col items-center lg:col-span-6">
-              {/* Counter Pill */}
-              <div className="mb-3 flex w-full max-w-[540px] items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white/90 px-3 py-1 text-[11px] font-bold text-[#6d28d9] shadow-xs backdrop-blur-sm">
-                  <Sparkles className="h-3.5 w-3.5 text-[#6d28d9]" aria-hidden="true" />
-                  <span>
-                    Hologram Projection • {currentIndex + 1}/{CERTIFICATES.length}
-                  </span>
-                </span>
-                <span className="text-[11px] font-bold text-[#4b4866]">
-                  Certificate in Generative AI
-                </span>
-              </div>
-
-              {/* Gently Floating Glowing Hologram Frame (No arrows, clean certificate only) */}
+            {/* Left (50% on lg, Top on mobile): Continuously Crawling Hologram Certificates */}
+            <div
+              className="order-1 relative z-20 flex flex-col items-center lg:col-span-6"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+            >
+              {/* Gently Floating Glowing Hologram Frame (No counter/number, infinite smooth crawl) */}
               <motion.div
                 animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
                 transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-                className="relative w-full max-w-[540px] rounded-2xl border-2 border-[#7c3aed]/70 bg-white/50 p-2 shadow-[0_18px_48px_rgba(109,40,217,0.28)] backdrop-blur-sm"
+                className="relative w-full max-w-[540px] overflow-hidden rounded-2xl border-2 border-[#7c3aed]/70 bg-white/60 p-2 shadow-[0_18px_48px_rgba(109,40,217,0.28)] backdrop-blur-sm"
               >
                 {/* Faint Scan Lines */}
                 <div
@@ -88,40 +80,34 @@ export default function CertifiedGraduatesSection() {
                   aria-hidden="true"
                 />
 
-                {/* Instant Hologram Scan-In Transition (all images pre-mounted for zero lag) */}
-                <button
-                  type="button"
-                  onClick={() => setZoomCert(activeCert)}
-                  className="relative block aspect-[1.414/1] w-full overflow-hidden rounded-xl bg-white focus:outline-none"
-                  title="Click to zoom certificate"
+                {/* Infinite Seamless Crawl Track */}
+                <div
+                  ref={trackRef}
+                  className="flex gap-3 overflow-x-hidden rounded-xl"
                 >
-                  {CERTIFICATES.map((cert, idx) => {
-                    const isActive = idx === currentIndex;
-                    return (
-                      <motion.img
-                        key={cert.id}
+                  {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
+                    <button
+                      key={`${cert.id}-${idx}`}
+                      type="button"
+                      onClick={() => setZoomCert(cert)}
+                      className="block w-full shrink-0 overflow-hidden rounded-xl bg-white focus:outline-none"
+                      title="Click to zoom certificate"
+                    >
+                      <img
                         src={cert.image}
                         alt="Certificate in Generative AI"
-                        initial={false}
-                        animate={
-                          isActive
-                            ? { opacity: 1, scale: 1 }
-                            : { opacity: 0, scale: 0.98 }
-                        }
-                        transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: "easeOut" }}
-                        style={{ pointerEvents: isActive ? "auto" : "none" }}
-                        className="absolute inset-0 h-full w-full object-cover"
+                        className="aspect-[1.414/1] w-full object-cover"
                       />
-                    );
-                  })}
-                </button>
+                    </button>
+                  ))}
+                </div>
               </motion.div>
             </div>
 
-            {/* Right (50% on lg, Bottom on mobile): Large 3D Robot + Attached Palm Hologram Beam */}
+            {/* Right (50% on lg, Bottom on mobile): Large 3D Robot + Lowered Palm Hologram Beam */}
             <div className="order-2 relative flex items-center justify-center lg:col-span-6">
               <div className="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[540px]">
-                {/* Desktop Hologram Light Beam: Starts at Robot's Raised Palm (24%, 25%) -> Fans Left to Certificate Frame */}
+                {/* Desktop Hologram Light Beam: Lowered to fan directly from Palm into Certificate Frame */}
                 <motion.div
                   animate={
                     prefersReducedMotion
@@ -129,16 +115,16 @@ export default function CertifiedGraduatesSection() {
                       : { opacity: [0.72, 0.95, 0.78, 0.98, 0.72] }
                   }
                   transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                  className="pointer-events-none absolute right-[75%] top-[-8%] z-10 hidden h-[68%] w-[95%] lg:block"
+                  className="pointer-events-none absolute right-[76%] top-[6%] z-10 hidden h-[76%] w-[95%] lg:block"
                   aria-hidden="true"
                 >
-                  {/* Darker Purple-to-Transparent Cone Gradient (visible on light theme) */}
+                  {/* Darker Purple-to-Transparent Cone Gradient */}
                   <div
                     className="h-full w-full"
                     style={{
                       background:
                         "linear-gradient(275deg, rgba(91,33,182,0.58) 0%, rgba(109,40,217,0.3) 48%, rgba(124,58,237,0) 100%)",
-                      clipPath: "polygon(100% 48%, 0% 4%, 0% 96%)",
+                      clipPath: "polygon(100% 25%, 0% 4%, 0% 98%)",
                       filter: "blur(3px)",
                     }}
                   />
@@ -148,11 +134,11 @@ export default function CertifiedGraduatesSection() {
                     className="absolute inset-0 h-full w-full"
                     preserveAspectRatio="none"
                   >
-                    {[28, 75, 120, 165, 212].map((targetY, idx) => (
+                    {[24, 72, 120, 168, 216].map((targetY, idx) => (
                       <motion.line
                         key={targetY}
                         x1="400"
-                        y1="115"
+                        y1="60"
                         x2="0"
                         y2={targetY}
                         stroke="rgba(109,40,217,0.6)"
@@ -209,7 +195,7 @@ export default function CertifiedGraduatesSection() {
                         : { scale: [0.9, 1.2, 0.9], opacity: [0.75, 1, 0.75] }
                     }
                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    className="pointer-events-none absolute left-[20%] top-[21%] z-30 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-300/80 blur-md sm:h-12 sm:w-12"
+                    className="pointer-events-none absolute left-[20%] top-[23%] z-30 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-400/80 blur-md sm:h-12 sm:w-12"
                     aria-hidden="true"
                   />
                   <motion.div
@@ -219,7 +205,7 @@ export default function CertifiedGraduatesSection() {
                         : { scale: [0.95, 1.12, 0.95] }
                     }
                     transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                    className="pointer-events-none absolute left-[23%] top-[25%] z-30 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_20px_#e9d5ff,0_0_38px_#a855f7]"
+                    className="pointer-events-none absolute left-[23%] top-[26%] z-30 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_20px_#c084fc,0_0_38px_#7c3aed]"
                     aria-hidden="true"
                   />
 
