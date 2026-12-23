@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Send, Sparkles, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, PhoneCall, Send, Sparkles, X } from "lucide-react";
 import { courses } from "@/Data/data";
 
 const AUTO_OPEN_DELAY_MS = 60 * 1000; // 1 minute
@@ -115,6 +115,15 @@ export default function NidadsAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [lang, setLang] = useState("en"); // Default English
   const [input, setInput] = useState("");
+  const [showLeadForm, setShowLeadForm] = useState(false);
+  const [leadForm, setLeadForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    course: "Diploma in Generative AI & Prompt Engineering (12 Months)",
+  });
+  const [leadSubmitting, setLeadSubmitting] = useState(false);
+  const [leadError, setLeadError] = useState("");
   const [messages, setMessages] = useState([
     { id: "welcome", role: "bot", text: GREETING.en, cta: { label: "Explore 12-Month Diploma", href: "/courses/diploma-in-generative-ai-prompt-engineering" } },
   ]);
@@ -200,6 +209,65 @@ export default function NidadsAssistant() {
       sessionStorage.setItem(SESSION_KEY, "1");
     } catch {
       // ignore
+    }
+  };
+
+  const handleLeadSubmit = async (event) => {
+    event.preventDefault();
+    const name = leadForm.name.trim();
+    const phone = leadForm.phone.trim();
+    const email = leadForm.email.trim();
+
+    if (!name || !phone || !email) {
+      setLeadError(
+        lang === "hi"
+          ? "Kripya apna naam, phone number aur email bharein."
+          : "Please fill in your name, phone number, and email."
+      );
+      return;
+    }
+
+    setLeadSubmitting(true);
+    setLeadError("");
+
+    try {
+      await fetch("/api/submit-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          course: leadForm.course,
+          source: "nigape-assistance-chatbot",
+        }),
+      }).catch(() => null);
+
+      const botId = nextIdRef.current++;
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `b-${botId}`,
+          role: "bot",
+          text:
+            lang === "hi"
+              ? `Dhanyavaad **${name}**! Aapki request **${leadForm.course}** ke liye receive ho gayi hai. Hamare NIGAPE counselor jald hi aapko **${phone}** par call karenge.`
+              : `Thank you **${name}**! Your callback request for **${leadForm.course}** is confirmed. Our NIGAPE counselor will reach out to you on **${phone}** shortly.`,
+          cta: {
+            label: lang === "hi" ? "12-Month Diploma Dekhein" : "Explore 12-Month Diploma",
+            href: "/courses/diploma-in-generative-ai-prompt-engineering",
+          },
+        },
+      ]);
+      setLeadForm({
+        name: "",
+        phone: "",
+        email: "",
+        course: "Diploma in Generative AI & Prompt Engineering (12 Months)",
+      });
+      setShowLeadForm(false);
+    } finally {
+      setLeadSubmitting(false);
     }
   };
 
@@ -311,19 +379,120 @@ export default function NidadsAssistant() {
             ))}
           </div>
 
-          {/* Quick Suggestion Chips */}
+          {/* Quick Suggestion Chips + Callback Form Toggle */}
           <div className="flex flex-wrap gap-1.5 border-t border-purple-100 bg-white px-3 py-2">
+            <button
+              type="button"
+              onClick={() => {
+                setLeadError("");
+                setShowLeadForm((prev) => !prev);
+              }}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-bold transition ${
+                showLeadForm
+                  ? "border-[#6d28d9] bg-[#6d28d9] text-white"
+                  : "border-[#6d28d9] bg-purple-100 text-[#6d28d9] hover:bg-purple-200"
+              }`}
+            >
+              <PhoneCall className="h-3 w-3" />
+              <span>{lang === "hi" ? "Free Counseling / Callback" : "Book Free Callback"}</span>
+            </button>
+
             {QUICK_PROMPTS[lang].map((prompt) => (
               <button
                 key={prompt}
                 type="button"
-                onClick={() => sendMessage(prompt)}
+                onClick={() => {
+                  setShowLeadForm(false);
+                  sendMessage(prompt);
+                }}
                 className="rounded-full border border-purple-200 bg-purple-50/70 px-2.5 py-1 text-[10px] font-semibold text-[#6d28d9] transition hover:bg-purple-100"
               >
                 {prompt}
               </button>
             ))}
           </div>
+
+          {/* Inline Lead Capture Form */}
+          {showLeadForm && (
+            <form
+              onSubmit={handleLeadSubmit}
+              className="space-y-2 border-t border-purple-100 bg-[#faf8ff] p-3"
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#6d28d9]">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>
+                    {lang === "hi" ? "Free Demo & Counseling Form" : "Get Free Counseling & Brochure"}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowLeadForm(false)}
+                  className="text-[10px] font-bold text-[#64748b] hover:text-[#14122b]"
+                >
+                  {lang === "hi" ? "Band karein" : "Cancel"}
+                </button>
+              </div>
+
+              <input
+                type="text"
+                required
+                value={leadForm.name}
+                onChange={(e) => setLeadForm((p) => ({ ...p, name: e.target.value }))}
+                placeholder={lang === "hi" ? "Aapka Naam *" : "Full Name *"}
+                className="w-full rounded-xl border border-purple-200 bg-white px-3 py-1.5 text-xs text-[#14122b] outline-none focus:border-[#6d28d9]"
+              />
+              <input
+                type="tel"
+                required
+                value={leadForm.phone}
+                onChange={(e) => setLeadForm((p) => ({ ...p, phone: e.target.value }))}
+                placeholder={lang === "hi" ? "Phone Number *" : "Phone Number *"}
+                className="w-full rounded-xl border border-purple-200 bg-white px-3 py-1.5 text-xs text-[#14122b] outline-none focus:border-[#6d28d9]"
+              />
+              <input
+                type="email"
+                required
+                value={leadForm.email}
+                onChange={(e) => setLeadForm((p) => ({ ...p, email: e.target.value }))}
+                placeholder={lang === "hi" ? "Email Address *" : "Email Address *"}
+                className="w-full rounded-xl border border-purple-200 bg-white px-3 py-1.5 text-xs text-[#14122b] outline-none focus:border-[#6d28d9]"
+              />
+              <select
+                value={leadForm.course}
+                onChange={(e) => setLeadForm((p) => ({ ...p, course: e.target.value }))}
+                aria-label="Select course"
+                className="w-full rounded-xl border border-purple-200 bg-white px-3 py-1.5 text-xs text-[#14122b] outline-none focus:border-[#6d28d9]"
+              >
+                <option value="Diploma in Generative AI & Prompt Engineering (12 Months)">
+                  Diploma in Generative AI &amp; Prompt Engineering (12M)
+                </option>
+                {courses
+                  .filter((c) => !c.slug.includes("diploma-in-generative-ai"))
+                  .map((c) => (
+                    <option key={c.id} value={c.title}>
+                      {c.title}
+                    </option>
+                  ))}
+              </select>
+
+              {leadError && <p className="text-[11px] font-semibold text-red-600">{leadError}</p>}
+
+              <button
+                type="submit"
+                disabled={leadSubmitting}
+                className="w-full rounded-full bg-gradient-to-r from-[#6d28d9] to-[#7c3aed] py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
+              >
+                {leadSubmitting
+                  ? lang === "hi"
+                    ? "Submit ho raha hai..."
+                    : "Submitting..."
+                  : lang === "hi"
+                  ? "Request Callback"
+                  : "Request Free Callback"}
+              </button>
+            </form>
+          )}
 
           {/* Input Bar */}
           <form

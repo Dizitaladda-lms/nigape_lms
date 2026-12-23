@@ -1,191 +1,414 @@
 "use client";
-import { useState } from "react";
 
-const jobs = [
-  { title:"Prompt Engineer", cat:"Core AI", inr:"₹8L – ₹28L", usd:"$80K – $175K", pop:94, demand:"Explosive", growth:340, skills:["ChatGPT","Claude","LangChain","Gemini"] },
-  { title:"LLM Fine-tuning Engineer", cat:"Core AI", inr:"₹14L – ₹40L", usd:"$120K – $250K", pop:88, demand:"Very High", growth:290, skills:["LoRA","QLoRA","Hugging Face","PEFT"] },
-  { title:"Generative AI Developer", cat:"Engineering", inr:"₹10L – ₹35L", usd:"$100K – $200K", pop:90, demand:"Explosive", growth:320, skills:["RAG","LangChain","Vector DBs","APIs"] },
-  { title:"ML Engineer", cat:"Engineering", inr:"₹12L – ₹45L", usd:"$110K – $220K", pop:91, demand:"Very High", growth:210, skills:["PyTorch","TensorFlow","Python","MLOps"] },
-  { title:"AI/ML Researcher", cat:"Research", inr:"₹15L – ₹60L", usd:"$130K – $300K", pop:78, demand:"High", growth:180, skills:["Transformers","RLHF","CUDA","Papers"] },
-  { title:"AI Product Manager", cat:"Product", inr:"₹18L – ₹50L", usd:"$140K – $260K", pop:82, demand:"High", growth:160, skills:["Roadmapping","AI Ethics","GPT APIs","Analytics"] },
-  { title:"AI Data Scientist", cat:"Data", inr:"₹9L – ₹32L", usd:"$90K – $180K", pop:86, demand:"High", growth:140, skills:["Pandas","SQL","Scikit-learn","Tableau"] },
-  { title:"NLP Engineer", cat:"Engineering", inr:"₹10L – ₹36L", usd:"$100K – $195K", pop:80, demand:"High", growth:150, skills:["BERT","SpaCy","Transformers","NLTK"] },
-  { title:"Computer Vision Engineer", cat:"Engineering", inr:"₹11L – ₹38L", usd:"$105K – $210K", pop:75, demand:"Steady", growth:120, skills:["OpenCV","YOLO","Diffusion Models","GANs"] },
-  { title:"AI Ethics & Policy Lead", cat:"Strategy", inr:"₹20L – ₹55L", usd:"$150K – $280K", pop:65, demand:"Emerging", growth:190, skills:["Policy","Bias Auditing","Governance","Research"] },
+import { useState } from "react";
+import { BarChart3, Briefcase, TrendingUp } from "lucide-react";
+
+const JOBS = [
+  {
+    title: "Prompt Engineer",
+    shortTitle: "Prompt Eng.",
+    cat: "Core AI",
+    inr: "₹8L – ₹28L",
+    maxInr: 28,
+    usd: "$80K – $175K",
+    pop: 94,
+    demand: "Explosive",
+    growth: 340,
+    skills: ["ChatGPT", "Claude", "LangChain", "Gemini"],
+  },
+  {
+    title: "Generative AI Developer",
+    shortTitle: "GenAI Dev",
+    cat: "Engineering",
+    inr: "₹10L – ₹35L",
+    maxInr: 35,
+    usd: "$100K – $200K",
+    pop: 90,
+    demand: "Explosive",
+    growth: 320,
+    skills: ["RAG", "LangChain", "Vector DBs", "APIs"],
+  },
+  {
+    title: "LLM Fine-tuning Engineer",
+    shortTitle: "LLM Fine-tune",
+    cat: "Core AI",
+    inr: "₹14L – ₹40L",
+    maxInr: 40,
+    usd: "$120K – $250K",
+    pop: 88,
+    demand: "Very High",
+    growth: 290,
+    skills: ["LoRA", "QLoRA", "Hugging Face", "PEFT"],
+  },
+  {
+    title: "ML Engineer",
+    shortTitle: "ML Eng.",
+    cat: "Engineering",
+    inr: "₹12L – ₹45L",
+    maxInr: 45,
+    usd: "$110K – $220K",
+    pop: 91,
+    demand: "Very High",
+    growth: 210,
+    skills: ["PyTorch", "TensorFlow", "Python", "MLOps"],
+  },
+  {
+    title: "AI Ethics & Policy Lead",
+    shortTitle: "AI Policy",
+    cat: "Strategy",
+    inr: "₹20L – ₹55L",
+    maxInr: 55,
+    usd: "$150K – $280K",
+    pop: 65,
+    demand: "Emerging",
+    growth: 190,
+    skills: ["Policy", "Bias Auditing", "Governance", "Research"],
+  },
+  {
+    title: "AI/ML Researcher",
+    shortTitle: "AI Researcher",
+    cat: "Research",
+    inr: "₹15L – ₹60L",
+    maxInr: 60,
+    usd: "$130K – $300K",
+    pop: 78,
+    demand: "High",
+    growth: 180,
+    skills: ["Transformers", "RLHF", "CUDA", "Papers"],
+  },
+  {
+    title: "AI Product Manager",
+    shortTitle: "AI PM",
+    cat: "Product",
+    inr: "₹18L – ₹50L",
+    maxInr: 50,
+    usd: "$140K – $260K",
+    pop: 82,
+    demand: "High",
+    growth: 160,
+    skills: ["Roadmapping", "AI Ethics", "GPT APIs", "Analytics"],
+  },
+  {
+    title: "NLP Engineer",
+    shortTitle: "NLP Eng.",
+    cat: "Engineering",
+    inr: "₹10L – ₹36L",
+    maxInr: 36,
+    usd: "$100K – $195K",
+    pop: 80,
+    demand: "High",
+    growth: 150,
+    skills: ["BERT", "SpaCy", "Transformers", "NLTK"],
+  },
+  {
+    title: "AI Data Scientist",
+    shortTitle: "Data Scientist",
+    cat: "Data",
+    inr: "₹9L – ₹32L",
+    maxInr: 32,
+    usd: "$90K – $180K",
+    pop: 86,
+    demand: "High",
+    growth: 140,
+    skills: ["Pandas", "SQL", "Scikit-learn", "Tableau"],
+  },
+  {
+    title: "Computer Vision Engineer",
+    shortTitle: "CV Eng.",
+    cat: "Engineering",
+    inr: "₹11L – ₹38L",
+    maxInr: 38,
+    usd: "$105K – $210K",
+    pop: 75,
+    demand: "Steady",
+    growth: 120,
+    skills: ["OpenCV", "YOLO", "Diffusion Models", "GANs"],
+  },
 ];
 
-const demandCfg = {
-  "Explosive":  { bg:"#6d28d9",  border:"#6d28d9",  color:"#ffffff", pulse:true  },
-  "Very High":  { bg:"#f3e8ff", border:"#d8b4fe", color:"#6d28d9", pulse:false },
-  "High":       { bg:"#ede9fe", border:"#c4b5fd", color:"#4c1d95", pulse:false },
-  "Steady":     { bg:"#f1f5f9", border:"#cbd5e1", color:"#334155", pulse:false },
-  "Emerging":   { bg:"#f3e8ff", border:"#d8b4fe", color:"#6d28d9", pulse:false },
-};
+const CATEGORIES = ["All", "Core AI", "Engineering", "Research", "Product", "Data", "Strategy"];
 
-const catColor = {
-  "Core AI":     ["#f3e8ff", "#d8b4fe", "#6d28d9"],
-  "Engineering": ["#ede9fe", "#c4b5fd", "#4c1d95"],
-  "Research":    ["#fae8ff", "#e9d5ff", "#7e22ce"],
-  "Product":     ["#f3e8ff", "#d8b4fe", "#6d28d9"],
-  "Data":        ["#e0e7ff", "#c7d2fe", "#3730a3"],
-  "Strategy":    ["#f1f5f9", "#cbd5e1", "#334155"],
-};
-
-const cats = ["All","Core AI","Engineering","Research","Product","Data","Strategy"];
-
-function barGradient(pop) {
-  if (pop >= 88) return "linear-gradient(90deg,#7c3aed,#6d28d9)";
-  if (pop >= 78) return "linear-gradient(90deg,#a78bfa,#7c3aed)";
-  return "linear-gradient(90deg,#c4b5fd,#8b5cf6)";
-}
+const METRICS = [
+  { id: "growth", label: "YoY Growth (%)", max: 360, format: (j) => `+${j.growth}%`, value: (j) => j.growth },
+  { id: "salary", label: "Max India Package (₹ LPA)", max: 65, format: (j) => `₹${j.maxInr}L`, value: (j) => j.maxInr },
+  { id: "pop", label: "Demand Score (%)", max: 100, format: (j) => `${j.pop}%`, value: (j) => j.pop },
+];
 
 export default function AIJobsSection() {
-  const [sortKey, setSortKey] = useState("popularity");
   const [filter, setFilter] = useState("All");
+  const [metricId, setMetricId] = useState("growth");
+  const [selectedTitle, setSelectedTitle] = useState(JOBS[0].title);
 
-  const sorted = [...jobs]
-    .filter(j => filter === "All" || j.cat === filter)
-    .sort((a, b) => {
-      if (sortKey === "popularity") return b.pop - a.pop;
-      if (sortKey === "growth")     return b.growth - a.growth;
-      if (sortKey === "salary")     return parseInt(b.inr.replace(/[^0-9]/g,"")) - parseInt(a.inr.replace(/[^0-9]/g,""));
-      return 0;
-    });
+  const visibleJobs = JOBS.filter((j) => filter === "All" || j.cat === filter);
+  const activeMetric = METRICS.find((m) => m.id === metricId) || METRICS[0];
+  const activeJob = visibleJobs.find((j) => j.title === selectedTitle) || visibleJobs[0];
+
+  const svgWidth = 820;
+  const svgHeight = 250;
+
+  // Build smooth SVG trend polyline across visible bars
+  const trendPoints = visibleJobs
+    .map((job, idx) => {
+      const step = svgWidth / Math.max(visibleJobs.length, 1);
+      const x = step * idx + step / 2;
+      const ratio = activeMetric.value(job) / activeMetric.max;
+      const y = svgHeight - 28 - ratio * (svgHeight - 54);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-        .ns-wrap { background:#ffffff; border-radius:24px; overflow:hidden; font-family:'Poppins',sans-serif; border:1px solid #e9d5ff; box-shadow:0 16px 40px rgba(109,40,217,0.08); }
-        .ns-hero { background:linear-gradient(135deg,#f5f0ff 0%,#ffffff 70%); padding:36px 32px 28px; border-bottom:1px solid #ede9fe; position:relative; overflow:hidden; }
-        .ns-badge { display:inline-flex; align-items:center; gap:7px; background:#f3e8ff; border:1px solid #d8b4fe; border-radius:100px; padding:5px 14px; font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:#6d28d9; font-family:'JetBrains Mono',monospace; font-weight:700; margin-bottom:18px; }
-        .ns-dot { width:6px; height:6px; border-radius:50%; background:#6d28d9; animation:ns-blink 1.4s ease-in-out infinite; }
-        @keyframes ns-blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
-        .ns-h1 { font-family:'Poppins',sans-serif; font-size:clamp(24px,4vw,34px); font-weight:800; color:#14122b; letter-spacing:-0.5px; line-height:1.15; margin-bottom:10px; }
-        .ns-h1 span { color:#6d28d9; }
-        .ns-sub { font-size:13px; color:#4b4866; line-height:1.65; max-width:500px; font-family:'Poppins',sans-serif; }
-        .ns-stats { display:flex; border-bottom:1px solid #ede9fe; background:#faf8ff; }
-        .ns-stat { flex:1; padding:16px 20px; text-align:center; border-right:1px solid #ede9fe; }
-        .ns-stat:last-child { border-right:none; }
-        .ns-sn { font-family:'Poppins',sans-serif; font-size:18px; font-weight:800; color:#6d28d9; }
-        .ns-sl { font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:#64748b; font-family:'JetBrains Mono',monospace; margin-top:3px; font-weight:600; }
-        .ns-ctrl { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 28px; border-bottom:1px solid #ede9fe; background:#ffffff; }
-        .ns-pills { display:flex; gap:6px; flex-wrap:wrap; }
-        .ns-pill { padding:5px 13px; border-radius:100px; border:1px solid #ddd6fe; background:#ffffff; color:#4b4866; font-size:11px; font-family:'JetBrains Mono',monospace; font-weight:600; cursor:pointer; transition:all 0.18s; }
-        .ns-pill:hover { border-color:#6d28d9; color:#6d28d9; }
-        .ns-pill.on { background:#6d28d9; border-color:#6d28d9; color:#ffffff; }
-        .ns-sorts { display:flex; gap:6px; align-items:center; }
-        .ns-slbl { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#64748b; font-family:'JetBrains Mono',monospace; font-weight:600; }
-        .ns-sbtn { padding:5px 11px; border-radius:7px; border:1px solid #ddd6fe; background:#faf8ff; color:#4b4866; font-size:11px; font-family:'JetBrains Mono',monospace; font-weight:600; cursor:pointer; transition:all 0.18s; }
-        .ns-sbtn.on { border-color:#6d28d9; background:#6d28d9; color:#ffffff; }
-        .ns-tbl { overflow-x:auto; background:#ffffff; }
-        .ns-tbl table { width:100%; border-collapse:collapse; min-width:820px; }
-        .ns-tbl thead tr { background:#f5f0ff; border-bottom:1px solid #e9d5ff; }
-        .ns-tbl th { padding:12px 16px; font-size:10px; letter-spacing:1.6px; text-transform:uppercase; color:#4b4866; font-family:'JetBrains Mono',monospace; font-weight:700; text-align:left; white-space:nowrap; }
-        .ns-tbl th:first-child { padding-left:28px; } .ns-tbl th:last-child { padding-right:28px; }
-        .ns-tbl tbody tr { border-bottom:1px solid #f3e8ff; transition:background 0.15s; }
-        .ns-tbl tbody tr:last-child { border-bottom:none; }
-        .ns-tbl tbody tr:hover { background:#faf8ff; }
-        .ns-tbl td { padding:15px 16px; vertical-align:middle; font-family:'Poppins',sans-serif; }
-        .ns-tbl td:first-child { padding-left:28px; } .ns-tbl td:last-child { padding-right:28px; }
-        .ns-rank { font-family:'JetBrains Mono',monospace; font-size:11px; color:#64748b; font-weight:600; }
-        .ns-jname { font-size:14px; font-weight:700; color:#14122b; margin-bottom:4px; font-family:'Poppins',sans-serif; }
-        .ns-jcat { display:inline-block; font-size:9.5px; padding:2px 8px; border-radius:100px; font-family:'JetBrains Mono',monospace; font-weight:600; }
-        .ns-inr { font-size:13px; font-weight:700; color:#14122b; font-family:'Poppins',sans-serif; margin-bottom:2px; }
-        .ns-usd { font-size:10.5px; color:#64748b; font-family:'JetBrains Mono',monospace; }
-        .ns-pbar { display:flex; align-items:center; gap:8px; }
-        .ns-pbg { flex:1; height:6px; border-radius:100px; background:#ede9fe; overflow:hidden; min-width:70px; }
-        .ns-pfill { height:100%; border-radius:100px; }
-        .ns-pnum { font-family:'JetBrains Mono',monospace; font-size:12px; color:#2e2a4a; font-weight:600; min-width:30px; text-align:right; }
-        .ns-dbadge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:100px; font-size:10.5px; font-family:'Poppins',sans-serif; font-weight:600; }
-        .ns-ddot { width:5px; height:5px; border-radius:50%; display:inline-block; }
-        .ns-grow { font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; color:#6d28d9; }
-        .ns-stags { display:flex; gap:4px; flex-wrap:wrap; }
-        .ns-stag { font-size:10px; padding:3px 8px; border-radius:6px; background:#f5f0ff; border:1px solid #ddd6fe; color:#3b3759; font-family:'JetBrains Mono',monospace; font-weight:600; white-space:nowrap; }
-        .ns-footer { padding:14px 32px; text-align:center; font-family:'Poppins',sans-serif; font-size:11px; color:#64748b; border-top:1px solid #ede9fe; background:#faf8ff; }
-        .ns-footer b { color:#6d28d9; font-weight:700; }
-        @media(max-width:700px){ .ns-hero{padding:28px 20px 22px} .ns-ctrl{padding:12px 16px} .ns-footer{padding:12px 20px} }
-      `}</style>
-
-      <section className="ns-wrap mb-8">
-        {/* Hero */}
-        <div className="ns-hero">
-          <div className="ns-badge"><span className="ns-dot" />NIGAPE · GK2 Delhi · 2025</div>
-          <h2 className="ns-h1">AI Career <span>Landscape</span></h2>
-          <p className="ns-sub">Top AI roles, salary packages, and growth trajectories shaping India&apos;s future workforce — curated by NIGAPE Research Desk.</p>
+    <section className="relative bg-gradient-to-b from-white via-[#faf8ff] to-[#f3edff] px-5 py-16 text-[#14122b] sm:px-8">
+      <div className="mx-auto max-w-[1400px] overflow-hidden rounded-3xl border border-purple-200/80 bg-white shadow-[0_20px_50px_rgba(109,40,217,0.1)]">
+        {/* Header */}
+        <div className="border-b border-purple-100 bg-gradient-to-r from-[#f5f0ff] via-white to-[#faf8ff] px-6 py-8 sm:px-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-xs">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#6d28d9]" />
+            <span>NIGAPE · GK2 Delhi · 2025</span>
+          </div>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#14122b] sm:text-4xl">
+            AI Career <span className="text-[#6d28d9]">Landscape</span>
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-[#4b4866] sm:text-base">
+            Top AI roles, salary packages, and growth trajectories shaping India&apos;s future workforce — curated by NIGAPE Research Desk.
+          </p>
         </div>
 
-        {/* Stats */}
-        <div className="ns-stats">
-          {[["10+","AI Roles"],["₹8L+","Avg Entry CTC"],["290%","Avg YoY Growth"],["2025","Data Updated"]].map(([n,l])=>(
-            <div className="ns-stat" key={l}><div className="ns-sn">{n}</div><div className="ns-sl">{l}</div></div>
+        {/* KPI Summary Strip */}
+        <div className="grid grid-cols-2 divide-x divide-y divide-purple-100 border-b border-purple-100 bg-[#faf8ff] sm:grid-cols-4 sm:divide-y-0">
+          {[
+            ["10+", "High-Demand AI Roles"],
+            ["₹8L – ₹60L", "India CTC Range"],
+            ["+340%", "Peak YoY Growth"],
+            ["Interactive", "Click Any Bar to Inspect"],
+          ].map(([val, lbl]) => (
+            <div key={lbl} className="px-4 py-4 text-center">
+              <div className="text-lg font-extrabold text-[#6d28d9] sm:text-xl">{val}</div>
+              <div className="mt-0.5 text-[11px] font-semibold text-[#64748b] uppercase tracking-wider">
+                {lbl}
+              </div>
+            </div>
           ))}
         </div>
 
-        {/* Controls */}
-        <div className="ns-ctrl">
-          <div className="ns-pills">
-            {cats.map(c=>(
-              <button key={c} className={`ns-pill${filter===c?" on":""}`} onClick={()=>setFilter(c)}>{c}</button>
+        {/* Filter & Metric Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-purple-100 bg-white px-6 py-4">
+          <div className="flex flex-wrap gap-1.5">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setFilter(cat)}
+                className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                  filter === cat
+                    ? "border-[#6d28d9] bg-[#6d28d9] text-white shadow-sm"
+                    : "border-purple-200 bg-[#faf8ff] text-[#4b4866] hover:border-purple-300 hover:text-[#6d28d9]"
+                }`}
+              >
+                {cat}
+              </button>
             ))}
           </div>
-          <div className="ns-sorts">
-            <span className="ns-slbl">Sort:</span>
-            {["popularity","growth","salary"].map(k=>(
-              <button key={k} className={`ns-sbtn${sortKey===k?" on":""}`} onClick={()=>setSortKey(k)}>
-                {k.charAt(0).toUpperCase()+k.slice(1)}
+
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-purple-100 bg-[#faf8ff] p-1">
+            {METRICS.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setMetricId(m.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  metricId === m.id
+                    ? "bg-white text-[#6d28d9] shadow-sm"
+                    : "text-[#64748b] hover:text-[#14122b]"
+                }`}
+              >
+                <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{m.label}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Table */}
-        <div className="ns-tbl">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th><th>Job Role</th><th>India Package</th><th>Global Package</th>
-                <th>Popularity</th><th>Demand</th><th>YoY Growth</th><th>Key Skills</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map((j,i)=>{
-                const d=demandCfg[j.demand];
-                const cc=catColor[j.cat]||["rgba(255,255,255,0.07)","rgba(255,255,255,0.2)","#fff"];
-                return (
-                  <tr key={j.title}>
-                    <td><span className="ns-rank">{String(i+1).padStart(2,"0")}</span></td>
-                    <td>
-                      <div className="ns-jname">{j.title}</div>
-                      <span className="ns-jcat" style={{background:cc[0],border:`1px solid ${cc[1]}`,color:cc[2]}}>{j.cat}</span>
-                    </td>
-                    <td><div className="ns-inr">{j.inr}</div><div className="ns-usd">per annum</div></td>
-                    <td><div className="ns-inr" style={{fontSize:"12px",color:"#6d28d9"}}>{j.usd}</div><div className="ns-usd">USD / yr</div></td>
-                    <td>
-                      <div className="ns-pbar">
-                        <div className="ns-pbg"><div className="ns-pfill" style={{width:`${j.pop}%`,background:barGradient(j.pop)}} /></div>
-                        <span className="ns-pnum">{j.pop}%</span>
-                      </div>
-                    </td>
-                    <td>
-                      <span className="ns-dbadge" style={{background:d.bg,border:`1px solid ${d.border}`,color:d.color}}>
-                        <span className="ns-ddot" style={{background:d.color,animation:d.pulse?"ns-blink 1.2s ease-in-out infinite":"none"}} />
-                        {j.demand}
-                      </span>
-                    </td>
-                    <td><span className="ns-grow">+{j.growth}%</span></td>
-                    <td><div className="ns-stags">{j.skills.map(s=><span className="ns-stag" key={s}>{s}</span>)}</div></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        {/* Interactive Graph + Selected Role Inspector */}
+        <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12">
+          {/* Bar + Trend Line Chart */}
+          <div className="rounded-2xl border border-purple-100 bg-[#faf8ff] p-5 lg:col-span-8">
+            <div className="mb-4 flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-[#6d28d9] uppercase">
+                <TrendingUp className="h-4 w-4" aria-hidden="true" />
+                <span>{activeMetric.label} by AI Role</span>
+              </span>
+              <span className="text-[11px] font-semibold text-[#64748b]">
+                Click or hover bars to inspect
+              </span>
+            </div>
 
-        <div className="ns-footer">
-          Data from LinkedIn · Naukri · Glassdoor · Industry Reports &nbsp;·&nbsp; <b>NIGAPE Research Desk 2025</b>
+            <div className="overflow-x-auto">
+              <div className="relative min-w-[640px] pt-6">
+                {/* Background Gridlines */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-10 top-6 flex flex-col justify-between">
+                  {[100, 75, 50, 25, 0].map((tick) => (
+                    <div key={tick} className="w-full border-b border-dashed border-purple-200/70" />
+                  ))}
+                </div>
+
+                {/* SVG Trend Line Overlay */}
+                {visibleJobs.length > 1 && (
+                  <svg
+                    viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-x-0 bottom-10 top-6 h-[220px] w-full"
+                    aria-hidden="true"
+                  >
+                    <polyline
+                      fill="none"
+                      stroke="#a855f7"
+                      strokeWidth="2.5"
+                      strokeDasharray="5 4"
+                      points={trendPoints}
+                    />
+                  </svg>
+                )}
+
+                {/* Bars */}
+                <div className="relative z-10 flex h-[220px] items-end justify-around gap-2 px-2">
+                  {visibleJobs.map((job) => {
+                    const pct = Math.max(
+                      12,
+                      Math.round((activeMetric.value(job) / activeMetric.max) * 100)
+                    );
+                    const isSelected = activeJob?.title === job.title;
+
+                    return (
+                      <button
+                        key={job.title}
+                        type="button"
+                        onClick={() => setSelectedTitle(job.title)}
+                        onMouseEnter={() => setSelectedTitle(job.title)}
+                        className="group flex h-full flex-1 flex-col items-center justify-end focus:outline-none"
+                      >
+                        <span
+                          className={`mb-1.5 text-[11px] font-extrabold transition ${
+                            isSelected ? "text-[#6d28d9] scale-110" : "text-[#4b4866]"
+                          }`}
+                        >
+                          {activeMetric.format(job)}
+                        </span>
+                        <div
+                          style={{ height: `${pct}%` }}
+                          className={`w-full max-w-[44px] rounded-t-xl transition-all duration-300 ${
+                            isSelected
+                              ? "bg-gradient-to-t from-[#6d28d9] to-[#a855f7] shadow-[0_8px_22px_rgba(109,40,217,0.35)]"
+                              : "bg-gradient-to-t from-purple-300 to-purple-200 group-hover:from-[#7c3aed] group-hover:to-[#a855f7]"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* X-Axis Labels */}
+                <div className="mt-2 flex items-start justify-around gap-2 px-2">
+                  {visibleJobs.map((job) => {
+                    const isSelected = activeJob?.title === job.title;
+                    return (
+                      <div
+                        key={job.title}
+                        className={`flex-1 text-center text-[10px] leading-tight font-bold ${
+                          isSelected ? "text-[#6d28d9]" : "text-[#4b4866]"
+                        }`}
+                      >
+                        {job.shortTitle}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Active Role Breakdown Card */}
+          {activeJob && (
+            <div className="flex flex-col justify-between rounded-2xl border border-purple-200 bg-white p-5 shadow-sm lg:col-span-4">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-purple-100 px-3 py-1 text-[11px] font-bold text-[#6d28d9]">
+                    {activeJob.cat}
+                  </span>
+                  <span className="rounded-full bg-[#6d28d9] px-3 py-1 text-[11px] font-bold text-white">
+                    {activeJob.demand} Demand
+                  </span>
+                </div>
+
+                <div className="mt-4 flex items-center gap-2.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#6d28d9]">
+                    <Briefcase className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-xl font-extrabold text-[#14122b]">
+                    {activeJob.title}
+                  </h3>
+                </div>
+
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-purple-100 bg-[#faf8ff] p-3">
+                    <span className="block text-[10px] font-bold text-[#64748b] uppercase">
+                      India Package
+                    </span>
+                    <span className="mt-1 block text-sm font-extrabold text-[#14122b]">
+                      {activeJob.inr}
+                    </span>
+                  </div>
+                  <div className="rounded-xl border border-purple-100 bg-[#faf8ff] p-3">
+                    <span className="block text-[10px] font-bold text-[#64748b] uppercase">
+                      Global Package
+                    </span>
+                    <span className="mt-1 block text-sm font-extrabold text-[#6d28d9]">
+                      {activeJob.usd}
+                    </span>
+                  </div>
+                  <div className="rounded-xl border border-purple-100 bg-[#faf8ff] p-3">
+                    <span className="block text-[10px] font-bold text-[#64748b] uppercase">
+                      YoY Growth
+                    </span>
+                    <span className="mt-1 block text-sm font-extrabold text-emerald-600">
+                      +{activeJob.growth}%
+                    </span>
+                  </div>
+                  <div className="rounded-xl border border-purple-100 bg-[#faf8ff] p-3">
+                    <span className="block text-[10px] font-bold text-[#64748b] uppercase">
+                      Popularity
+                    </span>
+                    <span className="mt-1 block text-sm font-extrabold text-[#14122b]">
+                      {activeJob.pop}%
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-5">
+                  <span className="block text-[11px] font-bold tracking-wider text-[#64748b] uppercase">
+                    Key Skills Required
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {activeJob.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-lg border border-purple-200 bg-purple-50 px-2.5 py-1 text-xs font-bold text-[#6d28d9]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 border-t border-purple-100 pt-3 text-[11px] text-[#64748b]">
+                Data from LinkedIn · Naukri · Glassdoor ·{" "}
+                <strong className="text-[#6d28d9]">NIGAPE Research Desk 2025</strong>
+              </div>
+            </div>
+          )}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
