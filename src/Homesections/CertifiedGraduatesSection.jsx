@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { GraduationCap, X } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight, GraduationCap, X } from "lucide-react";
 
 const CERTIFICATES = [
   { id: "rohit", image: "/certs/cert-rohit.png" },
@@ -12,34 +12,86 @@ const CERTIFICATES = [
   { id: "jashneet", image: "/certs/cert-jashneet.png" },
 ];
 
+const RAY_FRACTIONS = [0.06, 0.28, 0.5, 0.72, 0.94];
+
 export default function CertifiedGraduatesSection() {
-  const trackRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [zoomCert, setZoomCert] = useState(null);
+  const [beam, setBeam] = useState(null);
   const prefersReducedMotion = useReducedMotion();
 
+  const stageRef = useRef(null);
+  const certMeasureRef = useRef(null);
+  const palmRef = useRef(null);
+
+  const currentCert = CERTIFICATES[activeIndex];
+
+  const goPrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + CERTIFICATES.length) % CERTIFICATES.length);
+  }, []);
+
+  const goNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % CERTIFICATES.length);
+  }, []);
+
+  // Auto-change certificate every 3.5 seconds
   useEffect(() => {
     if (paused || zoomCert || prefersReducedMotion) return undefined;
-    let frameId;
-    let lastTime = performance.now();
-
-    const step = (now) => {
-      const el = trackRef.current;
-      const dt = now - lastTime;
-      lastTime = now;
-      if (el) {
-        el.scrollLeft += dt * 0.065;
-        const halfWidth = el.scrollWidth / 2;
-        if (halfWidth > 0 && el.scrollLeft >= halfWidth) {
-          el.scrollLeft -= halfWidth;
-        }
-      }
-      frameId = requestAnimationFrame(step);
-    };
-
-    frameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frameId);
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % CERTIFICATES.length);
+    }, 3500);
+    return () => clearInterval(timer);
   }, [paused, zoomCert, prefersReducedMotion]);
+
+  // Calculate exact beam geometry from robot palm to certificate bottom-left & bottom-right corners
+  const recalcBeam = useCallback(() => {
+    const stageEl = stageRef.current;
+    const certEl = certMeasureRef.current;
+    const palmEl = palmRef.current;
+    if (!stageEl || !certEl || !palmEl) return;
+
+    const stageRect = stageEl.getBoundingClientRect();
+    const certRect = certEl.getBoundingClientRect();
+    const palmRect = palmEl.getBoundingClientRect();
+
+    if (stageRect.width === 0 || certRect.width === 0) return;
+
+    setBeam({
+      width: stageRect.width,
+      height: stageRect.height,
+      palmX: palmRect.left + palmRect.width / 2 - stageRect.left,
+      palmY: palmRect.top + palmRect.height / 2 - stageRect.top,
+      certLeft: certRect.left - stageRect.left,
+      certRight: certRect.right - stageRect.left,
+      certBottom: certRect.bottom - stageRect.top,
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    const frameId = requestAnimationFrame(recalcBeam);
+    return () => cancelAnimationFrame(frameId);
+  }, [activeIndex, recalcBeam]);
+
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    const certEl = certMeasureRef.current;
+    const palmEl = palmRef.current;
+
+    const observer = new ResizeObserver(() => {
+      recalcBeam();
+    });
+
+    if (stageEl) observer.observe(stageEl);
+    if (certEl) observer.observe(certEl);
+    if (palmEl) observer.observe(palmEl);
+
+    window.addEventListener("resize", recalcBeam);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", recalcBeam);
+    };
+  }, [recalcBeam]);
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5f0ff] to-[#ede5ff] px-5 py-16 text-[#14122b] sm:px-8">
@@ -59,181 +111,192 @@ export default function CertifiedGraduatesSection() {
           </p>
         </div>
 
-        {/* Transparent Hologram Projection Stage on Light Theme */}
-        <div className="relative py-4">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-4">
-            {/* Left (50% on lg, Top on mobile): Continuously Crawling Hologram Certificates */}
-            <div
-              className="order-1 relative z-20 flex flex-col items-center lg:col-span-6"
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
+        {/* Vertical Hologram Stage: Certificate Centered on Top, Large Robot Below */}
+        <div
+          ref={stageRef}
+          className="relative mx-auto flex max-w-5xl flex-col items-center pt-2"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {/* Layer 1 (z-10): Dynamic Hologram Light Beam behind Certificate and Robot */}
+          {beam && (
+            <motion.svg
+              viewBox={`0 0 ${beam.width} ${beam.height}`}
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { opacity: [0.76, 0.98, 0.82, 1, 0.76] }
+              }
+              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
             >
-              {/* Direct Floating Hologram Certificates (No outer container box, joined flush side-by-side) */}
-              <motion.div
-                animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
-                transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-                className="relative w-full max-w-[600px] overflow-hidden shadow-[0_18px_48px_rgba(109,40,217,0.28)]"
-              >
-                {/* Infinite Seamless Joined Crawl Track */}
-                <div
-                  ref={trackRef}
-                  className="flex gap-0 overflow-x-hidden"
+              <defs>
+                <linearGradient
+                  id="hologram-beam-gradient"
+                  gradientUnits="userSpaceOnUse"
+                  x1={beam.palmX}
+                  y1={beam.palmY}
+                  x2={beam.palmX}
+                  y2={beam.certBottom}
                 >
-                  {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
-                    <button
-                      key={`${cert.id}-${idx}`}
-                      type="button"
-                      onClick={() => setZoomCert(cert)}
-                      className="block w-full shrink-0 overflow-hidden bg-white focus:outline-none"
-                      title="Click to zoom certificate"
-                    >
-                      <img
-                        src={cert.image}
-                        alt="Certificate in Generative AI"
-                        decoding="sync"
-                        className="aspect-[1.414/1] w-full object-contain [image-rendering:-webkit-optimize-contrast]"
-                      />
-                    </button>
-                  ))}
-                </div>
-              </motion.div>
+                  <stop offset="0%" stopColor="rgba(91, 33, 182, 0.58)" />
+                  <stop offset="55%" stopColor="rgba(109, 40, 217, 0.28)" />
+                  <stop offset="100%" stopColor="rgba(124, 58, 237, 0.08)" />
+                </linearGradient>
+              </defs>
+
+              <polygon
+                points={`${beam.palmX},${beam.palmY} ${beam.certLeft},${beam.certBottom} ${beam.certRight},${beam.certBottom}`}
+                fill="url(#hologram-beam-gradient)"
+              />
+
+              {RAY_FRACTIONS.map((fraction, idx) => {
+                const targetX = beam.certLeft + (beam.certRight - beam.certLeft) * fraction;
+                return (
+                  <motion.line
+                    key={fraction}
+                    x1={beam.palmX}
+                    y1={beam.palmY}
+                    x2={targetX}
+                    y2={beam.certBottom}
+                    stroke="rgba(109, 40, 217, 0.42)"
+                    strokeWidth="1.5"
+                    strokeDasharray="7 9"
+                    animate={
+                      prefersReducedMotion
+                        ? undefined
+                        : { strokeDashoffset: [0, -32] }
+                    }
+                    transition={{
+                      duration: 1.6 + idx * 0.15,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                  />
+                );
+              })}
+            </motion.svg>
+          )}
+
+          {/* Layer 2 (z-20): Certificate Centered on Top with Previous / Next Arrows */}
+          <div className="relative z-20 flex w-full items-center justify-center gap-3 sm:gap-6">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous certificate"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white/90 text-[#6d28d9] shadow-md transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            <div
+              ref={certMeasureRef}
+              className="relative inline-flex items-center justify-center"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentCert.id}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 34, scale: 0.84 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -12, scale: 0.96 }
+                  }
+                  transition={{ duration: 0.42, ease: "easeOut" }}
+                  onAnimationComplete={recalcBeam}
+                  className="relative overflow-hidden rounded-xl border-2 border-[#7c3aed]/85 shadow-[0_0_32px_rgba(124,58,237,0.42),0_16px_40px_rgba(91,33,182,0.22)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setZoomCert(currentCert)}
+                    className="block focus:outline-none"
+                    title="Click to zoom certificate"
+                  >
+                    <img
+                      src={currentCert.image}
+                      alt="Certificate in Generative AI"
+                      onLoad={recalcBeam}
+                      decoding="sync"
+                      className="block max-h-[500px] w-auto max-w-full object-contain [image-rendering:-webkit-optimize-contrast]"
+                    />
+                  </button>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            {/* Right (50% on lg, Bottom on mobile): Large 3D Robot + Lowered Palm Hologram Beam */}
-            <div className="order-2 relative flex items-center justify-center lg:col-span-6">
-              <div className="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[540px]">
-                {/* Desktop Hologram Light Beam: Lowered to fan directly from Palm into Certificate Frame */}
-                <motion.div
-                  animate={
-                    prefersReducedMotion
-                      ? undefined
-                      : { opacity: [0.72, 0.95, 0.78, 0.98, 0.72] }
-                  }
-                  transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                  className="pointer-events-none absolute right-[76%] top-[6%] z-10 hidden h-[76%] w-[95%] lg:block"
-                  aria-hidden="true"
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next certificate"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white/90 text-[#6d28d9] shadow-md transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Layer 2 (z-20): Large Robot Below Certificate, Shifted Slightly Right so Palm Sits Slightly Left of Center */}
+          <div className="relative z-20 mt-8 w-full max-w-[340px] translate-x-[12%] sm:mt-10 sm:max-w-[430px] lg:max-w-[500px]">
+            {/* Palm Anchor + Glowing Orb on Top of Palm */}
+            <div
+              ref={palmRef}
+              className="pointer-events-none absolute left-[22.5%] top-[25.5%] z-30 h-4 w-4 -translate-x-1/2 -translate-y-1/2"
+              aria-hidden="true"
+            >
+              <motion.div
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { scale: [0.9, 1.22, 0.9], opacity: [0.78, 1, 0.78] }
+                }
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-400/85 blur-md sm:h-14 sm:w-14"
+              />
+              <motion.div
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { scale: [0.95, 1.14, 0.95] }
+                }
+                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_20px_#c084fc,0_0_38px_#7c3aed]"
+              />
+            </div>
+
+            <img
+              src="/Nigapepic/hero-robot-body.png"
+              alt="3D AI Robot projecting holographic certificates"
+              onLoad={recalcBeam}
+              className="h-auto w-full select-none drop-shadow-[0_24px_48px_rgba(168,85,247,0.45)]"
+            />
+
+            {/* Animated Blinking Eyes */}
+            <div
+              className="pointer-events-none absolute left-[44.5%] top-[11.5%] z-30 flex h-[13.5%] w-[20.5%] rotate-[9deg] items-center justify-center rounded-[42%] bg-[#0c051a]/95"
+              aria-hidden="true"
+            >
+              <motion.svg
+                viewBox="0 0 100 62"
+                className="h-[82%] w-[86%]"
+                animate={prefersReducedMotion ? undefined : { y: [-2, -4, -2] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <motion.g
+                  animate={prefersReducedMotion ? undefined : { scaleY: [1, 1, 0.08, 1] }}
+                  transition={{ duration: 4.5, times: [0, 0.9, 0.94, 0.98], repeat: Infinity }}
+                  style={{ originX: "50px", originY: "25px" }}
                 >
-                  {/* Darker Purple-to-Transparent Cone Gradient */}
-                  <div
-                    className="h-full w-full"
-                    style={{
-                      background:
-                        "linear-gradient(275deg, rgba(91,33,182,0.58) 0%, rgba(109,40,217,0.3) 48%, rgba(124,58,237,0) 100%)",
-                      clipPath: "polygon(100% 25%, 0% 4%, 0% 98%)",
-                      filter: "blur(3px)",
-                    }}
-                  />
-                  {/* Thin Moving Dashed Rays */}
-                  <svg
-                    viewBox="0 0 400 240"
-                    className="absolute inset-0 h-full w-full"
-                    preserveAspectRatio="none"
-                  >
-                    {[24, 72, 120, 168, 216].map((targetY, idx) => (
-                      <motion.line
-                        key={targetY}
-                        x1="400"
-                        y1="60"
-                        x2="0"
-                        y2={targetY}
-                        stroke="rgba(109,40,217,0.6)"
-                        strokeWidth="1.5"
-                        strokeDasharray="7 9"
-                        animate={
-                          prefersReducedMotion
-                            ? undefined
-                            : { strokeDashoffset: [0, 32] }
-                        }
-                        transition={{
-                          duration: 1.6 + idx * 0.15,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                      />
-                    ))}
-                  </svg>
-                </motion.div>
-
-                {/* Mobile Hologram Light Beam: Starts at Robot's Raised Palm -> Fans Upward to Certificate */}
-                <motion.div
-                  animate={
-                    prefersReducedMotion
-                      ? undefined
-                      : { opacity: [0.7, 0.95, 0.7] }
-                  }
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                  className="pointer-events-none absolute bottom-[72%] left-[-10%] z-10 h-[44%] w-[90%] lg:hidden"
-                  aria-hidden="true"
-                >
-                  <div
-                    className="h-full w-full"
-                    style={{
-                      background:
-                        "linear-gradient(0deg, rgba(91,33,182,0.58) 0%, rgba(109,40,217,0.28) 55%, rgba(124,58,237,0) 100%)",
-                      clipPath: "polygon(36% 100%, 42% 100%, 96% 0%, 4% 0%)",
-                      filter: "blur(3px)",
-                    }}
-                  />
-                </motion.div>
-
-                {/* Robot + Platform */}
-                <motion.div
-                  animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
-                  transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative z-20"
-                >
-                  {/* Pulsing Glowing Orb on Robot's Raised Open Palm */}
-                  <motion.div
-                    animate={
-                      prefersReducedMotion
-                        ? undefined
-                        : { scale: [0.9, 1.2, 0.9], opacity: [0.75, 1, 0.75] }
-                    }
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    className="pointer-events-none absolute left-[20%] top-[23%] z-30 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-400/80 blur-md sm:h-12 sm:w-12"
-                    aria-hidden="true"
-                  />
-                  <motion.div
-                    animate={
-                      prefersReducedMotion
-                        ? undefined
-                        : { scale: [0.95, 1.12, 0.95] }
-                    }
-                    transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                    className="pointer-events-none absolute left-[23%] top-[26%] z-30 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_20px_#c084fc,0_0_38px_#7c3aed]"
-                    aria-hidden="true"
-                  />
-
-                  <img
-                    src="/Nigapepic/hero-robot-body.png"
-                    alt="3D AI Robot projecting holographic certificates"
-                    className="h-auto w-full select-none drop-shadow-[0_24px_48px_rgba(168,85,247,0.45)]"
-                  />
-
-                  {/* Animated Blinking Eyes looking toward the Certificate */}
-                  <div
-                    className="pointer-events-none absolute left-[44.5%] top-[11.5%] z-30 flex h-[13.5%] w-[20.5%] rotate-[9deg] items-center justify-center rounded-[42%] bg-[#0c051a]/95"
-                    aria-hidden="true"
-                  >
-                    <motion.svg
-                      viewBox="0 0 100 62"
-                      className="h-[82%] w-[86%]"
-                      animate={prefersReducedMotion ? undefined : { x: [-3, -1, -3] }}
-                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    >
-                      <motion.g
-                        animate={prefersReducedMotion ? undefined : { scaleY: [1, 1, 0.08, 1] }}
-                        transition={{ duration: 4.5, times: [0, 0.9, 0.94, 0.98], repeat: Infinity }}
-                        style={{ originX: "50px", originY: "25px" }}
-                      >
-                        <path d="M14 31 C14 14, 38 14, 38 31" fill="none" stroke="#f3e8ff" strokeWidth="6.5" strokeLinecap="round" />
-                        <path d="M62 31 C62 14, 86 14, 86 31" fill="none" stroke="#f3e8ff" strokeWidth="6.5" strokeLinecap="round" />
-                      </motion.g>
-                      <path d="M41 43 Q50 51 59 43" fill="none" stroke="#e9d5ff" strokeWidth="4.2" strokeLinecap="round" />
-                    </motion.svg>
-                  </div>
-                </motion.div>
-              </div>
+                  <path d="M14 31 C14 14, 38 14, 38 31" fill="none" stroke="#f3e8ff" strokeWidth="6.5" strokeLinecap="round" />
+                  <path d="M62 31 C62 14, 86 14, 86 31" fill="none" stroke="#f3e8ff" strokeWidth="6.5" strokeLinecap="round" />
+                </motion.g>
+                <path d="M41 43 Q50 51 59 43" fill="none" stroke="#e9d5ff" strokeWidth="4.2" strokeLinecap="round" />
+              </motion.svg>
             </div>
           </div>
         </div>
