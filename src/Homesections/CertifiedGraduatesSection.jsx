@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { GraduationCap, Sparkles, X } from "lucide-react";
 
 const CERTIFICATES = [
@@ -19,10 +19,18 @@ export default function CertifiedGraduatesSection() {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    // Preload all certificate images so switching is instant with zero lag
+    CERTIFICATES.forEach((cert) => {
+      const preload = new window.Image();
+      preload.src = cert.image;
+    });
+  }, []);
+
+  useEffect(() => {
     if (paused || zoomCert) return undefined;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % CERTIFICATES.length);
-    }, 3500);
+    }, 2500);
     return () => clearInterval(timer);
   }, [paused, zoomCert]);
 
@@ -80,34 +88,33 @@ export default function CertifiedGraduatesSection() {
                   aria-hidden="true"
                 />
 
-                {/* Animated Hologram Scan-In Transition */}
-                <AnimatePresence mode="wait">
-                  <motion.button
-                    key={activeCert.id}
-                    type="button"
-                    onClick={() => setZoomCert(activeCert)}
-                    initial={
-                      prefersReducedMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.97, clipPath: "inset(0 0 100% 0)" }
-                    }
-                    animate={
-                      prefersReducedMotion
-                        ? { opacity: 1 }
-                        : { opacity: 1, scale: 1, clipPath: "inset(0 0 0% 0)" }
-                    }
-                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.55, ease: "easeOut" }}
-                    className="relative block w-full overflow-hidden rounded-xl bg-white focus:outline-none"
-                    title="Click to zoom certificate"
-                  >
-                    <img
-                      src={activeCert.image}
-                      alt="Certificate in Generative AI"
-                      className="aspect-[1.414/1] w-full object-cover"
-                    />
-                  </motion.button>
-                </AnimatePresence>
+                {/* Instant Hologram Scan-In Transition (all images pre-mounted for zero lag) */}
+                <button
+                  type="button"
+                  onClick={() => setZoomCert(activeCert)}
+                  className="relative block aspect-[1.414/1] w-full overflow-hidden rounded-xl bg-white focus:outline-none"
+                  title="Click to zoom certificate"
+                >
+                  {CERTIFICATES.map((cert, idx) => {
+                    const isActive = idx === currentIndex;
+                    return (
+                      <motion.img
+                        key={cert.id}
+                        src={cert.image}
+                        alt="Certificate in Generative AI"
+                        initial={false}
+                        animate={
+                          isActive
+                            ? { opacity: 1, scale: 1 }
+                            : { opacity: 0, scale: 0.98 }
+                        }
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: "easeOut" }}
+                        style={{ pointerEvents: isActive ? "auto" : "none" }}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    );
+                  })}
+                </button>
               </motion.div>
             </div>
 
