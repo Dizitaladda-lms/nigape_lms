@@ -72,14 +72,8 @@ export default function CertifiedGraduatesSection() {
               <motion.div
                 animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
                 transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-                className="relative w-full max-w-[540px] overflow-hidden shadow-[0_18px_48px_rgba(109,40,217,0.28)]"
+                className="relative w-full max-w-[600px] overflow-hidden shadow-[0_18px_48px_rgba(109,40,217,0.28)]"
               >
-                {/* Faint Scan Lines */}
-                <div
-                  className="pointer-events-none absolute inset-0 z-10 bg-[repeating-linear-gradient(0deg,rgba(109,40,217,0.05)_0px,rgba(109,40,217,0.05)_1px,transparent_1px,transparent_4px)]"
-                  aria-hidden="true"
-                />
-
                 {/* Infinite Seamless Joined Crawl Track */}
                 <div
                   ref={trackRef}
@@ -96,7 +90,8 @@ export default function CertifiedGraduatesSection() {
                       <img
                         src={cert.image}
                         alt="Certificate in Generative AI"
-                        className="aspect-[1.414/1] w-full object-cover"
+                        decoding="sync"
+                        className="aspect-[1.414/1] w-full object-contain [image-rendering:-webkit-optimize-contrast]"
                       />
                     </button>
                   ))}
