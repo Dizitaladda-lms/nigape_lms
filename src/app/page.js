@@ -9,7 +9,7 @@ import Homesection1_1 from "@/Homesections/Homesection1_1";
 // import Homesection0_1 from "@/Homesections/Homesection0_1";
 import Homesection7 from "@/Homesections/Homesection7";
 import Skills from "../Homesections/skills"
-import HomesectionPGP from "@/Homesections/HomesectionPGP";
+
 
 import PopularDiplomaCourses from "@/Homesections/PopularDiplomaCourses";
 import WhyChooseNigape from "@/Homesections/WhyChooseNigape";
@@ -19,6 +19,7 @@ import AiVsCodePlayground from "@/Homesections/AiVsCodePlayground";
 import StudentReviewVideos from "@/Homesections/StudentReviewVideos";
 import StudentProfilesCarousel from "@/Homesections/StudentProfilesCarousel";
 import CertifiedGraduatesSection from "@/Homesections/CertifiedGraduatesSection";
+import CertificationCeremonyCarousel from "@/Homesections/CertificationCeremonyCarousel";
 
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -408,10 +409,11 @@ export default function Home() {
       <StudentReviewVideos />
       <StudentProfilesCarousel />
       <CertifiedGraduatesSection />
+      <CertificationCeremonyCarousel />
       <div className="legacy-light-theme">
         <Homesection1_1/>
       <HomeSection1 />
-      <HomesectionPGP />
+      
       
       <HomeSection2 />
       <HomeSection3 />
