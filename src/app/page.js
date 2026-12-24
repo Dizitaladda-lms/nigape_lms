@@ -10,7 +10,7 @@ import Homesection1_1 from "@/Homesections/Homesection1_1";
 import Homesection7 from "@/Homesections/Homesection7";
 import Skills from "../Homesections/skills"
 import HomesectionPGP from "@/Homesections/HomesectionPGP";
-import HomesectionPG from "@/Homesections/HomesectionPG";
+
 import PopularDiplomaCourses from "@/Homesections/PopularDiplomaCourses";
 import WhyChooseNigape from "@/Homesections/WhyChooseNigape";
 import LearningJourney from "@/Homesections/LearningJourney";
@@ -412,7 +412,7 @@ export default function Home() {
         <Homesection1_1/>
       <HomeSection1 />
       <HomesectionPGP />
-      <HomesectionPG />
+      
       <HomeSection2 />
       <HomeSection3 />
       {/* <HomeSection6 /> */}

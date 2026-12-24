@@ -7,28 +7,35 @@ const COMPANIES = [
   {
     name: "Google",
     render: () => (
-      <span className="text-xl font-bold tracking-tight sm:text-2xl" aria-label="Google">
-        <span className="text-[#4285F4]">G</span>
-        <span className="text-[#EA4335]">o</span>
-        <span className="text-[#FBBC05]">o</span>
-        <span className="text-[#4285F4]">g</span>
-        <span className="text-[#34A853]">l</span>
-        <span className="text-[#EA4335]">e</span>
-      </span>
+      <svg viewBox="0 0 24 24" className="h-8 w-8" aria-label="Google">
+        <path
+          fill="#4285F4"
+          d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+        />
+        <path
+          fill="#34A853"
+          d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.23 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.22 7.21 24 12 24Z"
+        />
+        <path
+          fill="#FBBC05"
+          d="M5.02 14.03A7.18 7.18 0 0 1 4.64 12c0-.7.13-1.39.38-2.03V6.83H1.01A11.97 11.97 0 0 0 0 12c0 1.94.46 3.77 1.01 5.17l4.01-3.14Z"
+        />
+        <path
+          fill="#EA4335"
+          d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.78 1.01 6.83l4.01 3.14C6 6.94 8.75 4.75 12 4.75Z"
+        />
+      </svg>
     ),
   },
   {
     name: "Microsoft",
     render: () => (
-      <span className="inline-flex items-center gap-2 text-lg font-semibold text-[#5e5e5e] sm:text-xl">
-        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
-          <rect x="1" y="1" width="10" height="10" fill="#F25022" />
-          <rect x="13" y="1" width="10" height="10" fill="#7FBA00" />
-          <rect x="1" y="13" width="10" height="10" fill="#00A4EF" />
-          <rect x="13" y="13" width="10" height="10" fill="#FFB900" />
-        </svg>
-        <span>Microsoft</span>
-      </span>
+      <svg viewBox="0 0 24 24" className="h-8 w-8" aria-label="Microsoft">
+        <rect x="1" y="1" width="10" height="10" fill="#F25022" />
+        <rect x="13" y="1" width="10" height="10" fill="#7FBA00" />
+        <rect x="1" y="13" width="10" height="10" fill="#00A4EF" />
+        <rect x="13" y="13" width="10" height="10" fill="#FFB900" />
+      </svg>
     ),
   },
   {
@@ -37,7 +44,7 @@ const COMPANIES = [
       <img
         src="/logos/amazon.jpg"
         alt="Amazon"
-        className="h-7 w-auto object-contain mix-blend-multiply sm:h-8"
+        className="h-8 w-auto object-contain mix-blend-multiply"
       />
     ),
   },
@@ -54,7 +61,7 @@ const COMPANIES = [
   {
     name: "Netflix",
     render: () => (
-      <span className="text-lg font-black tracking-wider text-[#E50914] sm:text-xl">
+      <span className="text-xl font-black tracking-wider text-[#E50914] sm:text-2xl">
         NETFLIX
       </span>
     ),
@@ -65,7 +72,7 @@ const COMPANIES = [
       <img
         src="/logos/apple.png"
         alt="Apple"
-        className="h-7 w-auto object-contain sm:h-8"
+        className="h-8 w-auto object-contain"
       />
     ),
   },
@@ -73,10 +80,10 @@ const COMPANIES = [
     name: "TCS",
     render: () => (
       <span className="inline-flex items-center gap-1.5" aria-label="TCS Tata Consultancy Services">
-        <span className="bg-gradient-to-r from-[#E11D48] via-[#9333EA] to-[#2563EB] bg-clip-text text-xl font-black tracking-tight text-transparent sm:text-2xl">
+        <span className="bg-gradient-to-r from-[#E11D48] via-[#9333EA] to-[#2563EB] bg-clip-text text-2xl font-black tracking-tight text-transparent">
           tcs
         </span>
-        <span className="text-[9px] font-bold leading-tight text-[#1e3a8a] uppercase">
+        <span className="text-[9px] font-bold leading-[1.1] text-[#1e3a8a] uppercase">
           Tata<br />Consultancy<br />Services
         </span>
       </span>
@@ -85,7 +92,7 @@ const COMPANIES = [
   {
     name: "Infosys",
     render: () => (
-      <span className="text-xl font-extrabold tracking-tight text-[#007CC3] sm:text-2xl">
+      <span className="text-2xl font-extrabold tracking-tight text-[#007CC3]">
         Infosys
       </span>
     ),
@@ -104,33 +111,81 @@ const COMPANIES = [
   {
     name: "Deloitte",
     render: () => (
-      <span className="text-lg font-extrabold tracking-tight text-[#14122b] sm:text-xl">
+      <span className="text-xl font-extrabold tracking-tight text-[#14122b]">
         Deloitte<span className="text-[#86BC25]">.</span>
       </span>
     ),
   },
 ];
 
+function CitySkylineSvg({ flip = false }) {
+  return (
+    <svg
+      viewBox="0 0 220 140"
+      className={`h-full w-full object-cover opacity-55 ${flip ? "-scale-x-100" : ""}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="skylineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#93c5fd" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#6d28d9" stopOpacity="0.7" />
+        </linearGradient>
+      </defs>
+      <rect width="220" height="140" fill="url(#skylineGrad)" />
+      <rect x="10" y="34" width="28" height="106" rx="2" fill="#4c1d95" fillOpacity="0.32" />
+      <rect x="44" y="18" width="34" height="122" rx="2" fill="#3b0764" fillOpacity="0.36" />
+      <rect x="84" y="42" width="30" height="98" rx="2" fill="#4c1d95" fillOpacity="0.28" />
+      <rect x="120" y="12" width="40" height="128" rx="2" fill="#1e1b4b" fillOpacity="0.34" />
+      <rect x="166" y="30" width="36" height="110" rx="2" fill="#4c1d95" fillOpacity="0.3" />
+      {/* Subtle window lines */}
+      <g fill="#ffffff" fillOpacity="0.35">
+        <rect x="50" y="26" width="22" height="2" />
+        <rect x="50" y="34" width="22" height="2" />
+        <rect x="50" y="42" width="22" height="2" />
+        <rect x="126" y="20" width="28" height="2" />
+        <rect x="126" y="28" width="28" height="2" />
+        <rect x="126" y="36" width="28" height="2" />
+        <rect x="126" y="44" width="28" height="2" />
+      </g>
+    </svg>
+  );
+}
+
 export default function NigapePlacements() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5f0ff] to-[#ede5ff] px-5 py-14 text-[#14122b] sm:px-8 sm:py-16">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#faf8ff] via-[#f3eeff] to-[#ebe3ff] px-5 py-14 text-[#14122b] sm:px-8 sm:py-16">
       {/* Subtle Background Grid */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(124,58,237,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(124,58,237,0.04)_1px,transparent_1px)] bg-[size:44px_44px]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(124,58,237,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(124,58,237,0.035)_1px,transparent_1px)] bg-[size:42px_42px]"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-[1350px]">
-        {/* Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white/90 px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
-            <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Placements &amp; Career Outcomes</span>
-          </span>
+      {/* Soft Top-Left & Top-Right Lavender Arcs */}
+      <div
+        className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#c4b5fd]/35 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#c4b5fd]/35 blur-3xl"
+        aria-hidden="true"
+      />
 
-          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#14122b] sm:text-4xl lg:text-[2.75rem]">
+      <div className="relative mx-auto max-w-[1320px]">
+        {/* Header with Flanking Lines */}
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="flex items-center justify-center gap-4">
+            <span className="hidden h-px w-24 bg-purple-200 sm:block md:w-36" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#e5ddff] px-4 py-1.5 text-xs font-extrabold tracking-[0.16em] text-[#2e1065] uppercase shadow-sm">
+              <Trophy className="h-3.5 w-3.5 text-[#5b21b6]" aria-hidden="true" />
+              <span>Placements &amp; Career Outcomes</span>
+            </span>
+            <span className="hidden h-px w-24 bg-purple-200 sm:block md:w-36" aria-hidden="true" />
+          </div>
+
+          <h2 className="mt-4 text-3xl font-black leading-[1.15] tracking-tight text-[#0f0c29] sm:text-4xl lg:text-[2.85rem]">
             See Where Our Learners
             <br />
             Are Building Their{" "}
@@ -153,86 +208,108 @@ export default function NigapePlacements() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4b4866] sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4b4866] sm:text-[15px]">
             We focus on outcomes — not just course completion. With corporate-style AI training,
             real-world GenAI projects, and mentorship, our learners convert skills into real
             opportunities.
           </p>
         </div>
 
-        {/* Metrics Showcase Row */}
-        <div className="mt-10 grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-6">
-          {/* Left Card */}
-          <div className="grid grid-cols-2 divide-x divide-purple-100 rounded-2xl border border-purple-200/80 bg-white/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.08)] backdrop-blur-md lg:col-span-4">
-            <div className="flex flex-col items-center px-3 text-center">
-              <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-[#6d28d9]">
-                <Briefcase className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <div className="text-2xl font-extrabold text-[#14122b] sm:text-3xl">95%+</div>
-              <div className="mt-1 text-xs font-medium text-[#4b4866]">Career Outcomes</div>
-            </div>
+        {/* 3-Part Pedestal + Wing Cards Showcase */}
+        <div className="relative mt-10 pb-4">
+          {/* Outer Glowing Floor Ring behind Pedestal */}
+          <div
+            className="pointer-events-none absolute bottom-1 left-1/2 hidden h-16 w-[84%] max-w-[960px] -translate-x-1/2 rounded-[50%] border border-purple-300/70 shadow-[0_0_24px_rgba(167,139,250,0.3)] lg:block"
+            aria-hidden="true"
+          />
 
-            <div className="flex flex-col items-center px-3 text-center">
-              <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-[#6d28d9]">
-                <TrendingUp className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <div className="text-2xl font-extrabold text-[#14122b] sm:text-3xl">1M+</div>
-              <div className="mt-1 text-xs font-medium text-[#4b4866]">
-                Skilled Professionals Needed in India
-              </div>
-            </div>
-          </div>
-
-          {/* Center Pedestal Card */}
-          <div className="relative flex flex-col items-center lg:col-span-4">
-            <div className="relative z-10 w-full max-w-[340px] rounded-3xl border border-purple-200 bg-white/95 px-6 py-6 text-center shadow-[0_20px_50px_rgba(109,40,217,0.18)] backdrop-blur-md">
-              <div className="flex items-center justify-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-100 text-[#6d28d9]">
-                  <Users className="h-6 w-6" aria-hidden="true" />
+          <div className="relative grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-4">
+            {/* Left Wing Card */}
+            <div className="relative z-20 grid grid-cols-2 divide-x divide-purple-200/70 rounded-2xl border border-white/90 bg-gradient-to-b from-white/95 to-[#f7f4ff]/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.1)] backdrop-blur-md lg:col-span-4">
+              <div className="flex flex-col items-center px-2 text-center">
+                <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <Briefcase className="h-4 w-4" aria-hidden="true" />
                 </div>
-                <span className="text-4xl font-black tracking-tight text-[#1e1b4b] sm:text-5xl">
-                  250+
-                </span>
+                <div className="text-2xl font-extrabold text-[#14122b] sm:text-[1.75rem]">95%+</div>
+                <div className="mt-1 text-xs font-medium text-[#4b4866]">Career Outcomes</div>
               </div>
-              <p className="mt-2 text-sm font-semibold text-[#14122b]">
-                Companies Hired Our Learners
-              </p>
-            </div>
 
-            {/* Purple 3D Pedestal Base */}
-            <div
-              className="-mt-3 h-7 w-[92%] max-w-[380px] rounded-[50%] bg-gradient-to-r from-[#5b21b6] via-[#8b5cf6] to-[#5b21b6] shadow-[0_12px_28px_rgba(109,40,217,0.35)]"
-              aria-hidden="true"
-            />
-          </div>
-
-          {/* Right Card */}
-          <div className="grid grid-cols-2 divide-x divide-purple-100 rounded-2xl border border-purple-200/80 bg-white/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.08)] backdrop-blur-md lg:col-span-4">
-            <div className="flex flex-col items-center px-3 text-center">
-              <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-[#6d28d9]">
-                <Rocket className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <div className="text-2xl font-extrabold text-[#14122b] sm:text-3xl">3.6M</div>
-              <div className="mt-1 text-xs font-medium text-[#4b4866]">
-                Learners Upskilling in AI
+              <div className="flex flex-col items-center px-2 text-center">
+                <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <TrendingUp className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div className="text-2xl font-extrabold text-[#14122b] sm:text-[1.75rem]">1M+</div>
+                <div className="mt-1 text-xs font-medium leading-snug text-[#4b4866]">
+                  Skilled Professionals Needed in India
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-col items-center justify-center px-3 text-center">
-              <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-[#6d28d9]">
-                <Star className="h-4 w-4 fill-[#6d28d9]" aria-hidden="true" />
+            {/* Center 3D Pedestal + City Skyline Glass Backdrop */}
+            <div className="relative flex flex-col items-center lg:col-span-4">
+              {/* Angled City Skyline Glass Panels behind Center Card */}
+              <div
+                className="pointer-events-none absolute -top-2 left-1/2 z-0 flex h-[145px] w-[118%] max-w-[490px] -translate-x-1/2 items-center justify-between"
+                aria-hidden="true"
+              >
+                <div className="h-full w-[44%] -skew-y-3 overflow-hidden rounded-xl border border-white/70 shadow-md">
+                  <CitySkylineSvg />
+                </div>
+                <div className="h-full w-[44%] skew-y-3 overflow-hidden rounded-xl border border-white/70 shadow-md">
+                  <CitySkylineSvg flip />
+                </div>
               </div>
-              <div className="text-sm font-bold leading-snug text-[#14122b]">
-                Real Placements.
-                <br />
-                Real Impact.
+
+              {/* Center 250+ Elevated Card */}
+              <div className="relative z-20 w-full max-w-[330px] rounded-[26px] border-2 border-white bg-gradient-to-b from-white to-[#f6f2ff] px-6 py-5 text-center shadow-[0_22px_50px_rgba(91,33,182,0.22)]">
+                <div className="flex items-center justify-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ede9fe] text-[#6d28d9]">
+                    <Users className="h-7 w-7" aria-hidden="true" />
+                  </div>
+                  <span className="text-4xl font-black tracking-tight text-[#1e1b4b] sm:text-5xl">
+                    250+
+                  </span>
+                </div>
+                <p className="mt-1.5 text-sm font-bold text-[#14122b]">
+                  Companies Hired Our Learners
+                </p>
+              </div>
+
+              {/* 2-Tier 3D Purple Podium Base */}
+              <div className="relative z-10 -mt-3 flex w-[92%] max-w-[380px] flex-col items-center" aria-hidden="true">
+                <div className="h-5 w-[90%] rounded-[50%] border border-purple-200 bg-gradient-to-b from-[#ede9fe] to-[#c4b5fd] shadow-inner" />
+                <div className="-mt-2.5 h-6 w-full rounded-[50%] bg-gradient-to-r from-[#4c1d95] via-[#7c3aed] to-[#4c1d95] shadow-[0_14px_30px_rgba(91,33,182,0.38)]" />
+              </div>
+            </div>
+
+            {/* Right Wing Card */}
+            <div className="relative z-20 grid grid-cols-2 divide-x divide-purple-200/70 rounded-2xl border border-white/90 bg-gradient-to-b from-white/95 to-[#f7f4ff]/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.1)] backdrop-blur-md lg:col-span-4">
+              <div className="flex flex-col items-center px-2 text-center">
+                <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <Rocket className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div className="text-2xl font-extrabold text-[#14122b] sm:text-[1.75rem]">3.6M</div>
+                <div className="mt-1 text-xs font-medium leading-snug text-[#4b4866]">
+                  Learners Upskilling in AI
+                </div>
+              </div>
+
+              <div className="flex flex-col items-center justify-center px-2 text-center">
+                <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <Star className="h-4 w-4 fill-[#6d28d9]" aria-hidden="true" />
+                </div>
+                <div className="text-xs font-bold leading-snug text-[#14122b] sm:text-sm">
+                  Real Placements.
+                  <br />
+                  Real Impact.
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Auto-Scrolling Company Logos Strip (No Arrows, No Dots) */}
-        <div className="relative mt-10 overflow-hidden rounded-full border border-purple-200/80 bg-white/95 py-4 shadow-[0_14px_40px_rgba(109,40,217,0.1)] backdrop-blur-md">
+        {/* Auto-Scrolling Company Logos Pill Strip (No Arrows, No Dots) */}
+        <div className="relative mt-6 overflow-hidden rounded-full border border-white bg-white/95 py-4 shadow-[0_14px_40px_rgba(109,40,217,0.12)] backdrop-blur-md">
           {/* Soft Edge Fades */}
           <div
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent sm:w-20"
