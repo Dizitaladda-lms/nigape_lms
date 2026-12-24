@@ -6,11 +6,9 @@ import {
   ArrowRight,
   BarChart3,
   Briefcase,
-  Code2,
   Cpu,
   ShieldCheck,
   Star,
-  TrendingUp,
 } from "lucide-react";
 
 const LEFT_CARDS = [
@@ -152,70 +150,14 @@ export default function HomeSection2() {
           </div>
 
           {/* Center 3D AI Graduation Visual */}
-          <div className="relative flex flex-col items-center justify-center py-6 lg:col-span-4">
-            {/* Floating </> Badge */}
-            <motion.div
-              animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-4 top-8 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-purple-200 bg-white/90 text-[#6d28d9] shadow-lg backdrop-blur-md sm:left-8"
-              aria-hidden="true"
-            >
-              <Code2 className="h-5 w-5" />
-            </motion.div>
-
-            {/* Floating Chart Badge */}
-            <motion.div
-              animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
-              transition={{ duration: 3.6, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute right-4 top-8 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-purple-200 bg-white/90 text-[#6d28d9] shadow-lg backdrop-blur-md sm:right-8"
-              aria-hidden="true"
-            >
-              <TrendingUp className="h-5 w-5" />
-            </motion.div>
-
-            {/* Graduation Cap Floating Above Cube */}
-            <motion.div
-              animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
-              transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-              className="relative z-30 -mb-4"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 160 86" className="h-20 w-40 drop-shadow-[0_12px_20px_rgba(30,27,75,0.28)]">
-                <polygon points="80,8 152,32 80,54 8,32" fill="#2e294e" stroke="#4c4478" strokeWidth="1.5" />
-                <path d="M40,41 L40,66 C40,75 120,75 120,66 L120,41 L80,54 Z" fill="#1b1734" />
-                {/* Gold Tassel */}
-                <circle cx="80" cy="31" r="3.5" fill="#fbbf24" />
-                <path d="M80,31 Q116,36 120,56 L120,78" fill="none" stroke="#f59e0b" strokeWidth="2.5" strokeLinecap="round" />
-                <rect x="117" y="75" width="6" height="9" rx="2" fill="#fbbf24" />
-              </svg>
-            </motion.div>
-
-            {/* Translucent Glass Cube + Glowing AI Chip */}
-            <div className="relative z-20 flex h-44 w-44 items-center justify-center rounded-3xl border-2 border-white/80 bg-gradient-to-br from-[#e0e7ff]/75 via-[#ddd6fe]/65 to-[#c4b5fd]/75 shadow-[0_24px_56px_rgba(109,40,217,0.25),inset_0_0_24px_rgba(255,255,255,0.75)] backdrop-blur-md">
-              {/* Side Glass Wings */}
-              <div
-                className="pointer-events-none absolute -left-8 top-6 -z-10 h-28 w-12 -skew-y-6 rounded-xl border border-white/70 bg-gradient-to-b from-white/70 to-[#c4b5fd]/55 shadow-md"
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute -right-8 top-6 -z-10 h-28 w-12 skew-y-6 rounded-xl border border-white/70 bg-gradient-to-b from-white/70 to-[#c4b5fd]/55 shadow-md"
-                aria-hidden="true"
-              />
-
-              {/* Glowing AI Processor Chip */}
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-2xl border border-purple-300/70 bg-gradient-to-br from-[#5b21b6] via-[#6d28d9] to-[#4c1d95] shadow-[0_0_32px_rgba(124,58,237,0.6)]">
-                <span className="text-3xl font-black tracking-wider text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.75)]">
-                  AI
-                </span>
-              </div>
-            </div>
-
-            {/* 3D Purple Podium + Glowing Orbital Ring */}
-            <div className="relative z-10 -mt-4 flex w-64 flex-col items-center" aria-hidden="true">
-              <div className="h-6 w-56 rounded-[50%] border border-purple-200 bg-gradient-to-b from-[#ede9fe] to-[#c4b5fd] shadow-inner" />
-              <div className="-mt-3 h-7 w-64 rounded-[50%] bg-gradient-to-r from-[#4c1d95] via-[#7c3aed] to-[#4c1d95] shadow-[0_14px_30px_rgba(91,33,182,0.4)]" />
-              <div className="pointer-events-none -mt-9 h-12 w-80 rounded-[50%] border border-purple-300/70 shadow-[0_0_20px_rgba(167,139,250,0.45)]" />
-            </div>
+          <div className="relative flex items-center justify-center py-2 lg:col-span-4">
+            <motion.img
+              src="/Nigapepic/what-you-will-gain-center.png"
+              alt="AI Graduation Chip 3D Visual"
+              animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
+              transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+              className="h-auto w-full max-w-[380px] select-none object-contain drop-shadow-[0_22px_40px_rgba(109,40,217,0.22)] sm:max-w-[440px]"
+            />
           </div>
 
           {/* Right Column */}
