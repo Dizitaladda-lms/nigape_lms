@@ -355,9 +355,12 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <CountrySelector />
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="flex flex-col justify-center items-center gap-[5px] w-8 h-8 focus:outline-none"
-            aria-label="Toggle menu"
+            className="flex flex-col justify-center items-center gap-[5px] w-11 h-11 rounded-xl focus-visible:outline-2 focus-visible:outline-[#6d28d9]"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-menu"
           >
             <span className={`block h-[2px] w-6 rounded-full transition-all duration-300 ${isLightHeader ? "bg-[#1e1b4b]" : "bg-white"} ${menuOpen ? "rotate-45 translate-y-[7px]" : ""}`} />
             <span className={`block h-[2px] w-6 rounded-full transition-all duration-300 ${isLightHeader ? "bg-[#1e1b4b]" : "bg-white"} ${menuOpen ? "opacity-0" : ""}`} />
@@ -368,10 +371,12 @@ export default function Header() {
 
       {/* MOBILE DROPDOWN MENU */}
       <div
-        className={`fixed top-[70px] left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-3xl
-          bg-black/90 backdrop-blur-xl border border-white/20 rounded-2xl
+        id="mobile-nav-menu"
+        aria-hidden={!menuOpen}
+        className={`fixed top-[72px] left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-3xl
+          bg-black/95 backdrop-blur-xl border border-white/20 rounded-2xl
           overflow-y-auto transition-all duration-300 sm:hidden
-          ${menuOpen ? "max-h-[80vh] opacity-100 py-4" : "max-h-0 opacity-0 py-0 overflow-hidden"}`}
+          ${menuOpen ? "max-h-[80vh] opacity-100 py-4 pointer-events-auto" : "max-h-0 opacity-0 py-0 overflow-hidden pointer-events-none invisible"}`}
       >
         <div className="flex flex-col items-start gap-1 px-4">
           {navLinks.map((link) => {
@@ -380,6 +385,7 @@ export default function Header() {
                 <div key={link.href} className="w-full">
                   <button
                     type="button"
+                    aria-expanded={mobileCoursesOpen}
                     onClick={() => setMobileCoursesOpen((prev) => !prev)}
                     className={`w-full flex items-center justify-between text-white font-medium px-4 py-3 rounded-xl transition-all duration-200 text-sm
                       ${isCoursesPage ? "bg-[#FF40EB] text-white" : "hover:bg-white/10"}`}

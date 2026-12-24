@@ -37,21 +37,21 @@ export default function Footer() {
 
               {/* Social icons */}
               <div className="flex items-center gap-3">
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
-                  <Twitter className="w-4 h-4 text-[#6d28d9] group-hover:scale-110 transition" />
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Follow NIGAPE on Twitter"
+                  className="w-11 h-11 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
+                  <Twitter className="w-4 h-4 text-[#6d28d9] group-hover:scale-110 transition" aria-hidden="true" />
                 </a>
-                <a href="https://www.linkedin.com/in/national-institute-genai-and-prompt-engineering-116711381/" target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
-                  <span className="text-[#6d28d9] group-hover:scale-110 transition"><LinkedInIcon /></span>
+                <a href="https://www.linkedin.com/in/national-institute-genai-and-prompt-engineering-116711381/" target="_blank" rel="noopener noreferrer" aria-label="Follow NIGAPE on LinkedIn"
+                  className="w-11 h-11 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
+                  <span className="text-[#6d28d9] group-hover:scale-110 transition" aria-hidden="true"><LinkedInIcon /></span>
                 </a>
-                <a href="https://www.instagram.com/nigape.official/" target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
-                  <span className="text-[#6d28d9] group-hover:scale-110 transition"><InstagramIcon /></span>
+                <a href="https://www.instagram.com/nigape.official/" target="_blank" rel="noopener noreferrer" aria-label="Follow NIGAPE on Instagram"
+                  className="w-11 h-11 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
+                  <span className="text-[#6d28d9] group-hover:scale-110 transition" aria-hidden="true"><InstagramIcon /></span>
                 </a>
-                <a href="/contact-us"
-                  className="w-9 h-9 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
-                  <Globe className="w-4 h-4 text-[#6d28d9] group-hover:scale-110 transition" />
+                <a href="/contact-us" aria-label="Contact NIGAPE"
+                  className="w-11 h-11 rounded-full bg-white border border-purple-200 flex items-center justify-center hover:bg-purple-50 hover:border-[#6d28d9] transition-all duration-300 group shadow-sm">
+                  <Globe className="w-4 h-4 text-[#6d28d9] group-hover:scale-110 transition" aria-hidden="true" />
                 </a>
               </div>
 

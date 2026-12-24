@@ -43,17 +43,17 @@ export default function Homee() {
               opportunities.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 href="?enroll=1"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition hover:scale-[1.03] hover:brightness-110 sm:text-base"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition hover:scale-[1.03] hover:brightness-110 sm:text-base"
               >
                 <span>Enroll Now</span>
                 <span aria-hidden="true">&rarr;</span>
               </Link>
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-[#6d28d9]/35 bg-white/80 px-6 py-3 text-sm font-bold text-[#1e1b4b] shadow-sm backdrop-blur-sm transition hover:border-[#6d28d9] hover:bg-purple-50 sm:text-base"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full border-2 border-[#6d28d9]/35 bg-white/80 px-6 py-3 text-sm font-bold text-[#1e1b4b] shadow-sm backdrop-blur-sm transition hover:border-[#6d28d9] hover:bg-purple-50 sm:text-base"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#6d28d9] text-[#6d28d9]">
                   <Play className="h-3 w-3 fill-current" aria-hidden="true" />

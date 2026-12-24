@@ -48,12 +48,28 @@
   }
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: #faf8ff;
   color: #14122b;
   font-family: "geist";
   margin: 0;
   padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Apply Playfair Display Black to major headings & gradient titles */

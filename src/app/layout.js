@@ -117,11 +117,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         <ClientWrapper>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-full focus:bg-[#6d28d9] focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
           <Suspense fallback={null}>
             <ScrollToTop />
           </Suspense>
           <Header />
-          {children}
+          <main id="main-content" className="min-w-0 overflow-x-clip">
+            {children}
+          </main>
           <Suspense fallback={null}>
             <EnrollmentPopupGate />
           </Suspense>
