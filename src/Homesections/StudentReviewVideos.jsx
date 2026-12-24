@@ -1,11 +1,11 @@
 import { PlayCircle } from "lucide-react";
 
 const REVIEW_VIDEOS = [
-  { id: "disha", name: "Disha", src: "/videos/disha-review.mp4" },
-  { id: "mervin", name: "Mervin", src: "/videos/mervin-review.mp4" },
-  { id: "pradeep", name: "Pradeep", src: "/videos/pradeep-review.mp4" },
+  { id: "disha", name: "Disha", src: "/videos/disha-review.mp4", poster: "/videos/covers/disha-cover.jpg" },
+  { id: "mervin", name: "Mervin", src: "/videos/mervin-review.mp4", poster: "/videos/covers/mervin-cover.jpg" },
+  { id: "pradeep", name: "Pradeep", src: "/videos/pradeep-review.mp4", poster: "/videos/covers/pradeep-cover.jpg" },
   { id: "karan", name: "Karan", src: "/videos/karan-review.mp4" },
-  { id: "zubair", name: "Zubair", src: "/videos/zubair-review.mp4" },
+  { id: "zubair", name: "Zubair", src: "/videos/zubair-review.mp4", poster: "/videos/covers/zubair-cover.jpg" },
 ];
 
 export default function StudentReviewVideos() {
@@ -36,6 +36,7 @@ export default function StudentReviewVideos() {
             >
               <video
                 src={item.src}
+                poster={item.poster}
                 controls
                 playsInline
                 preload="metadata"

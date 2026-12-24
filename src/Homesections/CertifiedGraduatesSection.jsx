@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, GraduationCap, X } from "lucide-react";
 
 const CERTIFICATES = [
@@ -15,6 +15,7 @@ const CERTIFICATES = [
 const RAY_FRACTIONS = [0.06, 0.28, 0.5, 0.72, 0.94];
 
 export default function CertifiedGraduatesSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [zoomCert, setZoomCert] = useState(null);
   const [beam, setBeam] = useState(null);
@@ -22,42 +23,25 @@ export default function CertifiedGraduatesSection() {
 
   const stageRef = useRef(null);
   const certMeasureRef = useRef(null);
-  const trackRef = useRef(null);
   const palmRef = useRef(null);
 
-  const nudgeScroll = useCallback((direction) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = el.clientWidth;
-    const halfWidth = el.scrollWidth / 2;
-    if (direction < 0 && el.scrollLeft <= 2 && halfWidth > 0) {
-      el.scrollLeft = halfWidth;
-    }
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  const currentCert = CERTIFICATES[activeIndex];
+
+  const goPrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + CERTIFICATES.length) % CERTIFICATES.length);
   }, []);
 
-  // Continuous smooth infinite crawl
+  const goNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % CERTIFICATES.length);
+  }, []);
+
+  // Auto-change certificate every 3.5 seconds
   useEffect(() => {
     if (paused || zoomCert || prefersReducedMotion) return undefined;
-    let frameId;
-    let lastTime = performance.now();
-
-    const step = (now) => {
-      const el = trackRef.current;
-      const dt = now - lastTime;
-      lastTime = now;
-      if (el) {
-        el.scrollLeft += dt * 0.055;
-        const halfWidth = el.scrollWidth / 2;
-        if (halfWidth > 0 && el.scrollLeft >= halfWidth) {
-          el.scrollLeft -= halfWidth;
-        }
-      }
-      frameId = requestAnimationFrame(step);
-    };
-
-    frameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frameId);
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % CERTIFICATES.length);
+    }, 3500);
+    return () => clearInterval(timer);
   }, [paused, zoomCert, prefersReducedMotion]);
 
   // Calculate exact beam geometry from robot palm to certificate bottom-left & bottom-right corners
@@ -87,7 +71,7 @@ export default function CertifiedGraduatesSection() {
   useLayoutEffect(() => {
     const frameId = requestAnimationFrame(recalcBeam);
     return () => cancelAnimationFrame(frameId);
-  }, [recalcBeam]);
+  }, [activeIndex, recalcBeam]);
 
   useEffect(() => {
     const stageEl = stageRef.current;
@@ -196,11 +180,11 @@ export default function CertifiedGraduatesSection() {
             </motion.svg>
           )}
 
-          {/* Layer 2 (z-20): Smoothly Crawling Certificates Centered on Top */}
+          {/* Layer 2 (z-20): Single Auto-Changing Certificate Centered on Top */}
           <div className="relative z-20 flex w-full items-center justify-center gap-3 sm:gap-5">
             <button
               type="button"
-              onClick={() => nudgeScroll(-1)}
+              onClick={goPrev}
               aria-label="Previous certificate"
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white/90 text-[#6d28d9] shadow-md transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400"
             >
@@ -209,35 +193,47 @@ export default function CertifiedGraduatesSection() {
 
             <div
               ref={certMeasureRef}
-              className="relative w-full max-w-[390px] overflow-hidden rounded-xl border-2 border-[#7c3aed]/85 shadow-[0_0_32px_rgba(124,58,237,0.42),0_16px_40px_rgba(91,33,182,0.22)] sm:max-w-[460px] lg:max-w-[500px]"
+              className="relative inline-flex items-center justify-center"
             >
-              <div
-                ref={trackRef}
-                className="flex gap-0 overflow-x-hidden"
-              >
-                {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentCert.id}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 34, scale: 0.84 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -12, scale: 0.96 }
+                  }
+                  transition={{ duration: 0.42, ease: "easeOut" }}
+                  onAnimationComplete={recalcBeam}
+                  className="relative overflow-hidden rounded-xl border-2 border-[#7c3aed]/85 shadow-[0_0_32px_rgba(124,58,237,0.42),0_16px_40px_rgba(91,33,182,0.22)]"
+                >
                   <button
-                    key={`${cert.id}-${idx}`}
                     type="button"
-                    onClick={() => setZoomCert(cert)}
-                    className="block w-full shrink-0 bg-white focus:outline-none"
+                    onClick={() => setZoomCert(currentCert)}
+                    className="block focus:outline-none"
                     title="Click to zoom certificate"
                   >
                     <img
-                      src={cert.displayImage}
+                      src={currentCert.displayImage}
                       alt="Certificate in Generative AI"
                       onLoad={recalcBeam}
                       decoding="sync"
-                      className="block aspect-[1.414/1] w-full object-contain"
+                      className="block max-h-[280px] w-auto max-w-full object-contain sm:max-h-[320px] lg:max-h-[350px]"
                     />
                   </button>
-                ))}
-              </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             <button
               type="button"
-              onClick={() => nudgeScroll(1)}
+              onClick={goNext}
               aria-label="Next certificate"
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white/90 text-[#6d28d9] shadow-md transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400"
             >
