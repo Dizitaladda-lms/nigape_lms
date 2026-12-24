@@ -4,7 +4,7 @@ const REVIEW_VIDEOS = [
   { id: "disha", name: "Disha", src: "/videos/disha-review.mp4", poster: "/videos/covers/disha-cover.jpg" },
   { id: "mervin", name: "Mervin", src: "/videos/mervin-review.mp4", poster: "/videos/covers/mervin-cover.jpg" },
   { id: "pradeep", name: "Pradeep", src: "/videos/pradeep-review.mp4", poster: "/videos/covers/pradeep-cover.jpg" },
-  { id: "karan", name: "Karan", src: "/videos/karan-review.mp4" },
+  { id: "karan", name: "Karan", src: "/videos/karan-review.mp4", poster: "/videos/covers/karan-cover.jpg" },
   { id: "zubair", name: "Zubair", src: "/videos/zubair-review.mp4", poster: "/videos/covers/zubair-cover.jpg" },
 ];
 
