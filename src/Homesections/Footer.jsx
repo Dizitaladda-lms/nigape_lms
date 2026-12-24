@@ -20,10 +20,10 @@ export default function Footer() {
 
         <div className="max-w-7xl mx-auto px-6 sm:px-8 py-8 md:py-16 relative z-10">
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
 
             {/* ── Brand ── */}
-            <div className="col-span-1 sm:col-span-2 lg:col-span-1 flex flex-col gap-5">
+            <div className="col-span-1 sm:col-span-2 lg:col-span-3 flex flex-col gap-5">
             
               <img
                 src="/Nigapepic/nigape1.png"
@@ -71,7 +71,7 @@ export default function Footer() {
             </div>
 
             {/* ── Programs col 1 ── */}
-            <div className="col-span-1 flex flex-col gap-4">
+            <div className="col-span-1 lg:col-span-2 flex flex-col gap-4">
               <h3 className="text-[#14122b] font-bold relative inline-block pb-2 border-b-2 border-[#6d28d9]/30">
                 Programs
               </h3>
@@ -94,7 +94,7 @@ export default function Footer() {
             </div>
 
             {/* ── Programs col 2 ── */}
-            <div className="col-span-1 flex flex-col gap-4">
+            <div className="col-span-1 lg:col-span-2 flex flex-col gap-4">
               <h3 className="text-[#14122b] font-bold relative inline-block pb-2 border-b-2 border-[#6d28d9]/30">
                 More Programs
               </h3>
@@ -116,7 +116,7 @@ export default function Footer() {
             </div>
 
             {/* ── Legal ── */}
-            <div className="col-span-1 flex flex-col gap-4">
+            <div className="col-span-1 lg:col-span-2 flex flex-col gap-4">
               <h3 className="text-[#14122b] font-bold relative inline-block pb-2 border-b-2 border-[#6d28d9]/30">
                 Legal
               </h3>
@@ -150,27 +150,32 @@ export default function Footer() {
               </ul>
             </div>
 
-          </div>
+            {/* ── Visit Our Campus (Top Right Map) ── */}
+            <div className="col-span-1 sm:col-span-2 lg:col-span-3 flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-[#14122b] font-bold relative inline-block pb-2 border-b-2 border-[#6d28d9]/30">
+                  Visit Our Campus
+                </h3>
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#6d28d9]">
+                  Location
+                </span>
+              </div>
 
-          <div className="mt-12 pt-8 border-t border-purple-200/80">
-            <div className="mb-6 flex items-center justify-between gap-3">
-              <h3 className="text-[#14122b] font-bold text-lg">Visit Our Campus</h3>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#6d28d9]">Location</span>
+              <div className="overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-[0_12px_32px_rgba(109,40,217,0.12)]">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.9308349192866!2d77.23825707549749!3d28.54179857571441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce31a443269bd%3A0x3439cdd587d60b18!2sNational%20Institute%20of%20Generative%20Ai%20%26%20Prompt%20Engineering!5e0!3m2!1sen!2sin!4v1790837393023!5m2!1sen!2sin"
+                  width="100%"
+                  height="210"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  title="NIGAPE location map"
+                  className="w-full"
+                />
+              </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-[0_12px_32px_rgba(109,40,217,0.12)] max-w-md mx-auto">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.9308349192866!2d77.23825707549749!3d28.54179857571441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce31a443269bd%3A0x3439cdd587d60b18!2sNational%20Institute%20of%20Generative%20Ai%20%26%20Prompt%20Engineering!5e0!3m2!1sen!2sin!4v1790837393023!5m2!1sen!2sin"
-                width="100%"
-                height="220"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                title="NIGAPE location map"
-                className="w-full"
-              />
-            </div>
           </div>
 
           <div className="mt-8 pt-6 border-t border-purple-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#64748b]">
