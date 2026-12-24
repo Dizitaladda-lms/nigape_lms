@@ -81,6 +81,7 @@ export default function Footer() {
                   { label: "Advanced GenAI (6 Months)", href: "/courses/advanced-generative-ai-prompt-engineering" },
                   { label: "Advanced Certification GenAI", href: "/courses/advanced-certification-in-generative-ai-prompt-engineering" },
                   { label: "GenAI for Professionals", href: "/courses/generative-ai-for-professionals" },
+                  
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href}
