@@ -41,21 +41,48 @@ const COMPANIES = [
   {
     name: "Amazon",
     render: () => (
-      <img
-        src="/logos/amazon.jpg"
-        alt="Amazon"
-        className="h-8 w-auto object-contain mix-blend-multiply"
-      />
+      <span className="inline-flex flex-col items-center leading-none" aria-label="Amazon">
+        <span className="text-xl font-extrabold tracking-tight text-[#111827] sm:text-2xl">
+          amazon
+        </span>
+        <svg viewBox="0 0 80 14" className="-mt-0.5 h-3 w-16" aria-hidden="true">
+          <path
+            d="M6 3 C24 13, 52 13, 70 4"
+            fill="none"
+            stroke="#FF9900"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M65 2 L72 4 L68 10"
+            fill="none"
+            stroke="#FF9900"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
     ),
   },
   {
     name: "Meta",
     render: () => (
-      <img
-        src="/logos/meta.png"
-        alt="Meta"
-        className="h-6 w-auto object-contain sm:h-7"
-      />
+      <span className="inline-flex items-center gap-2" aria-label="Meta">
+        <svg viewBox="0 0 40 24" className="h-6 w-8 shrink-0" aria-hidden="true">
+          <path
+            d="M11 4 C5 4, 2 9, 2 13.5 C2 18, 5 20, 8.5 20 C12.5 20, 15.5 16, 20 10 C24.5 4, 27.5 4, 31.5 4 C35 4, 38 7, 38 11.5 C38 16.5, 34.5 20, 30.5 20 C26.5 20, 23.5 16, 19.5 10.5 C16.5 6.5, 14 4, 11 4 Z"
+            fill="none"
+            stroke="#0668E1"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span className="text-xl font-bold tracking-tight text-[#1c2b33] sm:text-2xl">
+          Meta
+        </span>
+      </span>
     ),
   },
   {
@@ -69,11 +96,9 @@ const COMPANIES = [
   {
     name: "Apple",
     render: () => (
-      <img
-        src="/logos/apple.png"
-        alt="Apple"
-        className="h-8 w-auto object-contain"
-      />
+      <svg viewBox="0 0 24 28" className="h-8 w-7 fill-[#111827]" aria-label="Apple">
+        <path d="M19.66 14.83c-.03-3.11 2.54-4.61 2.66-4.68-1.45-2.12-3.71-2.41-4.51-2.44-1.9-.2-3.74 1.14-4.71 1.14-.98 0-2.48-1.12-4.08-1.09-2.08.03-4.01 1.23-5.08 3.1-2.18 3.78-.56 9.36 1.54 12.42 1.04 1.5 2.26 3.17 3.86 3.11 1.56-.06 2.15-1 4.03-1 1.88 0 2.42 1 4.05.97 1.68-.03 2.74-1.51 3.75-3.02 1.19-1.74 1.68-3.44 1.71-3.53-.04-.02-3.2-1.23-3.22-4.98ZM16.58 5.69c.84-1.03 1.42-2.45 1.26-3.88-1.22.05-2.72.82-3.59 1.84-.77.89-1.46 2.34-1.28 3.73 1.37.11 2.77-.69 3.61-1.69Z" />
+      </svg>
     ),
   },
   {
@@ -332,13 +357,13 @@ export default function NigapePlacements() {
             {[0, 1].map((dupIndex) => (
               <div
                 key={dupIndex}
-                className="flex shrink-0 items-center gap-10 px-5 sm:gap-14 sm:px-7"
+                className="flex shrink-0 items-center"
                 aria-hidden={dupIndex === 1}
               >
                 {COMPANIES.map((company) => (
                   <div
                     key={`${dupIndex}-${company.name}`}
-                    className="flex h-10 shrink-0 items-center justify-center px-2"
+                    className="flex h-11 shrink-0 items-center justify-center border-r border-purple-200/70 px-7 sm:px-9"
                     title={company.name}
                   >
                     {company.render()}
