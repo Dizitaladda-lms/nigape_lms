@@ -203,19 +203,20 @@ const FeatureCard = memo(({ icon, title, desc, index }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ delay: index * 0.12 }}
-    whileHover={{ scale: 1.04, y: -8 }}
-    className="group relative bg-gray-900 bg-opacity-70 border border-purple-500 border-opacity-30 rounded-3xl p-6 md:p-8 overflow-hidden cursor-pointer backdrop-blur-xl"
+    whileHover={{ scale: 1.03, y: -6 }}
+    className="group relative overflow-hidden rounded-3xl border border-purple-200/80 bg-white/95 p-6 shadow-[0_14px_38px_rgba(109,40,217,0.09)] backdrop-blur-xl transition-shadow hover:border-[#7c3aed]/50 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)] md:p-8"
   >
-    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-purple-500/20 to-pink-500/20" />
     <div className="relative z-10">
-      <div className="text-5xl md:text-6xl mb-5 group-hover:scale-110 transition-transform">
+      <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ede9fe] text-[#6d28d9] transition-transform group-hover:scale-110">
         {icon}
       </div>
-      <h3 className="text-lg md:text-2xl font-bold text-white mb-2">{title}</h3>
-      <p className="text-gray-400 text-sm md:text-base">{desc}</p>
+      <h3 className="mb-2 text-lg font-bold text-[#14122b] md:text-xl">{title}</h3>
+      <p className="text-sm leading-relaxed text-[#4b4866] md:text-base">{desc}</p>
     </div>
   </motion.div>
 ));
+
+FeatureCard.displayName = "FeatureCard";
 
 /**
  * Team Card
@@ -224,36 +225,31 @@ const TeamCard = memo(({ member, index }) => (
   <motion.div
     initial={{ opacity: 0, scale: 0.96 }}
     whileInView={{ opacity: 1, scale: 1 }}
+    viewport={{ once: true }}
     transition={{ delay: index * 0.12 }}
     whileHover={{ scale: 1.03, y: -6 }}
     className="group"
   >
     <div className="relative mx-auto w-full max-w-xs">
-      <div
-        className="p-0.5 rounded-3xl shadow-2xl group-hover:shadow-purple-500/30 transition-shadow duration-500"
-        style={{
-          background: `linear-gradient(to bottom right, ${member.colorFrom}, ${member.colorTo})`,
-        }}
-      >
-        <div className=" bg-gray-900 rounded-3xl px-2 py-3 md:px-3 md:py-4 h-auto flex flex-col  justify-between overflow-hidden">
-          <div className="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-3 flex items-center justify-center bg-gray-900">
-            <img
-              src={member.img}
-              alt={member.name}
-              className="w-full h-full object-contain md:object-cover object-top transition-transform duration-500 max-h-56 md:max-h-64"
-              loading="lazy"
-              style={{ maxWidth: '100%', height: 'auto' }}
-            />
-          </div>
-          <div className="text-center">
-            <h3 className="text-lg md:text-xl font-bold text-white leading-tight">{member.name}</h3>
-            <p className="text-gray-400 text-sm md:text-base">{member.role}</p>
-          </div>
+      <div className="rounded-3xl border border-purple-200/90 bg-white p-3 shadow-[0_16px_40px_rgba(109,40,217,0.12)] transition-all duration-300 group-hover:border-[#7c3aed]/60 group-hover:shadow-[0_22px_50px_rgba(109,40,217,0.2)] md:p-4">
+        <div className="mb-3 flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#f5f0ff]">
+          <img
+            src={member.img}
+            alt={member.name}
+            className="max-h-56 w-full h-full object-contain object-top transition-transform duration-500 md:max-h-64 md:object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div className="text-center">
+          <h3 className="text-lg font-bold leading-tight text-[#14122b] md:text-xl">{member.name}</h3>
+          <p className="mt-1 text-sm font-medium text-[#6d28d9] md:text-base">{member.role}</p>
         </div>
       </div>
     </div>
   </motion.div>
 ));
+
+TeamCard.displayName = "TeamCard";
 
 /**
  * PAGE
@@ -269,32 +265,29 @@ export default function About() {
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0.35]);
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.96]);
 
-  const updateCursor = useCallback(() => {
-    const el = document.getElementById("cursor-glow");
-    if (!el) return;
-
-    // Smooth lerp
-    smoothRef.current.x += (cursorRef.current.x - smoothRef.current.x) * 0.15;
-    smoothRef.current.y += (cursorRef.current.y - smoothRef.current.y) * 0.15;
-
-    el.style.background = `radial-gradient(circle 600px at ${smoothRef.current.x}px ${smoothRef.current.y}px, rgba(139,92,246,0.14), transparent 80%)`;
-
-    rafRef.current = requestAnimationFrame(updateCursor);
-  }, []);
-
   useEffect(() => {
     const handleMouse = (e) => {
       cursorRef.current = { x: e.clientX, y: e.clientY };
     };
 
+    const tick = () => {
+      const el = document.getElementById("cursor-glow");
+      if (el) {
+        smoothRef.current.x += (cursorRef.current.x - smoothRef.current.x) * 0.15;
+        smoothRef.current.y += (cursorRef.current.y - smoothRef.current.y) * 0.15;
+        el.style.background = `radial-gradient(circle 600px at ${smoothRef.current.x}px ${smoothRef.current.y}px, rgba(124,58,237,0.06), transparent 80%)`;
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
     window.addEventListener("mousemove", handleMouse);
-    rafRef.current = requestAnimationFrame(updateCursor);
+    rafRef.current = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener("mousemove", handleMouse);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [updateCursor]);
+  }, []);
 
   const aboutSchema = {
     "@context": "https://schema.org",
@@ -434,40 +427,38 @@ export default function About() {
       {/* Floating Cursor Glow */}
       <div
         id="cursor-glow"
-        className="pointer-events-none fixed inset-0 z-50 mix-blend-screen"
+        className="pointer-events-none fixed inset-0 z-10"
         style={{
           background:
-            "radial-gradient(circle 600px at 50% 50%, rgba(139,92,246,0.12), transparent 80%)",
+            "radial-gradient(circle 600px at 50% 50%, rgba(124,58,237,0.06), transparent 80%)",
         }}
       />
 
 
       {/* Hero */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gray-900 px-4 sm:px-6">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-indigo-600" />
-
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-20 left-6 sm:left-20 w-56 sm:w-96 h-56 sm:h-96 bg-purple-600 rounded-full blur-3xl opacity-30 animate-pulse" />
-          <div className="absolute bottom-16 right-6 sm:right-32 w-48 sm:w-80 h-48 sm:h-80 bg-pink-600 rounded-full blur-3xl opacity-30 animate-pulse delay-700" />
+      <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#faf8ff] via-[#f4eeff] to-[#ebe2ff] px-4 text-[#14122b] sm:px-6">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute left-6 top-20 h-56 w-56 rounded-full bg-[#c4b5fd]/40 blur-3xl sm:left-20 sm:h-96 sm:w-96" />
+          <div className="absolute bottom-16 right-6 h-48 w-48 rounded-full bg-[#ddd6fe]/50 blur-3xl sm:right-32 sm:h-80 sm:w-80" />
         </div>
 
-        <motion.div style={{ opacity, scale }} className="relative z-10 text-center max-w-5xl mt-16 md:mt-24 px-2">
+        <motion.div style={{ opacity, scale }} className="relative z-10 mt-16 max-w-5xl px-2 text-center md:mt-24">
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
-            className="text-4xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent"
+            className="text-3xl font-extrabold leading-tight text-[#14122b] sm:text-4xl md:text-5xl lg:text-6xl"
           >
-            About NIGAPE: India's Dedicated
-            <br className="hidden sm:block" />
-            GenAI & Prompt Engineering Institute
+            About NIGAPE: India&apos;s Dedicated
+            <br className="hidden sm:block" />{" "}
+            <span className="text-[#6d28d9]">GenAI &amp; Prompt Engineering Institute</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.45, duration: 1 }}
-            className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
+            className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-[#4b4866] sm:mt-8 sm:text-lg md:text-xl"
           >
             NIGAPE is a Generative AI and Prompt Engineering institute in Delhi. Learn through campus and online cohorts, build practical AI projects with expert mentorship, and graduate with career support and a portfolio built for AI hiring teams.
           </motion.p>
@@ -476,17 +467,17 @@ export default function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9 }}
-            className="mt-8 sm:mt-12 flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center"
+            className="mt-8 flex flex-col items-center justify-center gap-4 sm:mt-12 sm:flex-row sm:gap-6"
           >
             <Link
               href="/courses"
-              className="group px-8 sm:px-10 py-3.5 sm:py-5 rounded-full font-bold text-white text-base sm:text-lg shadow-2xl hover:scale-105 transition-all duration-300 flex items-center gap-3 bg-gradient-to-r from-purple-500 to-pink-500"
+              className="group flex items-center gap-3 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-8 py-3.5 text-base font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition-all duration-300 hover:scale-105 sm:px-10 sm:py-4 sm:text-lg"
             >
               <span>Explore Our Programs</span>
-              <ArrowRight className="group-hover:translate-x-2 transition-transform" size={18} />
+              <ArrowRight className="transition-transform group-hover:translate-x-2" size={18} />
             </Link>
 
-            <div className="flex items-center gap-3 sm:gap-4 text-gray-400">
+            <div className="flex items-center gap-3 text-[#4b4866] sm:gap-4">
               <div className="flex -space-x-3">
                 {[
                   "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?w=100&h=100&fit=crop&crop=faces",
@@ -496,38 +487,38 @@ export default function About() {
                 ].map((img, i) => (
                   <div
                     key={i}
-                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-4 border-gray-900 overflow-hidden"
+                    className="h-10 w-10 overflow-hidden rounded-full border-2 border-white shadow-sm sm:h-12 sm:w-12"
                   >
-                    <img src={img} alt={`Student ${i + 1}`} className="w-full h-full object-cover" />
+                    <img src={img} alt={`Student ${i + 1}`} className="h-full w-full object-cover" />
                   </div>
                 ))}
               </div>
-              <span className="text-sm sm:text-base">Join learners building practical AI careers with NIGAPE</span>
+              <span className="text-sm font-medium sm:text-base">Join learners building practical AI careers with NIGAPE</span>
             </div>
           </motion.div>
         </motion.div>
       </section>
 
       {/* Real Humans Section */}
-      <section className="py-16 sm:py-24 md:py-20 px-4 sm:px-6 bg-gray-900 relative">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-20 items-center">
+      <section className="relative bg-gradient-to-b from-white to-[#f6f2ff] px-4 py-16 text-[#14122b] sm:px-6 sm:py-24 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-20">
           <motion.div
             initial={{ opacity: 0, x: -80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            <h2 className="mb-6 text-3xl font-bold text-[#14122b] sm:text-4xl md:text-5xl lg:text-6xl">
               Built for{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                India's AI Future
+              <span className="text-[#6d28d9]">
+                India&apos;s AI Future
               </span>
             </h2>
-            <p className="text-base sm:text-lg text-gray-400 leading-relaxed">
+            <p className="text-base leading-relaxed text-[#4b4866] sm:text-lg">
               We designed our programs around one core belief:{" "}
-              <strong className="text-purple-400">India needs practical AI and Prompt Engineering talent at scale</strong> — and we're training that talent with project-driven, career-focused programs.
+              <strong className="text-[#6d28d9]">India needs practical AI and Prompt Engineering talent at scale</strong> — and we&apos;re training that talent with project-driven, career-focused programs.
             </p>
-            <p className="mt-4 text-sm sm:text-base text-gray-500">No textbook theories. No outdated content. Just hands-on AI projects that mirror what tech companies actually do.</p>
+            <p className="mt-4 text-sm text-[#4b4866] sm:text-base">No textbook theories. No outdated content. Just hands-on AI projects that mirror what tech companies actually do.</p>
           </motion.div>
 
           <motion.div
@@ -537,24 +528,25 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-3xl blur-3xl animate-pulse" />
-            <div className="relative bg-gray-900 bg-opacity-70 backdrop-blur-xl border border-purple-500 border-opacity-30 rounded-3xl p-6 md:p-10 text-center">
-              <div className="text-6xl md:text-9xl mb-4"></div>
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Industry-Driven Learning</h3>
-              <p className="text-gray-300 text-sm md:text-base">Live projects, corporate workflows, and mentorship from top AI professionals.</p>
+            <div className="relative rounded-3xl border border-purple-200 bg-white/95 p-6 text-center shadow-[0_20px_50px_rgba(109,40,217,0.14)] backdrop-blur-xl md:p-10">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#ede9fe] text-[#6d28d9]">
+                <Brain className="h-8 w-8" aria-hidden="true" />
+              </div>
+              <h3 className="mb-3 text-2xl font-bold text-[#14122b] md:text-3xl">Industry-Driven Learning</h3>
+              <p className="text-sm text-[#4b4866] md:text-base">Live projects, corporate workflows, and mentorship from top AI professionals.</p>
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* Features */}
-      <section className="py-16 sm:py-24 md:py-10 px-4 sm:px-6 bg-gradient-to-b from-gray-900 to-gray-900/10">
-        <div className="max-w-7xl mx-auto">
-          <motion.h2 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="text-3xl sm:text-4xl md:text-5xl font-bold text-center text-white mb-10 md:mb-16">
-            What Makes NIGAPE Different
+      <section className="bg-gradient-to-b from-[#f6f2ff] to-[#ede5ff] px-4 py-16 text-[#14122b] sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <motion.h2 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="mb-10 text-center text-3xl font-bold text-[#14122b] sm:text-4xl md:mb-14 md:text-5xl">
+            What Makes <span className="text-[#6d28d9]">NIGAPE</span> Different
           </motion.h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
             {features.map((f, i) => (
               <FeatureCard key={i} {...f} index={i} />
             ))}
@@ -563,15 +555,14 @@ export default function About() {
       </section>
 
       {/* Team */}
-      <section className="py-20 md:py-32 px-4 sm:px-6 bg-gray-900 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-800/50 via-transparent to-indigo-900/30" />
-        <div className="max-w-6xl mx-auto text-center relative z-10">
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
-            Meet Our Expert Team
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#ede5ff] via-[#f5f0ff] to-white px-4 py-20 text-[#14122b] sm:px-6 md:py-28">
+        <div className="relative z-10 mx-auto max-w-6xl text-center">
+          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} className="mb-4 text-3xl font-bold text-[#14122b] sm:text-4xl md:text-5xl lg:text-6xl">
+            Meet Our <span className="text-[#6d28d9]">Expert Team</span>
           </motion.h2>
-          <p className="text-base sm:text-lg text-gray-400 mb-8">Our mentors help learners become role-ready for GenAI teams across India.</p>
+          <p className="mb-10 text-base text-[#4b4866] sm:text-lg">Our mentors help learners become role-ready for GenAI teams across India.</p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto">
+          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 md:grid-cols-3">
             {team.map((member, i) => (
               <TeamCard key={i} member={member} index={i} />
             ))}
@@ -580,28 +571,26 @@ export default function About() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 md:py-32 px-4 sm:px-6 relative overflow-hidden">
-        <div className="absolute inset-0 blur-3xl opacity-30 bg-black" />
-        <div className="relative max-w-4xl mx-auto text-center z-10 px-2">
+      <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#f5f0ff] px-4 py-20 text-[#14122b] sm:px-6 md:py-28">
+        <div className="relative z-10 mx-auto max-w-4xl px-2 text-center">
           <motion.h2
             initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white mb-6 md:mb-8 leading-tight"
+            className="mb-6 text-4xl font-extrabold leading-tight text-[#14122b] sm:text-5xl md:mb-8 md:text-6xl lg:text-7xl"
           >
             Start Your AI Career
             <br />
-            <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-              With India's Best
+            <span className="text-[#6d28d9]">
+              With India&apos;s Best
             </span>
           </motion.h2>
 
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.4 }}>
             <Link
               href="/courses"
-              className="inline-block px-10 sm:px-12 md:px-16 py-3.5 sm:py-4 text-white text-lg md:text-2xl font-bold rounded-full shadow-2xl hover:scale-110 transition-all duration-500 relative overflow-hidden group bg-gradient-to-r from-purple-500 to-pink-500"
+              className="group relative inline-block overflow-hidden rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-10 py-3.5 text-lg font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition-all duration-300 hover:scale-105 sm:px-12 sm:py-4 md:px-14 md:text-xl"
             >
               <span className="relative z-10">Explore Programs</span>
-              <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
             </Link>
           </motion.div>
         </div>

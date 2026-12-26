@@ -124,7 +124,7 @@ export default function PopularCoursesGrid({ cards }) {
         {cards.map((card) => (
           <article
             key={card.slug}
-            className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-[0_14px_38px_rgba(109,40,217,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)]"
+            className="group flex flex-col justify-between overflow-hidden rounded-none border border-purple-100 bg-white shadow-[0_14px_38px_rgba(109,40,217,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)]"
           >
             {/* Top Cover Image */}
             <div className="relative aspect-video w-full overflow-hidden bg-black">

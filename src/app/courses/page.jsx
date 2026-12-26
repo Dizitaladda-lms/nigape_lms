@@ -375,7 +375,7 @@ const CourseCard = ({ course }) => {
 
   return (
     <Link href={`/courses/${course.slug}`} className="block h-full">
-      <div className="group relative bg-black/90 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 h-full flex flex-col border border-gray-700">
+      <div className="group relative bg-black/90 rounded-none overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 h-full flex flex-col border border-gray-700">
         <div className="relative h-64 bg-black flex items-start justify-center p-0">
           <img
             src={imageSrc}
