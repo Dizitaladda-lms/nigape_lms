@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from "next/link";
 import ToolLogoSvg from "@/components/ToolLogoSvg";
 import { courses as dataCourses } from "../../Data/data";
@@ -34,10 +34,23 @@ const PROGRAM_TRACKS = [
     description:
       "Our flagship Generative AI, Prompt Engineering, NLP, Computer Vision, and Deep Learning certification programs.",
   },
+  {
+    id: "short-courses",
+    label: "Short Courses",
+    badge: "Fast-Track",
+    description:
+      "Flexible 2-Day to 4-Month intensive AI workshops & certifications for Freelancers, Business Owners, Students, Working Professionals, Career Switchers & Start-Ups.",
+  },
 ];
 
 // Additional track-specific courses & metadata
 const TRACK_META = {
+  "short-courses": {
+    productName: "Short-Term AI Mastery Programs",
+    productFor: "Freelancers, Business Owners, Students, Professionals & Start-Ups",
+    totalStages: "5 Flexible Durations (2 Days – 4 Months)",
+    mission: "Originated With NIGAPE",
+  },
   "skilling-with-schooling": {
     productName: "Young Entrepreneur Program",
     productFor: "Class 6th to 12th Students",
@@ -58,7 +71,81 @@ const TRACK_META = {
   },
 };
 
+const SHORT_COURSE_TIERS = [
+  { duration: "2 Days", schedule: "90 Min • 2 Classes", outcome: "Digital Certification • No Live Project" },
+  { duration: "7 Days", schedule: "90 Min • 4 Classes/Week", outcome: "Digital Certification • 1 Live Project" },
+  { duration: "1 Month", schedule: "90 Min • 4 Classes/Week", outcome: "Digital Certification • 2 Live Projects" },
+  { duration: "3 Months", schedule: "90 Min • 4 Classes/Week", outcome: "Physical Certification • 4 Live Projects & Campus Convocation" },
+  { duration: "4 Months", schedule: "90 Min • 4 Classes/Week", outcome: "Physical Certification • 1 Business Creation Project & Campus Convocation" },
+];
+
 const TRACK_COURSES = {
+  "short-courses": [
+    {
+      id: "sc-1",
+      programNumber: "Product 1",
+      title: "Master of Prompt Engineering - ChatGPT, Gemini, Claude, Copilot",
+      timeFrame: "2 Days – 4 Months",
+      tiers: SHORT_COURSE_TIERS,
+      outcomes: ["Originated With NIGAPE", "Digital / Physical Certification", "Live Projects & Convocation"],
+    },
+    {
+      id: "sc-2",
+      programNumber: "Product 2",
+      title: "Master of Generative AI Tools - 30+ AI Tools for Work",
+      timeFrame: "2 Days – 4 Months",
+      tiers: SHORT_COURSE_TIERS,
+      outcomes: ["Originated With NIGAPE", "Digital / Physical Certification", "Live Projects & Convocation"],
+    },
+    {
+      id: "sc-3",
+      programNumber: "Product 3",
+      title: "Master of LLMs, NLP & Transformers",
+      timeFrame: "2 Days – 4 Months",
+      tiers: SHORT_COURSE_TIERS,
+      outcomes: ["Originated With NIGAPE", "Digital / Physical Certification", "Live Projects & Convocation"],
+    },
+    {
+      id: "sc-4",
+      programNumber: "Product 4",
+      title: "Master of LangChain & RAG Systems - Vector Databases & Embeddings",
+      timeFrame: "2 Days – 4 Months",
+      tiers: SHORT_COURSE_TIERS,
+      outcomes: ["Originated With NIGAPE", "Digital / Physical Certification", "Live Projects & Convocation"],
+    },
+    {
+      id: "sc-5",
+      programNumber: "Product 5",
+      title: "Master of AI Chatbots & AI Agents",
+      timeFrame: "2 Days – 4 Months",
+      tiers: SHORT_COURSE_TIERS,
+      outcomes: ["Originated With NIGAPE", "Digital / Physical Certification", "Live Projects & Convocation"],
+    },
+    {
+      id: "sc-6",
+      programNumber: "Product 6",
+      title: "Master of Multi-modal AI - AI Image, Video & Voice Generation",
+      timeFrame: "2 Days – 4 Months",
+      tiers: SHORT_COURSE_TIERS,
+      outcomes: ["Originated With NIGAPE", "Digital / Physical Certification", "Live Projects & Convocation"],
+    },
+    {
+      id: "sc-7",
+      programNumber: "Product 7",
+      title: "Master of Prompt Engineering and Generative AI Tools",
+      timeFrame: "2 Days – 4 Months",
+      tiers: SHORT_COURSE_TIERS,
+      outcomes: ["Originated With NIGAPE", "Digital / Physical Certification", "Live Projects & Convocation"],
+    },
+    {
+      id: "sc-8",
+      programNumber: "Product 8",
+      title: "Master of Generative AI and Prompt Engineering - LLMs, LangChain, RAG, Deployment & MLOps",
+      timeFrame: "2 Days – 4 Months",
+      tiers: SHORT_COURSE_TIERS,
+      outcomes: ["Originated With NIGAPE", "Digital / Physical Certification", "Live Projects & Convocation"],
+    },
+  ],
   "skilling-with-schooling": [
     {
       id: "sws-1",
@@ -817,6 +904,14 @@ const CourseCard = ({ course }) => {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function CoursesPage() {
   const [activeTrack, setActiveTrack] = useState("certification");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const track = params.get("track");
+    if (track && PROGRAM_TRACKS.some((t) => t.id === track)) {
+      queueMicrotask(() => setActiveTrack(track));
+    }
+  }, []);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDuration, setSelectedDuration] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -943,9 +1038,9 @@ export default function CoursesPage() {
             </p>
           </div>
 
-          {/* ── 4 Program Track Tabs ── */}
-          <div className="mx-auto mb-10 max-w-6xl">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* ── 5 Program Track Tabs ── */}
+          <div className="mx-auto mb-10 max-w-7xl">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {PROGRAM_TRACKS.map((track) => {
                 const isActive = activeTrack === track.id;
                 const count =
@@ -1140,19 +1235,41 @@ export default function CoursesPage() {
                               {prog.title}
                             </h4>
 
-                            <div className="mb-4">
-                              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
-                                Course Content
-                              </p>
-                              <ul className="space-y-1.5 text-xs font-medium text-[#14122b]">
-                                {prog.content.map((item) => (
-                                  <li key={item} className="flex items-start gap-2">
-                                    <span className="font-bold text-[#6d28d9]">✓</span>
-                                    <span>{item}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
+                            {prog.tiers ? (
+                              <div className="mb-4">
+                                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
+                                  Duration &amp; Certification Tracks
+                                </p>
+                                <div className="space-y-1.5">
+                                  {prog.tiers.map((tier) => (
+                                    <div
+                                      key={tier.duration}
+                                      className="rounded-lg border border-purple-100 bg-[#faf8ff] px-3 py-2 text-xs"
+                                    >
+                                      <div className="flex items-center justify-between gap-2 font-bold text-[#14122b]">
+                                        <span className="text-[#6d28d9]">{tier.duration}</span>
+                                        <span className="text-[11px] text-[#4b4866]">{tier.schedule}</span>
+                                      </div>
+                                      <p className="mt-0.5 text-[11px] text-[#4b4866]">{tier.outcome}</p>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="mb-4">
+                                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
+                                  Course Content
+                                </p>
+                                <ul className="space-y-1.5 text-xs font-medium text-[#14122b]">
+                                  {(prog.content || []).map((item) => (
+                                    <li key={item} className="flex items-start gap-2">
+                                      <span className="font-bold text-[#6d28d9]">✓</span>
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
 
                             <div className="mb-5">
                               <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748b]">

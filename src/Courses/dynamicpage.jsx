@@ -10,8 +10,10 @@ import {
   Briefcase,
   CheckCircle2,
   Clock,
+  Code2,
   Cpu,
   Flame,
+  Gift,
   GraduationCap,
   Headphones,
   Infinity as InfinityIcon,
@@ -22,8 +24,11 @@ import {
   Sparkles,
   Star,
   TrendingUp,
+  Trophy,
+  UserCheck,
   Users,
   Video,
+  Zap,
 } from 'lucide-react';
 import Accordion from './Accordion';
 import { courses as allCourses } from '@/Data/data';
@@ -348,66 +353,85 @@ const CoursePage = ({ course }) => {
             </ul>
           </section>
 
-          {/* Curriculum */}
-          <section id="curriculum" className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="mb-5 text-xl font-extrabold text-[#14122b] sm:text-2xl">
-              Course <span className="text-[#6d28d9]">Curriculum</span>
-            </h2>
-            <Accordion modules={course.modulesByMonth} />
-          </section>
-
-          {/* Mentor & Course Includes */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <section className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
-              <h2 className="mb-4 text-xl font-extrabold text-[#14122b]">
-                Your <span className="text-[#6d28d9]">Mentor</span>
-              </h2>
-              <div className="flex items-start gap-4">
-                <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#6d28d9] bg-purple-50">
-                  <Image
-                    src="/shagun.png"
-                    alt={course.instructor.name}
-                    width={64}
-                    height={64}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-[#14122b]">{course.instructor.name}</h3>
-                  <p className="text-xs font-semibold text-[#6d28d9]">{course.instructor.title}</p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#4b4866]">
-                    {course.instructor.bio}
-                  </p>
-                </div>
+          {/* Curriculum (Left 8 cols) + Your Mentor & Course Includes (Right 4 cols) */}
+          <div id="curriculum" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            {/* Course Curriculum */}
+            <section className="rounded-3xl border border-purple-200 bg-white/95 p-6 shadow-sm sm:p-8 lg:col-span-8">
+              <div className="mb-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-[11px] font-bold text-[#6d28d9]">
+                  <span className="h-2 w-2 rounded-full bg-[#7c3aed]" aria-hidden="true" />
+                  Course Curriculum
+                </span>
+                <h2 className="mt-2.5 text-2xl font-black tracking-tight text-[#14122b] sm:text-3xl">
+                  Course <span className="text-[#6d28d9]">Curriculum</span>
+                </h2>
+                <p className="mt-1 text-xs text-[#4b4866] sm:text-sm">
+                  Structured learning path to master AI from basics to advanced level.
+                </p>
               </div>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {course.instructor.credentials.map((cred, i) => (
-                  <span
-                    key={i}
-                    className="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#5b21b6]"
-                  >
-                    {cred}
-                  </span>
-                ))}
-              </div>
+              <Accordion modules={course.modulesByMonth} />
             </section>
 
-            <section className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
-              <h2 className="mb-4 text-xl font-extrabold text-[#14122b]">
-                This Course <span className="text-[#6d28d9]">Includes</span>
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {course.includes.map((item, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-1.5 text-xs font-semibold text-[#5b21b6]"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#6d28d9]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </span>
-                ))}
-              </div>
-            </section>
+            {/* Right Column: Your Mentor + This Course Includes */}
+            <div className="space-y-6 lg:col-span-4">
+              {/* Your Mentor */}
+              <section className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+                <div className="mb-4 flex items-center gap-2">
+                  <UserCheck className="h-5 w-5 text-[#6d28d9]" aria-hidden="true" />
+                  <h2 className="text-lg font-extrabold text-[#14122b]">Your Mentor</h2>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl border border-purple-200 bg-[#f5f0ff]">
+                    <Image
+                      src="/shagun.png"
+                      alt={course.instructor.name}
+                      width={80}
+                      height={96}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-extrabold text-[#14122b]">
+                      {course.instructor.name}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#4b4866]">
+                      {course.instructor.title}
+                    </p>
+                    <span className="mt-2 inline-block rounded-full bg-[#7c3aed] px-3 py-1 text-[10px] font-bold text-white">
+                      {course.instructor.credentials?.[0] || 'Industry Expert'}
+                    </span>
+                  </div>
+                </div>
+                <p className="mt-4 border-t border-purple-100 pt-3 text-center text-xs italic leading-relaxed text-[#4b4866]">
+                  &ldquo;{course.instructor.bio}&rdquo;
+                </p>
+              </section>
+
+              {/* This Course Includes */}
+              <section className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+                <div className="mb-4 flex items-center gap-2">
+                  <Gift className="h-5 w-5 text-[#6d28d9]" aria-hidden="true" />
+                  <h2 className="text-lg font-extrabold text-[#14122b]">This Course Includes</h2>
+                </div>
+                <div className="space-y-2.5">
+                  {course.includes.map((item, i) => {
+                    const IncludeIcons = [Video, Code2, Zap, InfinityIcon, Trophy, Briefcase, Award];
+                    const IconComp = IncludeIcons[i % IncludeIcons.length];
+                    return (
+                      <div
+                        key={i}
+                        className="flex items-center gap-3 rounded-xl border border-purple-100 bg-[#faf8ff] px-3.5 py-2.5 text-xs font-bold text-[#14122b]"
+                      >
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#ede9fe] text-[#6d28d9]">
+                          <IconComp className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span>{item}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            </div>
           </div>
         </div>
       </section>

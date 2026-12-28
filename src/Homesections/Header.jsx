@@ -18,6 +18,64 @@ const COURSE_GRAPHIC_MAP = {
   "Deep Learning Professional": "/coursegraphic/17.webp",
 };
 
+const NAV_TRACKS = [
+  { id: "certification", label: "Certification" },
+  {
+    id: "skilling-with-schooling",
+    label: "Skilling With Schooling",
+    badge: "Class 6th–12th",
+    duration: "3 Months • 20 Stages",
+    image: "/coursegraphic/21.webp",
+    items: [
+      { title: "Complete AI Expert Program", meta: "Prompt Engg • AI Agent • RAG" },
+      { title: "Master of Prompt Engineering & Multi AI Agents", meta: "LLM • Langflow • Agents" },
+      { title: "Masters in Gen and Agentic AI", meta: "LangChain • OpenAI Swarm" },
+      { title: "Master in AI Development", meta: "Vector DB • Human AI Dev" },
+    ],
+  },
+  {
+    id: "tyg-with-tgs",
+    label: "TYG with TGS",
+    badge: "3-Year Degree",
+    duration: "6 Sem • 3 Years",
+    image: "/coursegraphic/13.webp",
+    items: [
+      { title: "Complete AI Expert Program", meta: "DU SOL / Pvt Degree + AI" },
+      { title: "Master of Prompt Engineering & Multi AI Agents", meta: "LLM • RAG • Langflow" },
+      { title: "Masters in Gen and Agentic AI", meta: "LangChain • OpenAI Swarm" },
+      { title: "Master in Creating AI (Business Automation)", meta: "AI Workflows & Chatbots" },
+    ],
+  },
+  {
+    id: "pg-mba-career-booster",
+    label: "PG(MBA) Booster",
+    badge: "Postgraduate",
+    duration: "4–6 Sem • 2–3 Years",
+    image: "/coursegraphic/16.webp",
+    items: [
+      { title: "Complete AI Expert Program", meta: "4 Sem • 2 Years • PG Degree" },
+      { title: "Master of Prompt Engineering & Multi AI Agents", meta: "6 Sem • 3 Years • PG Degree" },
+      { title: "Masters in Gen and Agentic AI", meta: "LangChain • OpenAI Swarm" },
+      { title: "Master in AI Development", meta: "RAG • Vector DB • AI Agents" },
+    ],
+  },
+  {
+    id: "short-courses",
+    label: "Short Courses",
+    badge: "2 Days – 4 Months",
+    duration: "Flexible Batches",
+    image: "/coursegraphic/19.webp",
+    items: [
+      { title: "Master of Prompt Engineering", meta: "ChatGPT, Gemini, Claude, Copilot" },
+      { title: "Master of Generative AI Tools", meta: "30+ AI Tools for Work" },
+      { title: "Master of LLMs, NLP & Transformers", meta: "2 Days – 4 Months" },
+      { title: "Master of LangChain & RAG Systems", meta: "Vector Databases & Embeddings" },
+      { title: "Master of AI Chatbots & AI Agents", meta: "Live Projects & Certification" },
+      { title: "Master of Multi-modal AI", meta: "AI Image, Video & Voice Gen" },
+    ],
+  },
+];
+
 function getCourseImage(course) {
   if (!course) return "/coursegraphic/21.webp";
   return COURSE_GRAPHIC_MAP[course.title] || course.image || "/coursegraphic/21.webp";
@@ -39,9 +97,26 @@ export default function Header() {
   const isCoursesPage = normalizedPath.startsWith("/courses");
   const [menuOpen, setMenuOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
+  const [activeNavTrack, setActiveNavTrack] = useState("certification");
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
   const [hoveredCourse, setHoveredCourse] = useState(null);
   const dropdownRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const openCoursesMenu = useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setCoursesOpen(true);
+  }, []);
+
+  const scheduleCloseCoursesMenu = useCallback(() => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setCoursesOpen(false);
+    }, 180);
+  }, []);
 
   const activeCourseFromPath = allCourses.find(
     (c) => normalizedPath === `/courses/${c.slug}`.toLowerCase()
@@ -151,8 +226,8 @@ export default function Header() {
             <div
               ref={dropdownRef}
               className="relative"
-              onMouseEnter={() => setCoursesOpen(true)}
-              onMouseLeave={() => setCoursesOpen(false)}
+              onMouseEnter={openCoursesMenu}
+              onMouseLeave={scheduleCloseCoursesMenu}
             >
               <div className="flex items-center">
                 <Link
@@ -170,141 +245,253 @@ export default function Header() {
               </div>
 
               {coursesOpen && (
-                <div className="fixed left-1/2 top-[62px] pt-2 -translate-x-1/2 w-[92vw] max-w-[820px] z-50">
+                <div
+                  onMouseEnter={openCoursesMenu}
+                  onMouseLeave={scheduleCloseCoursesMenu}
+                  className="fixed left-1/2 top-[56px] pt-4 -translate-x-1/2 w-[94vw] max-w-[880px] z-50"
+                >
                   <div
-                    className={`backdrop-blur-xl border rounded-2xl shadow-2xl p-4 grid grid-cols-12 gap-4 ${
+                    className={`backdrop-blur-xl border rounded-2xl shadow-2xl p-4 ${
                       isLightHeader
-                        ? "bg-white/95 border-purple-200/90 text-[#14122b] shadow-[0_20px_50px_rgba(109,40,217,0.18)]"
+                        ? "bg-white/98 border-purple-200/90 text-[#14122b] shadow-[0_20px_50px_rgba(109,40,217,0.18)]"
                         : "bg-[#0d0d14]/95 border-white/15 text-white"
                     }`}
                   >
-                    {/* Left: All Courses + 2-Column Course Grid */}
-                    <div className="col-span-7 flex flex-col">
-                      <div className="flex items-center justify-between mb-2.5 px-1">
-                        <Link
-                          href="/courses"
-                          scroll={true}
-                          onClick={handleNavClick}
-                          className={`inline-flex items-center gap-2 text-sm font-bold transition-colors ${
-                            isLightHeader
-                              ? "text-[#6d28d9] hover:text-[#5b21b6]"
-                              : "text-[#FF40EB] hover:text-pink-300"
-                          }`}
-                        >
-                          <span>All Courses</span>
-                          <span aria-hidden="true">&rarr;</span>
-                        </Link>
-                        <span
-                          className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                            isLightHeader
-                              ? "bg-purple-100 text-[#6d28d9]"
-                              : "bg-white/10 text-gray-300"
-                          }`}
-                        >
-                          {allCourses.length} Programs
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {allCourses.map((course) => {
-                          const courseHref = `/courses/${course.slug}`;
-                          const isActiveCourse = normalizedPath === courseHref.toLowerCase();
-                          const isSelectedPreview = previewCourse?.id === course.id;
-                          return (
-                            <Link
-                              key={course.id}
-                              href={courseHref}
-                              scroll={true}
-                              onMouseEnter={() => setHoveredCourse(course)}
-                              onFocus={() => setHoveredCourse(course)}
-                              onClick={handleNavClick}
-                              className={`flex flex-col justify-between px-3 py-2.5 rounded-xl border transition-all duration-150 ${
-                                isActiveCourse
-                                  ? isLightHeader
-                                    ? "bg-[#6d28d9] border-[#6d28d9] text-white"
-                                    : "bg-[#FF40EB] border-[#FF40EB] text-white"
-                                  : isSelectedPreview
-                                  ? isLightHeader
-                                    ? "bg-purple-50 border-purple-300 text-[#14122b]"
-                                    : "bg-white/10 border-white/25 text-white"
-                                  : isLightHeader
-                                  ? "border-transparent text-[#2e2a4a] hover:bg-purple-50/80"
-                                  : "border-transparent text-gray-200 hover:bg-white/10 hover:text-white"
-                              }`}
-                            >
-                              <span className="text-xs font-semibold leading-snug line-clamp-2">
-                                {course.title}
-                              </span>
-                              {course.duration && (
-                                <span
-                                  className={`text-[11px] mt-1 ${
-                                    isActiveCourse
-                                      ? "text-white/85"
-                                      : isLightHeader
-                                      ? "text-[#64748b]"
-                                      : "text-gray-400"
-                                  }`}
-                                >
-                                  {course.duration}
-                                </span>
-                              )}
-                            </Link>
-                          );
-                        })}
-                      </div>
+                    {/* Track Switcher Bar */}
+                    <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-purple-200/50">
+                      {NAV_TRACKS.map((track) => {
+                        const isTrackActive = activeNavTrack === track.id;
+                        return (
+                          <button
+                            key={track.id}
+                            type="button"
+                            onMouseEnter={() => setActiveNavTrack(track.id)}
+                            onClick={() => setActiveNavTrack(track.id)}
+                            className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                              isTrackActive
+                                ? isLightHeader
+                                  ? "bg-[#6d28d9] text-white shadow-sm"
+                                  : "bg-[#FF40EB] text-white"
+                                : isLightHeader
+                                ? "bg-purple-50 text-[#4b4866] hover:bg-purple-100 hover:text-[#6d28d9]"
+                                : "bg-white/10 text-gray-300 hover:bg-white/20"
+                            }`}
+                          >
+                            {track.label}
+                          </button>
+                        );
+                      })}
                     </div>
 
-                    {/* Right: Side Course Card Image Preview */}
-                    {previewCourse && (
-                      <div
-                        className={`col-span-5 rounded-xl border p-3 flex flex-col justify-between ${
-                          isLightHeader
-                            ? "bg-purple-50/60 border-purple-200/80"
-                            : "bg-white/5 border-white/10"
-                        }`}
-                      >
-                        <div>
-                          <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black shadow-sm">
-                            <img
-                              src={getCourseImage(previewCourse)}
-                              alt={previewCourse.title}
-                              className="h-full w-full object-cover"
-                            />
+                    {activeNavTrack === "certification" ? (
+                      <div className="grid grid-cols-12 gap-4">
+                        {/* Left: All Courses + 2-Column Course Grid */}
+                        <div className="col-span-7 flex flex-col">
+                          <div className="flex items-center justify-between mb-2.5 px-1">
+                            <Link
+                              href="/courses"
+                              scroll={true}
+                              onClick={handleNavClick}
+                              className={`inline-flex items-center gap-2 text-sm font-bold transition-colors ${
+                                isLightHeader
+                                  ? "text-[#6d28d9] hover:text-[#5b21b6]"
+                                  : "text-[#FF40EB] hover:text-pink-300"
+                              }`}
+                            >
+                              <span>All Certification Courses</span>
+                              <span aria-hidden="true">&rarr;</span>
+                            </Link>
+                            <span
+                              className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                                isLightHeader
+                                  ? "bg-purple-100 text-[#6d28d9]"
+                                  : "bg-white/10 text-gray-300"
+                              }`}
+                            >
+                              {allCourses.length} Programs
+                            </span>
                           </div>
-                          <h4 className="mt-2.5 text-sm font-bold leading-snug line-clamp-2">
-                            {previewCourse.title}
-                          </h4>
-                          <p
-                            className={`mt-1 text-xs line-clamp-2 ${
-                              isLightHeader ? "text-[#4b4866]" : "text-gray-300"
-                            }`}
-                          >
-                            {previewCourse.description}
-                          </p>
+
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {allCourses.map((course) => {
+                              const courseHref = `/courses/${course.slug}`;
+                              const isActiveCourse = normalizedPath === courseHref.toLowerCase();
+                              const isSelectedPreview = previewCourse?.id === course.id;
+                              return (
+                                <Link
+                                  key={course.id}
+                                  href={courseHref}
+                                  scroll={true}
+                                  onMouseEnter={() => setHoveredCourse(course)}
+                                  onFocus={() => setHoveredCourse(course)}
+                                  onClick={handleNavClick}
+                                  className={`flex flex-col justify-between px-3 py-2.5 rounded-xl border transition-all duration-150 ${
+                                    isActiveCourse
+                                      ? isLightHeader
+                                        ? "bg-[#6d28d9] border-[#6d28d9] text-white"
+                                        : "bg-[#FF40EB] border-[#FF40EB] text-white"
+                                      : isSelectedPreview
+                                      ? isLightHeader
+                                        ? "bg-purple-50 border-purple-300 text-[#14122b]"
+                                        : "bg-white/10 border-white/25 text-white"
+                                      : isLightHeader
+                                      ? "border-transparent text-[#2e2a4a] hover:bg-purple-50/80"
+                                      : "border-transparent text-gray-200 hover:bg-white/10 hover:text-white"
+                                  }`}
+                                >
+                                  <span className="text-xs font-semibold leading-snug line-clamp-2">
+                                    {course.title}
+                                  </span>
+                                  {course.duration && (
+                                    <span
+                                      className={`text-[11px] mt-1 ${
+                                        isActiveCourse
+                                          ? "text-white/85"
+                                          : isLightHeader
+                                          ? "text-[#64748b]"
+                                          : "text-gray-400"
+                                      }`}
+                                    >
+                                      {course.duration}
+                                    </span>
+                                  )}
+                                </Link>
+                              );
+                            })}
+                          </div>
                         </div>
 
-                        <div className="mt-3 flex items-center justify-between pt-2 border-t border-purple-200/40">
-                          <span
-                            className={`text-xs font-semibold ${
-                              isLightHeader ? "text-[#6d28d9]" : "text-[#FF40EB]"
-                            }`}
-                          >
-                            {previewCourse.duration}
-                          </span>
-                          <Link
-                            href={`/courses/${previewCourse.slug}`}
-                            scroll={true}
-                            onClick={handleNavClick}
-                            className={`text-xs font-bold px-3 py-1.5 rounded-full transition ${
+                        {/* Right: Side Course Card Image Preview */}
+                        {previewCourse && (
+                          <div
+                            className={`col-span-5 rounded-xl border p-3 flex flex-col justify-between ${
                               isLightHeader
-                                ? "bg-[#6d28d9] text-white hover:bg-[#5b21b6]"
-                                : "bg-[#FF40EB] text-black hover:brightness-110"
+                                ? "bg-purple-50/60 border-purple-200/80"
+                                : "bg-white/5 border-white/10"
                             }`}
                           >
-                            View Course &rarr;
-                          </Link>
-                        </div>
+                            <div>
+                              <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black shadow-sm">
+                                <img
+                                  src={getCourseImage(previewCourse)}
+                                  alt={previewCourse.title}
+                                  className="h-full w-full object-cover"
+                                />
+                              </div>
+                              <h4 className="mt-2.5 text-sm font-bold leading-snug line-clamp-2">
+                                {previewCourse.title}
+                              </h4>
+                              <p
+                                className={`mt-1 text-xs line-clamp-2 ${
+                                  isLightHeader ? "text-[#4b4866]" : "text-gray-300"
+                                }`}
+                              >
+                                {previewCourse.description}
+                              </p>
+                            </div>
+
+                            <div className="mt-3 flex items-center justify-between pt-2 border-t border-purple-200/40">
+                              <span
+                                className={`text-xs font-semibold ${
+                                  isLightHeader ? "text-[#6d28d9]" : "text-[#FF40EB]"
+                                }`}
+                              >
+                                {previewCourse.duration}
+                              </span>
+                              <Link
+                                href={`/courses/${previewCourse.slug}`}
+                                scroll={true}
+                                onClick={handleNavClick}
+                                className={`text-xs font-bold px-3 py-1.5 rounded-full transition ${
+                                  isLightHeader
+                                    ? "bg-[#6d28d9] text-white hover:bg-[#5b21b6]"
+                                    : "bg-[#FF40EB] text-black hover:brightness-110"
+                                }`}
+                              >
+                                View Course &rarr;
+                              </Link>
+                            </div>
+                          </div>
+                        )}
                       </div>
+                    ) : (
+                      (() => {
+                        const track = NAV_TRACKS.find((t) => t.id === activeNavTrack);
+                        if (!track) return null;
+                        return (
+                          <div className="grid grid-cols-12 gap-4">
+                            <div className="col-span-8 flex flex-col">
+                              <div className="flex items-center justify-between mb-2.5 px-1">
+                                <Link
+                                  href={`/courses?track=${track.id}`}
+                                  scroll={true}
+                                  onClick={handleNavClick}
+                                  className="inline-flex items-center gap-2 text-sm font-bold text-[#6d28d9] hover:text-[#5b21b6]"
+                                >
+                                  <span>View All {track.label} Courses</span>
+                                  <span aria-hidden="true">&rarr;</span>
+                                </Link>
+                                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-[#6d28d9]">
+                                  {track.badge}
+                                </span>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2">
+                                {track.items.map((item) => (
+                                  <Link
+                                    key={item.title}
+                                    href={`/courses?track=${track.id}`}
+                                    scroll={true}
+                                    onClick={handleNavClick}
+                                    className={`flex flex-col justify-between px-3 py-2.5 rounded-xl border transition-all duration-150 ${
+                                      isLightHeader
+                                        ? "border-purple-100 bg-purple-50/40 text-[#14122b] hover:border-purple-300 hover:bg-purple-50"
+                                        : "border-white/10 bg-white/5 text-white hover:bg-white/10"
+                                    }`}
+                                  >
+                                    <span className="text-xs font-bold leading-snug line-clamp-2">
+                                      {item.title}
+                                    </span>
+                                    <span className="text-[11px] mt-1 text-[#64748b]">
+                                      {item.meta}
+                                    </span>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                            <div
+                              className={`col-span-4 rounded-xl border p-3 flex flex-col justify-between ${
+                                isLightHeader
+                                  ? "bg-purple-50/60 border-purple-200/80"
+                                  : "bg-white/5 border-white/10"
+                              }`}
+                            >
+                              <div>
+                                <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black shadow-sm">
+                                  <img
+                                    src={track.image}
+                                    alt={track.label}
+                                    className="h-full w-full object-cover"
+                                  />
+                                </div>
+                                <h4 className="mt-2.5 text-sm font-bold text-[#14122b]">
+                                  {track.label}
+                                </h4>
+                                <p className="mt-1 text-xs text-[#4b4866]">
+                                  Duration: {track.duration}
+                                </p>
+                              </div>
+                              <Link
+                                href={`/courses?track=${track.id}`}
+                                scroll={true}
+                                onClick={handleNavClick}
+                                className="mt-3 block w-full text-center text-xs font-bold px-3 py-2 rounded-full bg-[#6d28d9] text-white hover:bg-[#5b21b6] transition"
+                              >
+                                Explore Track &rarr;
+                              </Link>
+                            </div>
+                          </div>
+                        );
+                      })()
                     )}
                   </div>
                 </div>

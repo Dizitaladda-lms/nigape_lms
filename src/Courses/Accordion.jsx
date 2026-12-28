@@ -1,63 +1,132 @@
 "use client";
-import { useState } from "react";
 
-export default function Accordion({ modules }) {
-  const [openIdx, setOpenIdx] = useState(null);
+import { useState } from "react";
+import Link from "next/link";
+import { CheckCircle2, ChevronDown, ChevronRight, Clock, Flag, Play } from "lucide-react";
+
+export default function Accordion({ modules = [] }) {
+  const [openIdx, setOpenIdx] = useState(0);
+  const total = modules.length || 1;
+  const progressPct = openIdx !== null ? Math.round(((openIdx + 1) / total) * 100) : 25;
+
   return (
-    <div className="space-y-6">
-      {modules.map((mod, i) => {
-        const isOpen = openIdx === i;
-        return (
+    <div>
+      {/* Overall Progress Bar */}
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        <span className="text-xs font-bold text-[#14122b]">Overall Progress</span>
+        <div className="h-2.5 flex-1 min-w-[140px] overflow-hidden rounded-full bg-purple-100">
           <div
-            key={i}
-            className={`relative rounded-2xl border border-transparent bg-gradient-to-br from-black/80 via-black/60 to-[#FF40EB]/10 backdrop-blur-md transition-shadow duration-300 ${isOpen ? "shadow-2xl shadow-[#FF40EB]/30 border-[#FF40EB]" : "hover:shadow-lg hover:shadow-[#FF40EB]/20 border-[#FF40EB]/40"}`}
-            style={{
-              boxShadow: isOpen ? "0 4px 32px 0 #FF40EB33" : undefined,
-            }}
-          >
-            <button
-              className="w-full flex items-center justify-between px-8 py-6 focus:outline-none group"
-              onClick={() => setOpenIdx(isOpen ? null : i)}
-              aria-expanded={isOpen}
-              aria-controls={`module-panel-${i}`}
-            >
-              <div className="flex items-center gap-5">
-                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-[#FF40EB] to-[#FF40EB] text-white font-bold text-lg border-2 border-[#FF40EB]/60 shadow-md">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="text-left">
-                  <span className="block text-xl font-semibold text-white tracking-tight">
-                    Month {mod.month}: {mod.title}
-                  </span>
-                  <span className="block text-sm text-gray-300 mt-1 font-mono">{mod.hours} hrs</span>
-                </span>
-              </div>
-              <span className={`ml-4 flex items-center transition-transform duration-300 ${isOpen ? "rotate-90 text-[#FF40EB]" : "text-gray-400 group-hover:text-[#FF40EB]"}`}>
-                <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </span>
-            </button>
+            className="h-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7] transition-all duration-300"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+        <span className="text-xs font-extrabold text-[#14122b]">{progressPct}%</span>
+      </div>
+
+      {/* Module Rows */}
+      <div className="space-y-2.5">
+        {modules.map((mod, i) => {
+          const isOpen = openIdx === i;
+          return (
             <div
-              id={`module-panel-${i}`}
-              className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-96 py-4 px-10" : "max-h-0 py-0 px-10"}`}
-              style={{
-                opacity: isOpen ? 1 : 0,
-                pointerEvents: isOpen ? 'auto' : 'none',
-                background: isOpen ? "linear-gradient(90deg, #000 , 100%)" : undefined,
-                borderRadius: "1rem",
-              }}
+              key={i}
+              className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
+                isOpen
+                  ? "border-[#7c3aed]/60 shadow-[0_10px_28px_rgba(109,40,217,0.12)]"
+                  : "border-purple-200/80 shadow-xs hover:border-purple-300"
+              }`}
             >
-              <ul className="text-base text-white space-y-2">
-                {mod.topics.map((topic, j) => (
-                  <li key={j} className="flex items-start gap-2">
-                    <span className="text-[#FF40EB] mt-1 font-bold">•</span>
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
+              <button
+                type="button"
+                className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-purple-50/40 sm:px-5"
+                onClick={() => setOpenIdx(isOpen ? null : i)}
+                aria-expanded={isOpen}
+                aria-controls={`module-panel-${i}`}
+              >
+                <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#e879f9] via-[#c026d3] to-[#7c3aed] text-xs font-extrabold text-white shadow-sm">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  <span className="hidden h-5 w-px shrink-0 bg-purple-200 sm:block" aria-hidden="true" />
+
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="text-sm font-bold text-[#14122b] sm:text-[15px]">
+                      Month {mod.month}: {mod.title}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#64748b]">
+                      <Clock className="h-3.5 w-3.5 text-[#6d28d9]" aria-hidden="true" />
+                      {mod.hours} hrs
+                    </span>
+                  </div>
+                </div>
+
+                <span className="shrink-0 text-[#64748b]">
+                  {isOpen ? (
+                    <ChevronDown className="h-4 w-4 text-[#6d28d9]" aria-hidden="true" />
+                  ) : (
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </span>
+              </button>
+
+              {isOpen && (
+                <div
+                  id={`module-panel-${i}`}
+                  className="border-t border-purple-100 bg-[#faf8ff] px-4 py-4 sm:px-6"
+                >
+                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <ul className="space-y-2 text-xs font-medium text-[#3b3759] sm:text-sm">
+                      {mod.topics.map((topic, j) => (
+                        <li key={j} className="flex items-start gap-2">
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#7c3aed]"
+                            aria-hidden="true"
+                          />
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link
+                      href="?enroll=1"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:brightness-110 sm:self-center"
+                    >
+                      <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                      <span>Continue Learning</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
+          );
+        })}
+      </div>
+
+      {/* Bottom Milestone CTA Bar */}
+      <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl border border-purple-200/80 bg-gradient-to-r from-[#f5f0ff] via-white to-[#ede5ff] p-4 shadow-xs sm:flex-row sm:items-center sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+            <Flag className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-sm font-extrabold text-[#14122b]">
+              Ready for your next AI milestone?
+            </p>
+            <p className="text-xs text-[#4b4866]">
+              Continue learning and unlock new opportunities in the AI world.
+            </p>
           </div>
-        );
-      })}
+        </div>
+        <Link
+          href="?enroll=1"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-6 py-2.5 text-xs font-bold text-white shadow-md transition hover:brightness-110"
+        >
+          <span>Continue Course</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
     </div>
   );
 }
