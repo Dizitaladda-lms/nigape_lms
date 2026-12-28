@@ -381,14 +381,24 @@ const CoursePage = ({ course }) => {
                   <h2 className="text-lg font-extrabold text-[#14122b]">Your Mentor</h2>
                 </div>
                 <div className="flex items-center gap-4">
-                  <div className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl border border-purple-200 bg-[#f5f0ff]">
-                    <Image
-                      src="/shagun.png"
-                      alt={course.instructor.name}
-                      width={80}
-                      height={96}
-                      className="h-full w-full object-cover object-top"
+                  <div className="group relative shrink-0 [perspective:900px]">
+                    <div
+                      className="pointer-events-none absolute -inset-1.5 rounded-3xl bg-gradient-to-br from-[#c4b5fd]/60 via-[#7c3aed]/25 to-[#ede9fe]/70 blur-md transition-opacity duration-500 group-hover:opacity-100"
+                      aria-hidden="true"
                     />
+                    <div className="relative h-28 w-24 overflow-hidden rounded-2xl border-2 border-white bg-gradient-to-b from-[#ede9fe] to-[#ddd6fe] shadow-[0_18px_36px_rgba(91,33,182,0.28),0_6px_14px_rgba(20,18,43,0.18)] transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-8deg)_rotateX(4deg)_scale(1.05)]">
+                      <Image
+                        src="/shagun-trainer.jpg"
+                        alt={course.instructor.name}
+                        width={96}
+                        height={112}
+                        className="h-full w-full object-cover object-top"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/30"
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
                   <div>
                     <h3 className="text-base font-extrabold text-[#14122b]">

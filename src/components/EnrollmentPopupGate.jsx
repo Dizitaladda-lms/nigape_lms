@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { courses } from "@/Data/data";
+import { X } from "lucide-react";
 
 const initialForm = {
   name: "",
@@ -75,25 +76,41 @@ export default function EnrollmentPopupGate() {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-start sm:items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#14122b]/60 p-3 backdrop-blur-sm sm:p-4 overflow-y-auto"
       onClick={closePopup}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="counseling-modal-title"
     >
       <div
-        className="relative bg-black rounded-2xl shadow-2xl w-[96vw] max-w-6xl border border-[#FF40EB]/30 max-h-[92vh] overflow-y-auto"
+        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-purple-200 bg-white shadow-[0_24px_60px_rgba(109,40,217,0.22)]"
         onClick={(event) => event.stopPropagation()}
       >
         <button
-          className="absolute top-3 right-3 text-gray-400 hover:text-[#FF40EB] text-2xl font-bold z-10"
+          type="button"
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-purple-50 text-[#6d28d9] transition hover:bg-purple-100"
           onClick={closePopup}
-          aria-label="Close"
+          aria-label="Close counseling form"
         >
-          x
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <div className="flex flex-col justify-center items-center p-4 sm:p-6 md:p-8 lg:p-9">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 text-[#FF40EB] text-center">Book Your Counseling Session</h2>
-          <form className="w-full max-w-none space-y-3 sm:space-y-4" onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+        <div className="flex flex-col items-center justify-center p-6 sm:p-8">
+          <span className="mb-2 inline-block rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1 text-[11px] font-bold tracking-wider text-[#6d28d9] uppercase">
+            Free Career Counseling
+          </span>
+          <h2
+            id="counseling-modal-title"
+            className="text-center text-2xl font-extrabold text-[#14122b] sm:text-3xl"
+          >
+            Book Your <span className="text-[#6d28d9]">Counseling Session</span>
+          </h2>
+          <p className="mt-1.5 mb-6 text-center text-xs text-[#4b4866] sm:text-sm">
+            Fill in your details and our AI career advisors will reach out shortly.
+          </p>
+
+          <form className="w-full space-y-3.5 sm:space-y-4" onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
               <input
                 type="text"
                 name="name"
@@ -101,7 +118,7 @@ export default function EnrollmentPopupGate() {
                 required
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-[#FF40EB]/30 rounded-lg focus:outline-none focus:border-[#FF40EB] bg-black/80 text-white placeholder-gray-400"
+                className="w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
               />
               <input
                 type="email"
@@ -110,7 +127,7 @@ export default function EnrollmentPopupGate() {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-[#FF40EB]/30 rounded-lg focus:outline-none focus:border-[#FF40EB] bg-black/80 text-white placeholder-gray-400"
+                className="w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
               />
               <input
                 type="tel"
@@ -122,17 +139,17 @@ export default function EnrollmentPopupGate() {
                 maxLength={10}
                 value={formData.phone}
                 onChange={(e) => { const v = e.target.value.replace(/\D/g, ''); handleChange({ target: { name: 'phone', value: v } }); }}
-                className="w-full px-4 py-3 border border-[#FF40EB]/30 rounded-lg focus:outline-none focus:border-[#FF40EB] bg-black/80 text-white placeholder-gray-400"
+                className="w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
               />
               <select
                 name="course"
                 value={formData.course}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 border border-[#FF40EB]/30 rounded-lg focus:outline-none focus:border-[#FF40EB] bg-black/80 text-white ${!formData.course ? 'text-gray-400' : ''}`}
+                className={`w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 ${!formData.course ? 'text-[#64748b]' : 'text-[#14122b]'}`}
               >
-                <option value="" className="bg-black text-gray-400">Course Interested In</option>
+                <option value="" className="bg-white text-[#64748b]">Course Interested In</option>
                 {courses.map((c) => (
-                  <option key={c.id} value={c.title} className="bg-black text-white">{c.title}</option>
+                  <option key={c.id} value={c.title} className="bg-white text-[#14122b]">{c.title}</option>
                 ))}
               </select>
               <input
@@ -141,21 +158,21 @@ export default function EnrollmentPopupGate() {
                 placeholder="City"
                 value={formData.city}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-[#FF40EB]/30 rounded-lg focus:outline-none focus:border-[#FF40EB] bg-black/80 text-white placeholder-gray-400 md:col-span-2"
+                className="w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 sm:col-span-2"
               />
               <textarea
-                rows={4}
+                rows={3}
                 name="message"
                 placeholder="Your Message"
                 value={formData.message}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-[#FF40EB]/30 rounded-lg focus:outline-none focus:border-[#FF40EB] bg-black/80 text-white placeholder-gray-400 resize-none md:col-span-2"
+                className="w-full resize-none rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 sm:col-span-2"
               />
             </div>
 
             {submitState.status !== "idle" && (
               <p
-                className={`text-sm ${submitState.status === "success" ? "text-green-400" : submitState.status === "error" ? "text-red-400" : "text-gray-300"}`}
+                className={`text-sm font-semibold ${submitState.status === "success" ? "text-emerald-600" : submitState.status === "error" ? "text-rose-600" : "text-[#4b4866]"}`}
               >
                 {submitState.message}
               </p>
@@ -164,9 +181,9 @@ export default function EnrollmentPopupGate() {
             <button
               type="submit"
               disabled={submitState.status === "submitting"}
-              className="w-full py-3 rounded-lg bg-[#FF40EB] text-white font-bold text-base sm:text-lg shadow-md hover:bg-[#c026d3] transition"
+              className="w-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition hover:brightness-110 disabled:opacity-60 sm:text-base"
             >
-              {submitState.status === "submitting" ? "Submitting..." : "Submit"}
+              {submitState.status === "submitting" ? "Submitting..." : "Submit →"}
             </button>
           </form>
         </div>

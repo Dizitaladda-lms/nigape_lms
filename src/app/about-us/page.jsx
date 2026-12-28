@@ -44,7 +44,7 @@ const team = [
   {
     name: "Miss . Shagun ",
     role: "AI Expert",
-    img: "/shagun.png",
+    img: "/shagun-trainer.jpg",
     colorFrom: "#ec4899",
     colorTo: "#be123c",
   },
