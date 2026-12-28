@@ -74,50 +74,52 @@ const CoursePage = ({ course }) => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#faf8ff] via-[#f5f0ff] to-[#ede5ff] text-[#14122b]">
       {/* Modern Course Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#eef2ff] via-[#f5f3ff] to-[#e0e7ff] px-4 pb-12 pt-24 sm:px-6 sm:pt-28 lg:pb-16">
-        {/* Soft Ambient Blobs */}
-        <div
-          className="pointer-events-none absolute -left-24 top-12 h-72 w-72 rounded-full bg-[#c4b5fd]/35 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-[#a5b4fc]/30 blur-3xl"
-          aria-hidden="true"
-        />
+      <section className="relative overflow-hidden bg-[#f4f7ff] px-4 pb-12 pt-24 sm:px-6 sm:pt-28 lg:pb-16">
+        {/* Full-Bleed Robot & Hologram Background Image */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <img
+            src="/Nigapepic/course-hero-bg.jpg"
+            alt=""
+            className="h-full w-full object-cover object-center lg:object-[60%_center]"
+          />
+          {/* Left Readability Fade so Left Text is Crystal Clear while Center-Right Robot Shines */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f8faff]/95 via-[#f4f7ff]/82 to-transparent lg:via-[#f4f7ff]/55" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#faf8ff] to-transparent" />
+        </div>
 
-        <div className="relative mx-auto max-w-7xl">
+        <div className="relative z-10 mx-auto max-w-7xl">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
-            {/* Left Content (5 cols) */}
-            <div className="z-10 space-y-5 lg:col-span-5">
+            {/* Left Content (6 cols) */}
+            <div className="z-10 space-y-5 lg:col-span-6">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#6d28d9] px-4 py-1.5 text-xs font-bold tracking-wide text-white shadow-md shadow-purple-500/25">
                 <Flame className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
                 <span>Trending Course</span>
               </span>
 
-              <h1 className="text-3xl font-black leading-[1.12] tracking-tight text-[#14122b] sm:text-4xl lg:text-[2.75rem]">
+              <h1 className="text-3xl font-black leading-[1.12] tracking-tight text-[#14122b] sm:text-4xl lg:text-[2.85rem]">
                 {titleLead}{' '}
                 <span className="text-[#6d28d9]">{titleAccent}</span>
               </h1>
 
-              <p className="max-w-xl text-sm leading-relaxed text-[#4b4866] sm:text-base">
+              <p className="max-w-lg text-sm leading-relaxed text-[#3b3759] sm:text-base">
                 {course.description}
               </p>
 
               {/* 3 Feature Pills */}
-              <div className="grid grid-cols-3 gap-2.5 pt-1">
-                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/80 bg-white/90 px-3 py-2.5 shadow-xs backdrop-blur-sm">
+              <div className="grid max-w-lg grid-cols-3 gap-2.5 pt-1">
+                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/90 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur-sm">
                   <Rocket className="h-4 w-4 shrink-0 text-[#6d28d9]" aria-hidden="true" />
                   <span className="text-[11px] font-bold leading-tight text-[#14122b] sm:text-xs">
                     Beginner Friendly
                   </span>
                 </div>
-                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/80 bg-white/90 px-3 py-2.5 shadow-xs backdrop-blur-sm">
+                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/90 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur-sm">
                   <Laptop className="h-4 w-4 shrink-0 text-[#6d28d9]" aria-hidden="true" />
                   <span className="text-[11px] font-bold leading-tight text-[#14122b] sm:text-xs">
                     Live Projects
                   </span>
                 </div>
-                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/80 bg-white/90 px-3 py-2.5 shadow-xs backdrop-blur-sm">
+                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/90 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur-sm">
                   <Briefcase className="h-4 w-4 shrink-0 text-[#6d28d9]" aria-hidden="true" />
                   <span className="text-[11px] font-bold leading-tight text-[#14122b] sm:text-xs">
                     Job Ready Skills
@@ -136,41 +138,18 @@ const CoursePage = ({ course }) => {
                 </Link>
                 <a
                   href="#curriculum"
-                  className="inline-flex items-center gap-2.5 text-sm font-bold text-[#14122b] transition hover:text-[#6d28d9]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2 text-sm font-bold text-[#14122b] shadow-xs backdrop-blur-sm transition hover:text-[#6d28d9]"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm">
-                    <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-purple-200 bg-purple-50 text-[#6d28d9]">
+                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                   </span>
                   <span>View Syllabus</span>
                 </a>
               </div>
             </div>
 
-            {/* Center Visual: Course Banner + Floating Robot Checklist (3 cols) */}
-            <div className="relative flex flex-col items-center justify-center lg:col-span-3">
-              <div className="relative w-full max-w-[300px] overflow-hidden rounded-3xl border-2 border-white bg-white/80 p-1.5 shadow-[0_20px_50px_rgba(109,40,217,0.2)] backdrop-blur-md">
-                <Image
-                  src={imageSrc}
-                  alt={course.title}
-                  width={600}
-                  height={400}
-                  quality={90}
-                  className="h-auto w-full rounded-2xl object-cover"
-                  priority
-                />
-              </div>
-              <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-                {['ChatGPT', 'Prompt Design', 'AI Tools', 'Automation'].map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1 rounded-full border border-purple-200 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#4b4866] shadow-xs"
-                  >
-                    <CheckCircle2 className="h-3 w-3 text-[#6d28d9]" aria-hidden="true" />
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
+            {/* Center Spacer (2 cols on desktop so Robot & Hologram Background are clearly visible) */}
+            <div className="hidden lg:col-span-2 lg:block" aria-hidden="true" />
 
             {/* Right Floating Course Info Card (4 cols) */}
             <div className="z-20 lg:col-span-4">
