@@ -782,29 +782,29 @@ const CourseCard = ({ course }) => {
 
   return (
     <Link href={`/courses/${course.slug}`} className="block h-full">
-      <div className="group relative bg-black/90 rounded-none overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 h-full flex flex-col border border-gray-700">
-        <div className="relative h-64 bg-black flex items-start justify-center p-0">
+      <div className="group relative flex h-full flex-col overflow-hidden rounded-none border border-purple-200 bg-white shadow-[0_14px_38px_rgba(109,40,217,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-[#6d28d9]/60 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)]">
+        <div className="relative flex h-64 items-start justify-center bg-black p-0">
           <img
             src={imageSrc}
             alt={cleanTitle}
             loading="lazy"
             onError={(e) => { e.currentTarget.src = "https://via.placeholder.com/600x300?text=Course+Image"; }}
-            className="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105"
+            className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
             style={{ display: "block", margin: "0 auto" }}
           />
         </div>
-        <div className="p-6 flex-1 flex flex-col">
-          <h3 className="text-lg font-bold text-white mb-2 leading-snug break-words">{cleanTitle}</h3>
-          <p className="text-sm text-gray-300 mb-4 break-words">{course.description}</p>
+        <div className="flex flex-1 flex-col p-6">
+          <h3 className="mb-2 break-words text-lg font-bold leading-snug text-[#14122b]">{cleanTitle}</h3>
+          <p className="mb-4 break-words text-sm text-[#4b4866]">{course.description}</p>
           <div className="mt-auto">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-yellow-400 font-bold text-base">{course.rating?.toFixed(1)}</span>
-              <span className="text-yellow-400">★★★★★</span>
-              <span className="text-xs text-gray-400">({course.students?.toLocaleString()})</span>
+            <div className="mb-3 flex items-center gap-2">
+              <span className="text-base font-bold text-amber-500">{course.rating?.toFixed(1)}</span>
+              <span className="text-amber-500">★★★★★</span>
+              <span className="text-xs text-[#64748b]">({course.students?.toLocaleString()})</span>
             </div>
             {(course.rating >= 4.7 || course.students > 1000) && (
               <div className="flex items-center justify-start">
-                <span className="bg-purple-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Bestseller</span>
+                <span className="rounded-full bg-[#6d28d9] px-3 py-1 text-xs font-semibold text-white">Bestseller</span>
               </div>
             )}
           </div>
@@ -878,7 +878,7 @@ export default function CoursesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen pt-20 bg-black text-white overflow-hidden">
+    <div className="min-h-screen overflow-hidden bg-gradient-to-b from-[#faf8ff] via-[#f5f0ff] to-[#ede5ff] pt-20 text-[#14122b]">
       <meta
         name="description"
         content="Compare NIGAPE Generative AI and Prompt Engineering courses in Delhi, from AI literacy to advanced programs, with projects, mentorship, certification, and career support."
@@ -889,40 +889,40 @@ export default function CoursesPage() {
       />
 
       {/* Hero */}
-      <section className="relative py-6 lg:py-10 lg:pb-20 px-6 bg-black/40 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto flex flex-col lg:grid lg:grid-cols-2 gap-4 lg:gap-12 items-center">
-          <div className="w-full text-center lg:text-left lg:order-2">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4 lg:mb-8">
-              <span className="bg-[#FF40EB] bg-clip-text tracking-[3px] text-transparent">
+      <section className="relative px-6 py-6 lg:py-10 lg:pb-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 lg:grid lg:grid-cols-2 lg:gap-12">
+          <div className="w-full text-center lg:order-2 lg:text-left">
+            <h1 className="mb-4 text-3xl font-extrabold text-[#14122b] md:text-4xl lg:mb-6">
+              <span className="text-[#6d28d9]">
                 Generative AI &amp; Prompt Engineering Courses
               </span>
             </h1>
-            <p className="text-base lg:text-xl text-gray-400 mb-6 lg:mb-10 leading-relaxed">
+            <p className="mb-6 text-base leading-relaxed text-[#4b4866] lg:mb-8 lg:text-xl">
               Compare our Generative AI and Prompt Engineering courses in Delhi, from AI literacy
               to advanced certification programs. Build real-world projects with mentorship,
               explore online learning options, and prepare for AI careers with placement support.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 lg:gap-5 justify-center lg:justify-start">
+            <div className="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start lg:gap-5">
               <Link
                 href="?enroll=1"
-                className="w-full sm:w-auto px-6 py-3 text-sm md:text-base bg-gradient-to-r from-[#FF40EB] to-white text-black font-bold rounded-lg shadow-lg shadow-[#FF40EB]/30 hover:shadow-xl hover:shadow-[#FF40EB]/50 transition-all duration-300 hover:-translate-y-0.5 text-center"
+                className="w-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3 text-center text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:w-auto md:text-base"
               >
                 Enroll Now
               </Link>
               <a
                 href="#all-programs"
-                className="w-full sm:w-auto px-6 py-3 text-sm md:text-base border-2 border-[#FF40EB] text-[#FF40EB] font-bold rounded-lg bg-transparent hover:bg-[#FF40EB]/10 transition-all duration-300 text-center"
+                className="w-full rounded-full border-2 border-[#6d28d9]/40 bg-white px-7 py-3 text-center text-sm font-bold text-[#6d28d9] transition-all duration-300 hover:bg-purple-50 sm:w-auto md:text-base"
               >
                 Explore Our Courses
               </a>
             </div>
           </div>
-          <div className="w-full flex justify-center lg:order-1">
-            <div className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg" style={{ filter: "drop-shadow(0 0 12px #ffffff49)" }}>
+          <div className="flex w-full justify-center lg:order-1">
+            <div className="w-full max-w-xs overflow-hidden rounded-3xl border border-purple-200 bg-white p-2 shadow-[0_20px_50px_rgba(109,40,217,0.14)] sm:max-w-sm md:max-w-md lg:max-w-lg">
               <img
                 src="/group/newgroup.jpeg"
                 alt="NIGAPE Team"
-                className="w-full h-[220px] sm:h-[360px] md:h-[460px] lg:h-[80vh] object-contain object-center"
+                className="h-[220px] w-full rounded-2xl object-cover object-center sm:h-[360px] md:h-[440px]"
               />
             </div>
           </div>
@@ -932,20 +932,20 @@ export default function CoursesPage() {
       <Marquee />
 
       {/* Courses section */}
-      <section id="all-programs" className="relative py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-pink-300 via-purple-300 to-cyan-300 bg-clip-text text-transparent">
-              AI Programs Built for Students, Graduates, and Professionals
+      <section id="all-programs" className="relative px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 text-center">
+            <h2 className="mb-4 text-3xl font-extrabold text-[#14122b] md:text-5xl">
+              AI Programs Built for <span className="text-[#6d28d9]">Students, Graduates &amp; Professionals</span>
             </h2>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            <p className="mx-auto max-w-2xl text-base text-[#4b4866] sm:text-xl">
               Choose your path in Generative AI and Prompt Engineering
             </p>
           </div>
 
           {/* ── 4 Program Track Tabs ── */}
-          <div className="max-w-6xl mx-auto mb-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="mx-auto mb-10 max-w-6xl">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {PROGRAM_TRACKS.map((track) => {
                 const isActive = activeTrack === track.id;
                 const count =
@@ -960,25 +960,25 @@ export default function CoursesPage() {
                     aria-pressed={isActive}
                     className={`flex flex-col items-start justify-between rounded-2xl border p-4 text-left transition-all duration-300 ${
                       isActive
-                        ? "border-[#FF40EB] bg-gradient-to-br from-[#FF40EB]/20 via-purple-900/40 to-black shadow-lg shadow-pink-500/20"
-                        : "border-gray-800 bg-gray-900/70 hover:border-purple-500/50 hover:bg-gray-900"
+                        ? "border-[#6d28d9] bg-white ring-4 ring-purple-200/80 shadow-[0_14px_34px_rgba(109,40,217,0.16)]"
+                        : "border-purple-200/80 bg-white/80 shadow-sm hover:border-purple-300 hover:bg-white"
                     }`}
                   >
-                    <div className="flex w-full items-center justify-between gap-2 mb-2">
+                    <div className="mb-2 flex w-full items-center justify-between gap-2">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
                           isActive
-                            ? "bg-[#FF40EB] text-white"
-                            : "bg-purple-500/20 text-purple-300"
+                            ? "bg-[#6d28d9] text-white"
+                            : "bg-purple-100 text-[#6d28d9]"
                         }`}
                       >
                         {track.badge}
                       </span>
-                      <span className="text-xs font-semibold text-gray-400">
+                      <span className="text-xs font-semibold text-[#64748b]">
                         {count > 0 ? `${count} Courses` : "More Courses"}
                       </span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                    <h3 className="text-sm font-bold leading-snug text-[#14122b] sm:text-base">
                       {track.label}
                     </h3>
                   </button>
@@ -990,30 +990,30 @@ export default function CoursesPage() {
           {activeTrack === "certification" ? (
             <>
               {/* ── Search + Filter (inlined — no separate component, no remount) ── */}
-              <div className="max-w-5xl mx-auto mb-8">
-                <div className="flex gap-3 mb-4">
+              <div className="mx-auto mb-8 max-w-5xl">
+                <div className="mb-4 flex gap-3">
                   <div className="relative flex-1">
                     <input
                       type="text"
                       placeholder="Search courses..."
                       value={searchQuery}
                       onChange={(e) => handleSearchChange(e.target.value)}
-                      className="w-full px-5 py-3 bg-gray-900/80 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-transparent transition-all text-sm"
+                      className="w-full rounded-xl border border-purple-200 bg-white px-5 py-3 text-sm text-[#14122b] placeholder-[#64748b] shadow-sm transition-all focus:border-[#6d28d9] focus:outline-none focus:ring-2 focus:ring-purple-300/60"
                     />
-                    <svg className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                   </div>
                   <button
                     type="button"
                     onClick={toggleFilters}
-                    className={`px-5 py-3 rounded-xl font-semibold flex items-center gap-2 transition-all duration-300 text-sm whitespace-nowrap ${
+                    className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-300 ${
                       showFilters
-                        ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/40 scale-105"
-                        : "bg-gradient-to-r from-[#FF40EB] to-pink-400 text-white shadow-lg shadow-pink-500/30 hover:shadow-xl hover:shadow-pink-500/50 hover:scale-105"
+                        ? "bg-[#6d28d9] text-white shadow-lg shadow-purple-500/30"
+                        : "border border-purple-200 bg-white text-[#6d28d9] shadow-sm hover:bg-purple-50"
                     }`}
                   >
-                    <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                     </svg>
                     {showFilters ? "Hide Filters" : "Filters"}
@@ -1021,19 +1021,19 @@ export default function CoursesPage() {
                 </div>
 
                 {showFilters && (
-                  <div className="bg-[#111114] border border-[#FF40EB]/30 rounded-xl p-5">
+                  <div className="rounded-xl border border-purple-200 bg-white p-5 shadow-md">
                     <div className="mb-5">
-                      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Category</h3>
+                      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#64748b]">Category</h3>
                       <div className="flex flex-wrap gap-2">
                         {categories.map((cat) => (
                           <button
                             key={cat.id}
                             type="button"
                             onClick={() => handleCategoryChange(cat.id)}
-                            className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-all duration-300 ${
+                            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-300 ${
                               selectedCategory === cat.id
-                                ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/30"
-                                : "bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-600"
+                                ? "bg-[#6d28d9] text-white shadow-sm"
+                                : "border border-purple-200 bg-purple-50 text-[#4b4866] hover:bg-purple-100"
                             }`}
                           >
                             {cat.label}
@@ -1042,17 +1042,17 @@ export default function CoursesPage() {
                       </div>
                     </div>
                     <div>
-                      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Duration</h3>
+                      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#64748b]">Duration</h3>
                       <div className="flex flex-wrap gap-2">
                         {durationFilters.map((dur) => (
                           <button
                             key={dur.id}
                             type="button"
                             onClick={() => handleDurationChange(dur.id)}
-                            className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-all duration-300 ${
+                            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-300 ${
                               selectedDuration === dur.id
-                                ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/30"
-                                : "bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-600"
+                                ? "bg-[#6d28d9] text-white shadow-sm"
+                                : "border border-purple-200 bg-purple-50 text-[#4b4866] hover:bg-purple-100"
                             }`}
                           >
                             {dur.label}
@@ -1065,20 +1065,20 @@ export default function CoursesPage() {
               </div>
               {/* ── End Search + Filter ── */}
 
-              <p className="text-center text-gray-400 text-sm mb-8">
+              <p className="mb-8 text-center text-sm font-medium text-[#4b4866]">
                 {filteredCourses.length} program{filteredCourses.length !== 1 ? "s" : ""} found
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 items-stretch">
+              <div className="mt-4 grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {filteredCourses.length > 0 ? (
                   filteredCourses.map((course) => <CourseCard key={course.id} course={course} />)
                 ) : (
-                  <div className="col-span-3 text-center py-16 text-gray-400">
-                    <p className="text-xl">No programs found matching your filters.</p>
+                  <div className="col-span-3 py-16 text-center text-[#4b4866]">
+                    <p className="text-xl font-semibold">No programs found matching your filters.</p>
                     <button
                       type="button"
                       onClick={handleClearFilters}
-                      className="mt-4 px-6 py-2 border border-[#FF40EB] text-[#FF40EB] rounded-lg hover:bg-[#FF40EB]/10 transition-all"
+                      className="mt-4 rounded-lg border border-[#6d28d9] px-6 py-2 font-semibold text-[#6d28d9] transition-all hover:bg-purple-50"
                     >
                       Clear all filters
                     </button>
@@ -1092,27 +1092,27 @@ export default function CoursesPage() {
               const trackCourses = TRACK_COURSES[activeTrack] || [];
               const meta = TRACK_META[activeTrack];
               return (
-                <div className="max-w-7xl mx-auto">
-                  <div className="rounded-3xl border border-purple-500/30 bg-gray-900/70 p-6 sm:p-10 text-center mb-8">
-                    <span className="inline-block rounded-full bg-[#FF40EB]/20 border border-[#FF40EB]/40 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#FF40EB]">
+                <div className="mx-auto max-w-7xl">
+                  <div className="mb-8 rounded-3xl border border-purple-200 bg-white p-6 text-center shadow-[0_14px_38px_rgba(109,40,217,0.09)] sm:p-10">
+                    <span className="inline-block rounded-full border border-purple-200 bg-purple-100 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
                       {currentTrack?.badge}
                     </span>
-                    <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-white">
+                    <h3 className="mt-3 text-2xl font-extrabold text-[#14122b] sm:text-3xl">
                       {meta ? `${currentTrack?.label} — ${meta.productName}` : currentTrack?.label}
                     </h3>
-                    <p className="mt-2.5 max-w-2xl mx-auto text-sm sm:text-base text-gray-300">
+                    <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#4b4866] sm:text-base">
                       {currentTrack?.description}
                     </p>
 
                     {meta && (
                       <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
-                        <span className="rounded-full border border-purple-400/30 bg-purple-500/15 px-3.5 py-1.5 text-purple-200">
+                        <span className="rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1.5 text-[#5b21b6]">
                           For: {meta.productFor}
                         </span>
-                        <span className="rounded-full border border-purple-400/30 bg-purple-500/15 px-3.5 py-1.5 text-purple-200">
+                        <span className="rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1.5 text-[#5b21b6]">
                           {meta.totalStages}
                         </span>
-                        <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1.5 text-emerald-300">
+                        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-emerald-700">
                           Mission: {meta.mission}
                         </span>
                       </div>
@@ -1120,38 +1120,34 @@ export default function CoursesPage() {
                   </div>
 
                   {trackCourses.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                    <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
                       {trackCourses.map((prog) => (
                         <article
                           key={prog.id}
-                          className="flex flex-col justify-between rounded-none border border-purple-500/30 bg-[#111116] p-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#FF40EB]/70"
+                          className="flex flex-col justify-between rounded-none border border-purple-200 bg-white p-6 shadow-[0_14px_38px_rgba(109,40,217,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-[#6d28d9]/60 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)]"
                         >
                           <div>
-                            <div className="flex items-center justify-between gap-2 mb-3">
-                              <span className="rounded-full bg-[#FF40EB]/20 px-3 py-1 text-xs font-bold text-[#FF40EB]">
+                            <div className="mb-3 flex items-center justify-between gap-2">
+                              <span className="rounded-full bg-[#6d28d9] px-3 py-1 text-xs font-bold text-white">
                                 {prog.programNumber}
                               </span>
-                              <span className="text-xs font-semibold text-purple-300">
+                              <span className="text-xs font-semibold text-[#6d28d9]">
                                 {prog.timeFrame}
                               </span>
                             </div>
 
-                            <h4 className="text-lg font-bold text-white leading-snug mb-2">
+                            <h4 className="mb-4 text-lg font-extrabold leading-snug text-[#14122b]">
                               {prog.title}
                             </h4>
 
-                            <div className="inline-block rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300 mb-4">
-                              Fees: {prog.fees}
-                            </div>
-
                             <div className="mb-4">
-                              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
                                 Course Content
                               </p>
-                              <ul className="space-y-1.5 text-xs text-gray-200">
+                              <ul className="space-y-1.5 text-xs font-medium text-[#14122b]">
                                 {prog.content.map((item) => (
                                   <li key={item} className="flex items-start gap-2">
-                                    <span className="text-[#FF40EB] font-bold">✓</span>
+                                    <span className="font-bold text-[#6d28d9]">✓</span>
                                     <span>{item}</span>
                                   </li>
                                 ))}
@@ -1159,14 +1155,14 @@ export default function CoursesPage() {
                             </div>
 
                             <div className="mb-5">
-                              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
                                 Key Outcomes
                               </p>
                               <div className="flex flex-wrap gap-1.5">
                                 {prog.outcomes.map((out) => (
                                   <span
                                     key={out}
-                                    className="rounded-md border border-purple-500/25 bg-purple-500/10 px-2 py-0.5 text-[11px] text-purple-200"
+                                    className="rounded-md border border-purple-200 bg-purple-50 px-2 py-0.5 text-[11px] font-medium text-[#5b21b6]"
                                   >
                                     {out}
                                   </span>
@@ -1177,7 +1173,7 @@ export default function CoursesPage() {
 
                           <Link
                             href="?enroll=1"
-                            className="mt-auto block w-full rounded-full bg-gradient-to-r from-[#FF40EB] to-purple-600 py-2.5 text-center text-xs font-bold text-white shadow-md transition hover:brightness-110"
+                            className="mt-auto block w-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-2.5 text-center text-xs font-bold text-white shadow-md transition hover:brightness-110"
                           >
                             Enroll Now →
                           </Link>
@@ -1185,18 +1181,18 @@ export default function CoursesPage() {
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-3xl border border-purple-500/20 bg-gray-900/40 p-10 text-center">
-                      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <div className="rounded-3xl border border-purple-200 bg-white p-10 text-center shadow-sm">
+                      <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
                         <Link
                           href="?enroll=1"
-                          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white font-bold text-sm hover:scale-105 transition"
+                          className="rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3 text-sm font-bold text-white transition hover:scale-105"
                         >
                           Request Curriculum &amp; Details
                         </Link>
                         <button
                           type="button"
                           onClick={() => setActiveTrack("certification")}
-                          className="px-7 py-3 rounded-full border border-purple-400/50 text-purple-200 font-semibold text-sm hover:bg-purple-500/10 transition"
+                          className="rounded-full border border-purple-300 bg-purple-50 px-7 py-3 text-sm font-semibold text-[#6d28d9] transition hover:bg-purple-100"
                         >
                           View Certification Courses
                         </button>
