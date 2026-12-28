@@ -74,86 +74,86 @@ const CoursePage = ({ course }) => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#faf8ff] via-[#f5f0ff] to-[#ede5ff] text-[#14122b]">
       {/* Modern Course Hero Section */}
-      <section className="relative overflow-hidden bg-[#f4f7ff] px-4 pb-12 pt-24 sm:px-6 sm:pt-28 lg:pb-16">
+      <section className="relative overflow-hidden bg-[#f4f7ff] px-4 pb-12 pt-24 sm:px-6 sm:pt-28 lg:pb-14">
         {/* Full-Bleed Robot & Hologram Background Image */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <img
             src="/Nigapepic/course-hero-bg.jpg"
             alt=""
-            className="h-full w-full object-cover object-center lg:object-[60%_center]"
+            className="h-full w-full object-cover object-center lg:object-[46%_center]"
           />
-          {/* Left Readability Fade so Left Text is Crystal Clear while Center-Right Robot Shines */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f8faff]/95 via-[#f4f7ff]/82 to-transparent lg:via-[#f4f7ff]/55" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#faf8ff] to-transparent" />
+          {/* Left Readability Fade only behind left text column */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f8faff]/95 via-[#f4f7ff]/75 to-transparent lg:w-[48%]" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#faf8ff] to-transparent" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
-            {/* Left Content (6 cols) */}
-            <div className="z-10 space-y-5 lg:col-span-6">
+        <div className="relative z-10 mx-auto max-w-[1440px]">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-4">
+            {/* Left Content (4 cols) */}
+            <div className="z-10 space-y-4 lg:col-span-4">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#6d28d9] px-4 py-1.5 text-xs font-bold tracking-wide text-white shadow-md shadow-purple-500/25">
                 <Flame className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
                 <span>Trending Course</span>
               </span>
 
-              <h1 className="text-3xl font-black leading-[1.12] tracking-tight text-[#14122b] sm:text-4xl lg:text-[2.85rem]">
+              <h1 className="text-3xl font-black leading-[1.12] tracking-tight text-[#14122b] sm:text-4xl lg:text-[2.45rem]">
                 {titleLead}{' '}
                 <span className="text-[#6d28d9]">{titleAccent}</span>
               </h1>
 
-              <p className="max-w-lg text-sm leading-relaxed text-[#3b3759] sm:text-base">
+              <p className="max-w-md text-sm leading-relaxed text-[#3b3759] sm:text-[15px]">
                 {course.description}
               </p>
 
               {/* 3 Feature Pills */}
-              <div className="grid max-w-lg grid-cols-3 gap-2.5 pt-1">
-                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/90 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur-sm">
-                  <Rocket className="h-4 w-4 shrink-0 text-[#6d28d9]" aria-hidden="true" />
-                  <span className="text-[11px] font-bold leading-tight text-[#14122b] sm:text-xs">
+              <div className="grid max-w-md grid-cols-3 gap-2 pt-1">
+                <div className="flex items-center gap-1.5 rounded-2xl border border-purple-200/90 bg-white/95 px-2.5 py-2 shadow-sm backdrop-blur-sm">
+                  <Rocket className="h-3.5 w-3.5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
+                  <span className="text-[11px] font-bold leading-tight text-[#14122b]">
                     Beginner Friendly
                   </span>
                 </div>
-                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/90 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur-sm">
-                  <Laptop className="h-4 w-4 shrink-0 text-[#6d28d9]" aria-hidden="true" />
-                  <span className="text-[11px] font-bold leading-tight text-[#14122b] sm:text-xs">
+                <div className="flex items-center gap-1.5 rounded-2xl border border-purple-200/90 bg-white/95 px-2.5 py-2 shadow-sm backdrop-blur-sm">
+                  <Laptop className="h-3.5 w-3.5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
+                  <span className="text-[11px] font-bold leading-tight text-[#14122b]">
                     Live Projects
                   </span>
                 </div>
-                <div className="flex items-center gap-2 rounded-2xl border border-purple-200/90 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur-sm">
-                  <Briefcase className="h-4 w-4 shrink-0 text-[#6d28d9]" aria-hidden="true" />
-                  <span className="text-[11px] font-bold leading-tight text-[#14122b] sm:text-xs">
+                <div className="flex items-center gap-1.5 rounded-2xl border border-purple-200/90 bg-white/95 px-2.5 py-2 shadow-sm backdrop-blur-sm">
+                  <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
+                  <span className="text-[11px] font-bold leading-tight text-[#14122b]">
                     Job Ready Skills
                   </span>
                 </div>
               </div>
 
               {/* Hero CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="?enroll=1"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition hover:scale-[1.03] hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition hover:scale-[1.03] hover:brightness-110"
                 >
                   <span>Enroll Now</span>
                   <span aria-hidden="true">→</span>
                 </Link>
                 <a
                   href="#curriculum"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2 text-sm font-bold text-[#14122b] shadow-xs backdrop-blur-sm transition hover:text-[#6d28d9]"
+                  className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#14122b] shadow-xs backdrop-blur-sm transition hover:text-[#6d28d9] sm:text-sm"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-purple-200 bg-purple-50 text-[#6d28d9]">
-                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-purple-200 bg-purple-50 text-[#6d28d9]">
+                    <Play className="h-3 w-3 fill-current" aria-hidden="true" />
                   </span>
                   <span>View Syllabus</span>
                 </a>
               </div>
             </div>
 
-            {/* Center Spacer (2 cols on desktop so Robot & Hologram Background are clearly visible) */}
-            <div className="hidden lg:col-span-2 lg:block" aria-hidden="true" />
+            {/* Center Spacer (5 cols on desktop so Robot, Laptop & Hologram are 100% unobstructed) */}
+            <div className="hidden lg:col-span-5 lg:block" aria-hidden="true" />
 
-            {/* Right Floating Course Info Card (4 cols) */}
-            <div className="z-20 lg:col-span-4">
-              <div className="relative rounded-3xl border border-purple-200 bg-white p-6 shadow-[0_24px_60px_rgba(109,40,217,0.18)]">
+            {/* Right Floating Course Info Card (3 cols, pushed right) */}
+            <div className="z-20 lg:col-span-3">
+              <div className="relative rounded-3xl border border-purple-200 bg-white/95 p-4 shadow-[0_24px_60px_rgba(109,40,217,0.18)] backdrop-blur-md sm:p-5">
                 {/* Top Offer Pill */}
                 <div className="mb-3 flex justify-center">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#14122b] px-4 py-1 text-[11px] font-bold text-amber-300 shadow-sm">
