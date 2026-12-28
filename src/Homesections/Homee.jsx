@@ -5,10 +5,10 @@ import HeroRobotScene from "@/Homesections/HeroRobotScene";
 export default function Homee() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#faf8ff] via-[#f4eeff] to-[#ebe2ff] text-[#14122b]">
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-14 pt-28 sm:px-8 lg:pt-32">
-        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column: Headline, Description, CTAs, Feature Pills */}
-          <div className="space-y-6 lg:col-span-6">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-12 pt-20 sm:px-8 sm:pb-14 sm:pt-28 lg:pt-32">
+        <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column (Below Robot on Mobile, Left on Desktop): Headline, Description, CTAs, Feature Pills */}
+          <div className="order-2 space-y-5 lg:order-1 lg:col-span-6 lg:space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-100/80 px-4 py-1.5 text-xs font-bold tracking-wider text-[#6d28d9] uppercase shadow-sm">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
               <span>AI Institute for Students</span>
@@ -129,8 +129,8 @@ export default function Homee() {
             </div>
           </div>
 
-          {/* Right Column: Animated Robot, Pedestal & Orbiting Tools */}
-          <div className="lg:col-span-6">
+          {/* Right Column (Top on Mobile, Right on Desktop): Animated Robot, Pedestal & Orbiting Tools */}
+          <div className="order-1 lg:order-2 lg:col-span-6">
             <HeroRobotScene />
           </div>
         </div>

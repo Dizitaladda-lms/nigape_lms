@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Award, BarChart2, Calendar, CheckCircle2, Download, GraduationCap, X } from "lucide-react";
+import { Award, BarChart2, Calendar, CheckCircle2, ChevronLeft, ChevronRight, Download, GraduationCap, X } from "lucide-react";
 import ToolLogoSvg from "@/components/ToolLogoSvg";
 
 function triggerBrochureDownload(card) {
@@ -63,7 +63,14 @@ function triggerBrochureDownload(card) {
 }
 
 export default function PopularCoursesGrid({ cards }) {
+  const carouselRef = useRef(null);
   const [selectedCard, setSelectedCard] = useState(null);
+
+  const slideCarousel = (direction) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 310, behavior: "smooth" });
+  };
   const [formState, setFormState] = useState({ name: "", phone: "", email: "" });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -120,11 +127,14 @@ export default function PopularCoursesGrid({ cards }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <div
+        ref={carouselRef}
+        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-4"
+      >
         {cards.map((card) => (
           <article
             key={card.slug}
-            className="group flex flex-col justify-between overflow-hidden rounded-none border border-purple-100 bg-white shadow-[0_14px_38px_rgba(109,40,217,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)]"
+            className="group flex w-[85vw] max-w-[340px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-none border border-purple-100 bg-white shadow-[0_14px_38px_rgba(109,40,217,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)] md:w-auto md:max-w-none md:shrink"
           >
             {/* Top Cover Image */}
             <div className="relative aspect-video w-full overflow-hidden bg-black">
@@ -211,6 +221,29 @@ export default function PopularCoursesGrid({ cards }) {
             </div>
           </article>
         ))}
+      </div>
+
+      {/* Mobile Carousel Controls */}
+      <div className="mt-4 flex items-center justify-center gap-4 md:hidden">
+        <button
+          type="button"
+          onClick={() => slideCarousel(-1)}
+          aria-label="Previous course"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <span className="text-xs font-semibold tracking-wide text-[#6b6785]">
+          Swipe or tap to explore
+        </span>
+        <button
+          type="button"
+          onClick={() => slideCarousel(1)}
+          aria-label="Next course"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
       </div>
 
       {/* Brochure Download Modal */}

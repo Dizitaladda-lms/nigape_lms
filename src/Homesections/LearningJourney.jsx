@@ -118,8 +118,139 @@ export default function LearningJourney() {
           </p>
         </div>
 
-        {/* Animated Connector Progress Track (Desktop) */}
-        <div className="relative">
+        {/* Mobile View (< sm): Compact Circular Interactive Roadmap */}
+        <div className="sm:hidden">
+          <div className="relative mx-auto h-[300px] w-[300px]">
+            {/* Dashed Circular Track */}
+            <div
+              className="pointer-events-none absolute inset-7 rounded-full border-2 border-dashed border-purple-300/80"
+              aria-hidden="true"
+            />
+
+            {/* Center Destination Hub: AI ENGINEER */}
+            <button
+              type="button"
+              onClick={() => setActiveIndex(5)}
+              aria-label="Destination: AI Engineer"
+              className={`absolute left-1/2 top-1/2 z-20 flex h-[116px] w-[116px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#4c1d95] p-2 text-center text-white transition-all duration-300 ${
+                activeIndex === 5
+                  ? "ring-4 ring-purple-300 shadow-[0_14px_32px_rgba(109,40,217,0.45)] scale-105"
+                  : "shadow-[0_10px_24px_rgba(109,40,217,0.28)]"
+              }`}
+            >
+              <img
+                src="/Nigapepic/journey-robot.png"
+                alt="AI Engineer"
+                className="h-12 w-12 object-contain"
+              />
+              <span className="mt-0.5 text-[9px] font-bold tracking-wider text-purple-200 uppercase">
+                Goal
+              </span>
+              <span className="text-[11px] font-black leading-tight text-white">
+                AI ENGINEER
+              </span>
+            </button>
+
+            {/* 5 Step Nodes Arranged in a Circle */}
+            {JOURNEY_STEPS.map((item, idx) => {
+              const angleRad = ((-90 + idx * 72) * Math.PI) / 180;
+              const radius = 114;
+              const x = Math.round(Math.cos(angleRad) * radius);
+              const y = Math.round(Math.sin(angleRad) * radius);
+              const isActive = activeIndex === idx;
+
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Step ${item.step}: ${item.title}`}
+                  style={{
+                    transform: `translate(calc(${x}px - 50%), calc(${y}px - 50%))`,
+                  }}
+                  className={`absolute left-1/2 top-1/2 z-20 flex h-16 w-16 flex-col items-center justify-center rounded-full border-2 bg-white p-1.5 transition-all duration-300 ${
+                    isActive
+                      ? "scale-110 border-[#6d28d9] ring-4 ring-purple-200 shadow-[0_12px_26px_rgba(109,40,217,0.28)]"
+                      : "border-purple-200 shadow-md"
+                  }`}
+                >
+                  <img
+                    src={item.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-9 w-9 object-contain"
+                  />
+                  <span
+                    className={`absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                      isActive
+                        ? "bg-[#6d28d9] text-white"
+                        : "bg-purple-100 text-[#6d28d9]"
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Step Compact Detail Card below Circle */}
+          {(() => {
+            if (activeIndex === 5) {
+              return (
+                <Link
+                  href="/courses/diploma-in-generative-ai-prompt-engineering"
+                  className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] p-4 text-white shadow-lg"
+                >
+                  <div>
+                    <span className="text-[10px] font-bold tracking-wider text-purple-200 uppercase">
+                      Destination Reached
+                    </span>
+                    <h3 className="text-base font-black">AI ENGINEER — Build. Innovate. Grow.</h3>
+                  </div>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#6d28d9]">
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            }
+
+            const activeStep = JOURNEY_STEPS[activeIndex] || JOURNEY_STEPS[0];
+            const ActiveBadgeIcon = activeStep.badgeIcon;
+
+            return (
+              <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-purple-200 bg-white p-4 shadow-[0_12px_28px_rgba(109,40,217,0.1)]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f5f0ff] p-1.5">
+                  <img
+                    src={activeStep.image}
+                    alt={activeStep.title}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-extrabold text-[#6d28d9] uppercase">
+                      Step {activeStep.step}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${activeStep.badgeClass}`}
+                    >
+                      <ActiveBadgeIcon className="h-2.5 w-2.5" aria-hidden="true" />
+                      <span>{activeStep.badge}</span>
+                    </span>
+                  </div>
+                  <h3 className="mt-0.5 text-sm font-extrabold text-[#14122b]">
+                    {activeStep.title}
+                  </h3>
+                  <p className="text-xs font-medium text-[#64748b]">{activeStep.subtitle}</p>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+
+        {/* Desktop & Tablet View (>= sm): Animated Connector Progress Track */}
+        <div className="relative hidden sm:block">
           <div
             className="pointer-events-none absolute left-[8%] right-[8%] top-[74px] hidden h-1.5 rounded-full bg-purple-200/70 lg:block"
             aria-hidden="true"

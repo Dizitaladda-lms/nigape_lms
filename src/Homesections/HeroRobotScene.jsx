@@ -29,7 +29,7 @@ export default function HeroRobotScene() {
   const sinTilt = Math.sin(tiltRad);
 
   return (
-    <div className="relative mx-auto flex h-[430px] w-full max-w-[580px] items-center justify-center sm:h-[520px] lg:h-[580px]">
+    <div className="relative mx-auto flex h-[300px] w-full max-w-[580px] items-center justify-center [--orbit-scale:2.55px] sm:h-[460px] sm:[--orbit-scale:4px] lg:h-[580px] lg:[--orbit-scale:5px]">
       {/* Soft ambient purple glow */}
       <div
         className="pointer-events-none absolute inset-6 rounded-full bg-radial from-purple-400/25 via-purple-200/10 to-transparent blur-2xl"
@@ -50,16 +50,16 @@ export default function HeroRobotScene() {
             <div
               key={tool.name}
               style={{
-                transform: `translate(calc(${rx} * 5px - 50%), calc(${ry} * 5px - 50%))`,
+                transform: `translate(calc(${rx} * var(--orbit-scale) - 50%), calc(${ry} * var(--orbit-scale) - 50%))`,
                 zIndex: 25,
               }}
               className="pointer-events-auto absolute left-0 top-0"
             >
               <div
                 title={tool.name}
-                className="flex h-[54px] w-[54px] items-center justify-center rounded-2xl border border-purple-200/90 bg-white/95 shadow-[0_10px_28px_rgba(109,40,217,0.18)] backdrop-blur-sm transition-transform duration-200 hover:scale-110 sm:h-[64px] sm:w-[64px] lg:h-[70px] lg:w-[70px]"
+                className="flex h-[42px] w-[42px] items-center justify-center rounded-xl border border-purple-200/90 bg-white/95 shadow-[0_8px_20px_rgba(109,40,217,0.18)] backdrop-blur-sm transition-transform duration-200 hover:scale-110 sm:h-[60px] sm:w-[60px] sm:rounded-2xl lg:h-[70px] lg:w-[70px]"
               >
-                <ToolLogoSvg name={tool.name} className="h-7 w-7 sm:h-8 sm:w-8 lg:h-9 lg:w-9" />
+                <ToolLogoSvg name={tool.name} className="h-5 w-5 sm:h-8 sm:w-8 lg:h-9 lg:w-9" />
               </div>
             </div>
           );
@@ -67,7 +67,7 @@ export default function HeroRobotScene() {
       </div>
 
       {/* Center Stage: Robot + Interactive Hoverable Holographic Globe */}
-      <div className="relative z-[15] -mt-4 w-[235px] sm:-mt-6 sm:w-[300px] lg:-mt-8 lg:w-[345px]">
+      <div className="relative z-[15] -mt-2 w-[155px] sm:-mt-5 sm:w-[270px] lg:-mt-8 lg:w-[345px]">
         {/* Interactive Hover Hit Area over the Globe */}
         <div
           onMouseEnter={() => setGlobeHovered(true)}
