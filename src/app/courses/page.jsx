@@ -1,9 +1,416 @@
 "use client";
 
-import { useState, useMemo, useCallback, useRef } from "react";
+import { useState, useMemo, useCallback } from "react";
 import Link from "next/link";
 import ToolLogoSvg from "@/components/ToolLogoSvg";
 import { courses as dataCourses } from "../../Data/data";
+
+const PROGRAM_TRACKS = [
+  {
+    id: "skilling-with-schooling",
+    label: "Skilling With Schooling",
+    badge: "School Track",
+    description:
+      "AI literacy, foundational coding, and practical GenAI project skills designed alongside school academics.",
+  },
+  {
+    id: "tyg-with-tgs",
+    label: "TYG with TGS - Career Launchpad",
+    badge: "Graduate Track",
+    description:
+      "Industry-ready Generative AI, automation, and portfolio launchpad built for college students and fresh graduates.",
+  },
+  {
+    id: "pg-mba-career-booster",
+    label: "PG(MBA) Career Booster",
+    badge: "Postgraduate Track",
+    description:
+      "Strategic AI, business automation, and leadership workflows tailored for MBA & PG learners.",
+  },
+  {
+    id: "certification",
+    label: "Certification Courses",
+    badge: "ISO Certified",
+    description:
+      "Our flagship Generative AI, Prompt Engineering, NLP, Computer Vision, and Deep Learning certification programs.",
+  },
+];
+
+// Additional track-specific courses & metadata
+const TRACK_META = {
+  "skilling-with-schooling": {
+    productName: "Young Entrepreneur Program",
+    productFor: "Class 6th to 12th Students",
+    totalStages: "20 Stages • 3 Months Each",
+    mission: "Vikshit Bharat 2047",
+  },
+  "tyg-with-tgs": {
+    productName: "Career Launchpad",
+    productFor: "3-Year Degree & AI Career Learners",
+    totalStages: "6 Semesters • 3 Years",
+    mission: "DU SOL / Pvt Degree + Job & Business Ready",
+  },
+  "pg-mba-career-booster": {
+    productName: "PG (MBA) Career Booster",
+    productFor: "Postgraduate & MBA AI Learners",
+    totalStages: "4–6 Semesters • 2–3 Years",
+    mission: "DU SOL / Pvt PG Degree + Job & Business Ready",
+  },
+};
+
+const TRACK_COURSES = {
+  "skilling-with-schooling": [
+    {
+      id: "sws-1",
+      programNumber: "Program 1",
+      title: "Complete AI Expert Program",
+      timeFrame: "3 Months • 20 Stages",
+      fees: "₹9,300 Per Stage",
+      content: [
+        "Prompt Engineering",
+        "AI Agent",
+        "Agentic AI",
+        "Gen AI",
+        "RAG",
+        "Vector Database",
+      ],
+      outcomes: [
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Pitching Investor",
+        "Building Company",
+        "Job Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "sws-2",
+      programNumber: "Program 2",
+      title: "Master of Prompt Engineering and Multi AI Agents",
+      timeFrame: "3 Months • 20 Stages",
+      fees: "₹9,600 Per Stage",
+      content: [
+        "Prompt Engineering",
+        "Large Language Model (LLM)",
+        "RAG",
+        "AI Agents Framework",
+        "Chatbot Designing (Langflow)",
+        "Work Agent Development",
+      ],
+      outcomes: [
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Pitching Investor",
+        "Building Company",
+        "Job Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "sws-3",
+      programNumber: "Program 3",
+      title: "Masters in Gen and Agentic AI",
+      timeFrame: "3 Months • 20 Stages",
+      fees: "₹9,600 Per Stage",
+      content: [
+        "Large Language Model (LLM)",
+        "Prompt Engineering",
+        "AI Agents Framework",
+        "LangChain",
+        "OpenAI Swarm",
+        "Langflow",
+      ],
+      outcomes: [
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Pitching Investor",
+        "Building Company",
+        "Job Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "sws-4",
+      programNumber: "Program 4",
+      title: "Master in AI Development",
+      timeFrame: "3 Months • 20 Stages",
+      fees: "₹9,600 Per Stage",
+      content: [
+        "Large Language Model (LLM)",
+        "RAG",
+        "Vector Database",
+        "LangChain",
+        "AI Agents Development",
+        "Human AI Development",
+      ],
+      outcomes: [
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Pitching Investor",
+        "Building Company",
+        "Job Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "sws-5",
+      programNumber: "Program 5",
+      title: "Master in Creating AI (Human Replacement Program) — Business Automation",
+      timeFrame: "3 Months • 20 Stages",
+      fees: "₹9,600 Per Stage",
+      content: [
+        "Scripting, Storyboarding & Lighting",
+        "Visual Creation (Graphics & Videos)",
+        "Animation & Design Creation",
+        "AI Agent Workflow Creation",
+        "AI Automation Chatbot Development",
+        "Team Management AI Development",
+      ],
+      outcomes: [
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Pitching Investor",
+        "Building Company",
+        "Job Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+  ],
+  "tyg-with-tgs": [
+    {
+      id: "tyg-1",
+      programNumber: "Program 1",
+      title: "Complete AI Expert Program",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Prompt Engineering",
+        "AI Agent",
+        "Agentic AI",
+        "Gen AI",
+        "RAG",
+        "Vector Database",
+      ],
+      outcomes: [
+        "1 DU SOL Graduation Degree",
+        "1 Pvt College Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "tyg-2",
+      programNumber: "Program 2",
+      title: "Master of Prompt Engineering and Multi AI Agents",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Prompt Engineering",
+        "Large Language Model (LLM)",
+        "RAG",
+        "AI Agents Framework",
+        "Chatbot Designing (Langflow)",
+        "Work Agent Development",
+      ],
+      outcomes: [
+        "1 DU SOL Graduation Degree",
+        "1 Pvt College Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "tyg-3",
+      programNumber: "Program 3",
+      title: "Masters in Gen and Agentic AI",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Large Language Model (LLM)",
+        "Prompt Engineering",
+        "AI Agents Framework",
+        "LangChain",
+        "OpenAI Swarm",
+        "Langflow",
+      ],
+      outcomes: [
+        "1 DU SOL Graduation Degree",
+        "1 Pvt College Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "tyg-4",
+      programNumber: "Program 4",
+      title: "Master in AI Development",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Large Language Model (LLM)",
+        "RAG",
+        "Vector Database",
+        "LangChain",
+        "AI Agents Development",
+        "Human AI Development",
+      ],
+      outcomes: [
+        "1 DU SOL Graduation Degree",
+        "1 Pvt College Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "tyg-5",
+      programNumber: "Program 5",
+      title: "Master in Creating AI (Human Replacement Program) — Business Automation",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Scripting, Storyboarding & Lighting",
+        "Visual Creation (Graphics & Videos)",
+        "Animation & Design Creation",
+        "AI Agent Workflow Creation",
+        "AI Automation Chatbot Development",
+        "Team Management AI Development",
+      ],
+      outcomes: [
+        "1 DU SOL Graduation Degree",
+        "1 Pvt College Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+  ],
+  "pg-mba-career-booster": [
+    {
+      id: "pg-1",
+      programNumber: "Program 1",
+      title: "Complete AI Expert Program",
+      timeFrame: "4 Sem • 2 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Prompt Engineering",
+        "AI Agent",
+        "Agentic AI",
+        "Gen AI",
+        "RAG",
+        "Vector Database",
+      ],
+      outcomes: [
+        "1 DU SOL Post Graduation Degree",
+        "1 Pvt College PG Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "pg-2",
+      programNumber: "Program 2",
+      title: "Master of Prompt Engineering and Multi AI Agents",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Prompt Engineering",
+        "Large Language Model (LLM)",
+        "RAG",
+        "AI Agents Framework",
+        "Chatbot Designing (Langflow)",
+        "Work Agent Development",
+      ],
+      outcomes: [
+        "1 DU SOL Post Graduation Degree",
+        "1 Pvt College PG Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "pg-3",
+      programNumber: "Program 3",
+      title: "Masters in Gen and Agentic AI",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Large Language Model (LLM)",
+        "Prompt Engineering",
+        "AI Agents Framework",
+        "LangChain",
+        "OpenAI Swarm",
+        "Langflow",
+      ],
+      outcomes: [
+        "1 DU SOL Post Graduation Degree",
+        "1 Pvt College PG Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "pg-4",
+      programNumber: "Program 4",
+      title: "Master in AI Development",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Large Language Model (LLM)",
+        "RAG",
+        "Vector Database",
+        "LangChain",
+        "AI Agents Development",
+        "Human AI Development",
+      ],
+      outcomes: [
+        "1 DU SOL Post Graduation Degree",
+        "1 Pvt College PG Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+    {
+      id: "pg-5",
+      programNumber: "Program 5",
+      title: "Master in Creating AI (Human Replacement Program) — Business Automation",
+      timeFrame: "6 Sem • 3 Years",
+      fees: "₹54.4k Per Sem",
+      content: [
+        "Scripting, Storyboarding & Lighting",
+        "Visual Creation (Graphics & Videos)",
+        "Animation & Design Creation",
+        "AI Agent Workflow Creation",
+        "AI Automation Chatbot Development",
+        "Team Management AI Development",
+      ],
+      outcomes: [
+        "1 DU SOL Post Graduation Degree",
+        "1 Pvt College PG Degree",
+        "Excellent in All Domain",
+        "Excellent in American & British Accent",
+        "Job Ready, Business Development Ready",
+        "Freelancing Earning Started",
+      ],
+    },
+  ],
+};
 
 const courses = Array.isArray(dataCourses) ? dataCourses : [];
 
@@ -409,15 +816,14 @@ const CourseCard = ({ course }) => {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function CoursesPage() {
+  const [activeTrack, setActiveTrack] = useState("certification");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDuration, setSelectedDuration] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const showFiltersRef = useRef(false);
-  const [, forceUpdate] = useState(0);
+  const [showFilters, setShowFilters] = useState(false);
 
   const toggleFilters = useCallback(() => {
-    showFiltersRef.current = !showFiltersRef.current;
-    forceUpdate((n) => n + 1);
+    setShowFilters((prev) => !prev);
   }, []);
 
   const allCourses = useMemo(() => {
@@ -528,7 +934,7 @@ export default function CoursesPage() {
       {/* Courses section */}
       <section id="all-programs" className="relative py-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-pink-300 via-purple-300 to-cyan-300 bg-clip-text text-transparent">
               AI Programs Built for Students, Graduates, and Professionals
             </h2>
@@ -537,102 +943,270 @@ export default function CoursesPage() {
             </p>
           </div>
 
-          {/* ── Search + Filter (inlined — no separate component, no remount) ── */}
-          <div className="max-w-5xl mx-auto mb-8">
-            <div className="flex gap-3 mb-4">
-              <div className="relative flex-1">
-                <input
-                  type="text"
-                  placeholder="Search courses..."
-                  value={searchQuery}
-                  onChange={(e) => handleSearchChange(e.target.value)}
-                  className="w-full px-5 py-3 bg-gray-900/80 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-transparent transition-all text-sm"
-                />
-                <svg className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </div>
-              <button
-                type="button"
-                onClick={toggleFilters}
-                className={`px-5 py-3 rounded-xl font-semibold flex items-center gap-2 transition-all duration-300 text-sm whitespace-nowrap ${
-                  showFiltersRef.current
-                    ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/40 scale-105"
-                    : "bg-gradient-to-r from-[#FF40EB] to-pink-400 text-white shadow-lg shadow-pink-500/30 hover:shadow-xl hover:shadow-pink-500/50 hover:scale-105"
-                }`}
-              >
-                <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                </svg>
-                {showFiltersRef.current ? "Hide Filters" : "Filters"}
-              </button>
+          {/* ── 4 Program Track Tabs ── */}
+          <div className="max-w-6xl mx-auto mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {PROGRAM_TRACKS.map((track) => {
+                const isActive = activeTrack === track.id;
+                const count =
+                  track.id === "certification"
+                    ? allCourses.length
+                    : (TRACK_COURSES[track.id] || []).length;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => setActiveTrack(track.id)}
+                    aria-pressed={isActive}
+                    className={`flex flex-col items-start justify-between rounded-2xl border p-4 text-left transition-all duration-300 ${
+                      isActive
+                        ? "border-[#FF40EB] bg-gradient-to-br from-[#FF40EB]/20 via-purple-900/40 to-black shadow-lg shadow-pink-500/20"
+                        : "border-gray-800 bg-gray-900/70 hover:border-purple-500/50 hover:bg-gray-900"
+                    }`}
+                  >
+                    <div className="flex w-full items-center justify-between gap-2 mb-2">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          isActive
+                            ? "bg-[#FF40EB] text-white"
+                            : "bg-purple-500/20 text-purple-300"
+                        }`}
+                      >
+                        {track.badge}
+                      </span>
+                      <span className="text-xs font-semibold text-gray-400">
+                        {count > 0 ? `${count} Courses` : "More Courses"}
+                      </span>
+                    </div>
+                    <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                      {track.label}
+                    </h3>
+                  </button>
+                );
+              })}
             </div>
-
-            {showFiltersRef.current && (
-              <div className="bg-[#111114] border border-[#FF40EB]/30 rounded-xl p-5">
-                <div className="mb-5">
-                  <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Category</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {categories.map((cat) => (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => handleCategoryChange(cat.id)}
-                        className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-all duration-300 ${
-                          selectedCategory === cat.id
-                            ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/30"
-                            : "bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-600"
-                        }`}
-                      >
-                        {cat.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Duration</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {durationFilters.map((dur) => (
-                      <button
-                        key={dur.id}
-                        type="button"
-                        onClick={() => handleDurationChange(dur.id)}
-                        className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-all duration-300 ${
-                          selectedDuration === dur.id
-                            ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/30"
-                            : "bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-600"
-                        }`}
-                      >
-                        {dur.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
-          {/* ── End Search + Filter ── */}
 
-          <p className="text-center text-gray-400 text-sm mb-8">
-            {filteredCourses.length} program{filteredCourses.length !== 1 ? "s" : ""} found
-          </p>
+          {activeTrack === "certification" ? (
+            <>
+              {/* ── Search + Filter (inlined — no separate component, no remount) ── */}
+              <div className="max-w-5xl mx-auto mb-8">
+                <div className="flex gap-3 mb-4">
+                  <div className="relative flex-1">
+                    <input
+                      type="text"
+                      placeholder="Search courses..."
+                      value={searchQuery}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                      className="w-full px-5 py-3 bg-gray-900/80 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-transparent transition-all text-sm"
+                    />
+                    <svg className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={toggleFilters}
+                    className={`px-5 py-3 rounded-xl font-semibold flex items-center gap-2 transition-all duration-300 text-sm whitespace-nowrap ${
+                      showFilters
+                        ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/40 scale-105"
+                        : "bg-gradient-to-r from-[#FF40EB] to-pink-400 text-white shadow-lg shadow-pink-500/30 hover:shadow-xl hover:shadow-pink-500/50 hover:scale-105"
+                    }`}
+                  >
+                    <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                    </svg>
+                    {showFilters ? "Hide Filters" : "Filters"}
+                  </button>
+                </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 items-stretch">
-            {filteredCourses.length > 0 ? (
-              filteredCourses.map((course) => <CourseCard key={course.id} course={course} />)
-            ) : (
-              <div className="col-span-3 text-center py-16 text-gray-400">
-                <p className="text-xl">No programs found matching your filters.</p>
-                <button
-                  type="button"
-                  onClick={handleClearFilters}
-                  className="mt-4 px-6 py-2 border border-[#FF40EB] text-[#FF40EB] rounded-lg hover:bg-[#FF40EB]/10 transition-all"
-                >
-                  Clear all filters
-                </button>
+                {showFilters && (
+                  <div className="bg-[#111114] border border-[#FF40EB]/30 rounded-xl p-5">
+                    <div className="mb-5">
+                      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Category</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {categories.map((cat) => (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            onClick={() => handleCategoryChange(cat.id)}
+                            className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-all duration-300 ${
+                              selectedCategory === cat.id
+                                ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/30"
+                                : "bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-600"
+                            }`}
+                          >
+                            {cat.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Duration</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {durationFilters.map((dur) => (
+                          <button
+                            key={dur.id}
+                            type="button"
+                            onClick={() => handleDurationChange(dur.id)}
+                            className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-all duration-300 ${
+                              selectedDuration === dur.id
+                                ? "bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white shadow-lg shadow-pink-500/30"
+                                : "bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-600"
+                            }`}
+                          >
+                            {dur.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+              {/* ── End Search + Filter ── */}
+
+              <p className="text-center text-gray-400 text-sm mb-8">
+                {filteredCourses.length} program{filteredCourses.length !== 1 ? "s" : ""} found
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 items-stretch">
+                {filteredCourses.length > 0 ? (
+                  filteredCourses.map((course) => <CourseCard key={course.id} course={course} />)
+                ) : (
+                  <div className="col-span-3 text-center py-16 text-gray-400">
+                    <p className="text-xl">No programs found matching your filters.</p>
+                    <button
+                      type="button"
+                      onClick={handleClearFilters}
+                      className="mt-4 px-6 py-2 border border-[#FF40EB] text-[#FF40EB] rounded-lg hover:bg-[#FF40EB]/10 transition-all"
+                    >
+                      Clear all filters
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            (() => {
+              const currentTrack = PROGRAM_TRACKS.find((t) => t.id === activeTrack);
+              const trackCourses = TRACK_COURSES[activeTrack] || [];
+              const meta = TRACK_META[activeTrack];
+              return (
+                <div className="max-w-7xl mx-auto">
+                  <div className="rounded-3xl border border-purple-500/30 bg-gray-900/70 p-6 sm:p-10 text-center mb-8">
+                    <span className="inline-block rounded-full bg-[#FF40EB]/20 border border-[#FF40EB]/40 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#FF40EB]">
+                      {currentTrack?.badge}
+                    </span>
+                    <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-white">
+                      {meta ? `${currentTrack?.label} — ${meta.productName}` : currentTrack?.label}
+                    </h3>
+                    <p className="mt-2.5 max-w-2xl mx-auto text-sm sm:text-base text-gray-300">
+                      {currentTrack?.description}
+                    </p>
+
+                    {meta && (
+                      <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+                        <span className="rounded-full border border-purple-400/30 bg-purple-500/15 px-3.5 py-1.5 text-purple-200">
+                          For: {meta.productFor}
+                        </span>
+                        <span className="rounded-full border border-purple-400/30 bg-purple-500/15 px-3.5 py-1.5 text-purple-200">
+                          {meta.totalStages}
+                        </span>
+                        <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1.5 text-emerald-300">
+                          Mission: {meta.mission}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {trackCourses.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                      {trackCourses.map((prog) => (
+                        <article
+                          key={prog.id}
+                          className="flex flex-col justify-between rounded-none border border-purple-500/30 bg-[#111116] p-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#FF40EB]/70"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2 mb-3">
+                              <span className="rounded-full bg-[#FF40EB]/20 px-3 py-1 text-xs font-bold text-[#FF40EB]">
+                                {prog.programNumber}
+                              </span>
+                              <span className="text-xs font-semibold text-purple-300">
+                                {prog.timeFrame}
+                              </span>
+                            </div>
+
+                            <h4 className="text-lg font-bold text-white leading-snug mb-2">
+                              {prog.title}
+                            </h4>
+
+                            <div className="inline-block rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300 mb-4">
+                              Fees: {prog.fees}
+                            </div>
+
+                            <div className="mb-4">
+                              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                                Course Content
+                              </p>
+                              <ul className="space-y-1.5 text-xs text-gray-200">
+                                {prog.content.map((item) => (
+                                  <li key={item} className="flex items-start gap-2">
+                                    <span className="text-[#FF40EB] font-bold">✓</span>
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="mb-5">
+                              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                                Key Outcomes
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {prog.outcomes.map((out) => (
+                                  <span
+                                    key={out}
+                                    className="rounded-md border border-purple-500/25 bg-purple-500/10 px-2 py-0.5 text-[11px] text-purple-200"
+                                  >
+                                    {out}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <Link
+                            href="?enroll=1"
+                            className="mt-auto block w-full rounded-full bg-gradient-to-r from-[#FF40EB] to-purple-600 py-2.5 text-center text-xs font-bold text-white shadow-md transition hover:brightness-110"
+                          >
+                            Enroll Now →
+                          </Link>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="rounded-3xl border border-purple-500/20 bg-gray-900/40 p-10 text-center">
+                      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <Link
+                          href="?enroll=1"
+                          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#FF40EB] to-purple-600 text-white font-bold text-sm hover:scale-105 transition"
+                        >
+                          Request Curriculum &amp; Details
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTrack("certification")}
+                          className="px-7 py-3 rounded-full border border-purple-400/50 text-purple-200 font-semibold text-sm hover:bg-purple-500/10 transition"
+                        >
+                          View Certification Courses
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })()
+          )}
         </div>
       </section>
 

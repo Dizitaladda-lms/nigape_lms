@@ -121,11 +121,45 @@ export default function LearningJourney() {
         {/* Mobile View (< sm): Compact Circular Interactive Roadmap */}
         <div className="sm:hidden">
           <div className="relative mx-auto h-[300px] w-[300px]">
-            {/* Dashed Circular Track */}
-            <div
-              className="pointer-events-none absolute inset-7 rounded-full border-2 border-dashed border-purple-300/80"
+            {/* Dashed Circular Track + Animated Progress Line */}
+            <svg
+              viewBox="0 0 300 300"
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full"
               aria-hidden="true"
-            />
+            >
+              <defs>
+                <linearGradient id="mobileJourneyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#6366f1" />
+                  <stop offset="50%" stopColor="#7c3aed" />
+                  <stop offset="100%" stopColor="#4f46e5" />
+                </linearGradient>
+              </defs>
+              <circle
+                cx="150"
+                cy="150"
+                r="114"
+                fill="none"
+                stroke="rgba(196, 181, 253, 0.7)"
+                strokeWidth="3"
+                strokeDasharray="6 6"
+              />
+              <motion.circle
+                cx="150"
+                cy="150"
+                r="114"
+                fill="none"
+                stroke="url(#mobileJourneyGrad)"
+                strokeWidth="5"
+                strokeLinecap="round"
+                transform="rotate(-90 150 150)"
+                strokeDasharray={2 * Math.PI * 114}
+                animate={{
+                  strokeDashoffset: 2 * Math.PI * 114 * (1 - progressPct / 100),
+                }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                style={{ filter: "drop-shadow(0 0 8px rgba(99, 102, 241, 0.65))" }}
+              />
+            </svg>
 
             {/* Center Destination Hub: AI ENGINEER */}
             <button
@@ -158,6 +192,7 @@ export default function LearningJourney() {
               const x = Math.round(Math.cos(angleRad) * radius);
               const y = Math.round(Math.sin(angleRad) * radius);
               const isActive = activeIndex === idx;
+              const isCompleted = activeIndex > idx;
 
               return (
                 <button
@@ -170,7 +205,9 @@ export default function LearningJourney() {
                   }}
                   className={`absolute left-1/2 top-1/2 z-20 flex h-16 w-16 flex-col items-center justify-center rounded-full border-2 bg-white p-1.5 transition-all duration-300 ${
                     isActive
-                      ? "scale-110 border-[#6d28d9] ring-4 ring-purple-200 shadow-[0_12px_26px_rgba(109,40,217,0.28)]"
+                      ? "scale-110 border-[#6366f1] ring-4 ring-indigo-200 shadow-[0_12px_26px_rgba(99,102,241,0.32)]"
+                      : isCompleted
+                      ? "border-[#6366f1]/70 shadow-md"
                       : "border-purple-200 shadow-md"
                   }`}
                 >
@@ -182,8 +219,8 @@ export default function LearningJourney() {
                   />
                   <span
                     className={`absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
-                      isActive
-                        ? "bg-[#6d28d9] text-white"
+                      isActive || isCompleted
+                        ? "bg-[#6366f1] text-white"
                         : "bg-purple-100 text-[#6d28d9]"
                     }`}
                   >
