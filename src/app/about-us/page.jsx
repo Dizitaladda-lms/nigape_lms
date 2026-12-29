@@ -1,21 +1,34 @@
 // app/about/page.jsx
 "use client";
 
-import { useEffect, useRef, useCallback, memo } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
+import CertificationCeremonyCarousel from "@/Homesections/CertificationCeremonyCarousel";
 import {
-  Home,
-  Contact,
-  BookOpen,
   ArrowRight,
-  Lock,
+  Award,
+  BookOpen,
   Brain,
+  Building2,
+  Lock,
+  MapPin,
+  ShieldCheck,
+  TrendingUp,
+  Users,
   Zap,
-  Moon,
 } from "lucide-react";
 
 
+
+import { memo } from "react";
+
+const IMPACT_STATS = [
+  { value: "2,850+", label: "Learners Trained", icon: Users },
+  { value: "250+", label: "Hiring Partners", icon: Building2 },
+  { value: "95%+", label: "Career Outcomes", icon: TrendingUp },
+  { value: "GK2 Delhi", label: "& Live Online Cohorts", icon: MapPin },
+];
 
 const features = [
   {
@@ -496,6 +509,29 @@ export default function About() {
               <span className="text-sm font-medium sm:text-base">Join learners building practical AI careers with NIGAPE</span>
             </div>
           </motion.div>
+
+          {/* Quick Impact Stats Bar */}
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-4 sm:gap-4">
+            {IMPACT_STATS.map((stat) => {
+              const IconComp = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="flex flex-col items-center rounded-2xl border border-purple-200/90 bg-white/90 p-4 text-center shadow-[0_10px_28px_rgba(109,40,217,0.08)] backdrop-blur-sm"
+                >
+                  <span className="mb-1.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                    <IconComp className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="text-xl font-black text-[#14122b] sm:text-2xl">
+                    {stat.value}
+                  </span>
+                  <span className="mt-0.5 text-xs font-medium text-[#4b4866]">
+                    {stat.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </motion.div>
       </section>
 
@@ -539,6 +575,41 @@ export default function About() {
         </div>
       </section>
 
+      {/* Authorisations & ISO Recognition */}
+      <section className="bg-white px-4 py-12 text-[#14122b] sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Recognised &amp; Authorised</span>
+          </span>
+          <h2 className="mt-3 text-2xl font-extrabold text-[#14122b] sm:text-3xl">
+            Trusted Standards &amp; <span className="text-[#6d28d9]">Accreditations</span>
+          </h2>
+          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[
+              { title: "Skill India", subtitle: "कौशल भारत - कुशल भारत", icon: Award },
+              { title: "Digital India", subtitle: "Power To Empower", icon: Zap },
+              { title: "Google Partner", subtitle: "Industry-Aligned AI Stack", icon: ShieldCheck },
+              { title: "ISO 9001:2015", subtitle: "Certified Quality Training", icon: Award },
+            ].map((item) => {
+              const BadgeIcon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="flex flex-col items-center justify-center rounded-2xl border border-purple-200/80 bg-[#faf8ff] p-5 shadow-xs transition hover:-translate-y-1 hover:border-purple-300"
+                >
+                  <span className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                    <BadgeIcon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-base font-extrabold text-[#14122b]">{item.title}</h3>
+                  <p className="mt-1 text-xs font-medium text-[#4b4866]">{item.subtitle}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Features */}
       <section className="bg-gradient-to-b from-[#f6f2ff] to-[#ede5ff] px-4 py-16 text-[#14122b] sm:px-6 sm:py-20">
         <div className="mx-auto max-w-7xl">
@@ -570,13 +641,20 @@ export default function About() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#f5f0ff] px-4 py-20 text-[#14122b] sm:px-6 md:py-28">
+      {/* Campus Life & Certification Moments */}
+      <CertificationCeremonyCarousel />
+
+      {/* Final CTA & GK2 Campus */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#f5f0ff] px-4 py-16 text-[#14122b] sm:px-6 md:py-24">
         <div className="relative z-10 mx-auto max-w-4xl px-2 text-center">
+          <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.14em] text-[#6d28d9] uppercase shadow-xs">
+            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>GK2, New Delhi &amp; Online Cohorts</span>
+          </span>
           <motion.h2
             initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            className="mb-6 text-4xl font-extrabold leading-tight text-[#14122b] sm:text-5xl md:mb-8 md:text-6xl lg:text-7xl"
+            className="mb-6 text-4xl font-extrabold leading-tight text-[#14122b] sm:text-5xl md:mb-8 md:text-6xl"
           >
             Start Your AI Career
             <br />
@@ -585,12 +663,23 @@ export default function About() {
             </span>
           </motion.h2>
 
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.4 }}>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.25 }}
+            className="flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
+            <Link
+              href="?enroll=1"
+              className="inline-block rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-9 py-3.5 text-base font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition-all duration-300 hover:scale-105 sm:text-lg"
+            >
+              Book Counseling Session →
+            </Link>
             <Link
               href="/courses"
-              className="group relative inline-block overflow-hidden rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-10 py-3.5 text-lg font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition-all duration-300 hover:scale-105 sm:px-12 sm:py-4 md:px-14 md:text-xl"
+              className="inline-block rounded-full border-2 border-[#6d28d9]/40 bg-white px-9 py-3.5 text-base font-bold text-[#6d28d9] transition-all duration-300 hover:bg-purple-50 sm:text-lg"
             >
-              <span className="relative z-10">Explore Programs</span>
+              Explore Programs
             </Link>
           </motion.div>
         </div>
