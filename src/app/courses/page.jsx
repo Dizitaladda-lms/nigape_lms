@@ -1014,7 +1014,7 @@ export default function CoursesPage() {
           </div>
           <div className="flex w-full justify-center lg:order-1">
             <div className="w-full max-w-xs overflow-hidden rounded-3xl border border-purple-200 bg-white p-2 shadow-[0_20px_50px_rgba(109,40,217,0.14)] sm:max-w-sm md:max-w-md lg:max-w-lg">
-              <img
+              <img loading="lazy"
                 src="/group/newgroup.jpeg"
                 alt="NIGAPE Team"
                 className="h-[220px] w-full rounded-2xl object-cover object-center sm:h-[360px] md:h-[440px]"

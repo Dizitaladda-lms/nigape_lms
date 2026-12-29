@@ -219,7 +219,7 @@ export default function CertifiedGraduatesSection() {
                     className="block focus:outline-none"
                     title="Click to zoom certificate"
                   >
-                    <img
+                    <img loading="lazy"
                       src={currentCert.displayImage}
                       alt="Certificate in Generative AI"
                       onLoad={recalcBeam}
@@ -269,7 +269,7 @@ export default function CertifiedGraduatesSection() {
               />
             </div>
 
-            <img
+            <img loading="lazy"
               src="/Nigapepic/hero-robot-body.png"
               alt="3D AI Robot projecting holographic certificates"
               onLoad={recalcBeam}
@@ -319,7 +319,7 @@ export default function CertifiedGraduatesSection() {
             >
               <X className="h-5 w-5" />
             </button>
-            <img
+            <img loading="lazy"
               src={zoomCert.image}
               alt="Certificate in Generative AI"
               className="max-h-[85vh] w-full rounded-2xl border border-purple-200 bg-white object-contain shadow-2xl"

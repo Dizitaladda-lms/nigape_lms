@@ -25,7 +25,7 @@ export default function Footer() {
             {/* ── Brand ── */}
             <div className="col-span-1 sm:col-span-2 lg:col-span-3 flex flex-col gap-5">
             
-              <img
+              <img loading="lazy"
                 src="/Nigapepic/nigape1.png"
                 alt="NIGAPE"
                 className="w-[110px] h-auto object-contain brightness-0 opacity-90"

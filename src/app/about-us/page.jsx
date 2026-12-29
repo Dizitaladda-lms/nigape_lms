@@ -502,7 +502,7 @@ export default function About() {
                     key={i}
                     className="h-10 w-10 overflow-hidden rounded-full border-2 border-white shadow-sm sm:h-12 sm:w-12"
                   >
-                    <img src={img} alt={`Student ${i + 1}`} className="h-full w-full object-cover" />
+                    <img loading="lazy" src={img} alt={`Student ${i + 1}`} className="h-full w-full object-cover" />
                   </div>
                 ))}
               </div>

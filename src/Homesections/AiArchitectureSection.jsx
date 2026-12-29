@@ -188,7 +188,7 @@ export default function AiArchitectureSection() {
                 style={{ transform: `scale(${zoom})`, transformOrigin: "center center" }}
                 className="relative w-full max-w-[700px] transition-transform duration-200 ease-out"
               >
-                <img
+                <img loading="lazy"
                   src="/Nigapepic/ai-workflow-diagram.png"
                   alt="AI Model Workflow: Input Data, Tokenization, Transformer Core, Generate Output"
                   className="h-auto w-full select-none rounded-xl object-contain"
@@ -251,7 +251,7 @@ export default function AiArchitectureSection() {
 
               {/* Brain + Title + Description */}
               <div className="mt-5 flex items-center gap-4">
-                <img
+                <img loading="lazy"
                   src="/Nigapepic/ai-brain-3d.png"
                   alt="3D AI Brain"
                   className="h-24 w-24 shrink-0 object-contain"

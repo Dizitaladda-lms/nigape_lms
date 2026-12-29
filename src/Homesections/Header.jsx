@@ -372,7 +372,7 @@ export default function Header() {
                           >
                             <div>
                               <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black shadow-sm">
-                                <img
+                                <img loading="lazy"
                                   src={getCourseImage(previewCourse)}
                                   alt={previewCourse.title}
                                   className="h-full w-full object-cover"
@@ -467,7 +467,7 @@ export default function Header() {
                             >
                               <div>
                                 <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black shadow-sm">
-                                  <img
+                                  <img loading="lazy"
                                     src={track.image}
                                     alt={track.label}
                                     className="h-full w-full object-cover"

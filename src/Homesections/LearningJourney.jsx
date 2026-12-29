@@ -172,7 +172,7 @@ export default function LearningJourney() {
                   : "shadow-[0_10px_24px_rgba(109,40,217,0.28)]"
               }`}
             >
-              <img
+              <img loading="lazy"
                 src="/Nigapepic/journey-robot.png"
                 alt="AI Engineer"
                 className="h-12 w-12 object-contain"
@@ -211,7 +211,7 @@ export default function LearningJourney() {
                       : "border-purple-200 shadow-md"
                   }`}
                 >
-                  <img
+                  <img loading="lazy"
                     src={item.image}
                     alt=""
                     aria-hidden="true"
@@ -258,7 +258,7 @@ export default function LearningJourney() {
             return (
               <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-purple-200 bg-white p-4 shadow-[0_12px_28px_rgba(109,40,217,0.1)]">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f5f0ff] p-1.5">
-                  <img
+                  <img loading="lazy"
                     src={activeStep.image}
                     alt={activeStep.title}
                     className="h-full w-full object-contain"
@@ -329,7 +329,7 @@ export default function LearningJourney() {
                     }
                     className="relative z-20 -mb-5 flex h-24 w-28 items-center justify-center"
                   >
-                    <img
+                    <img loading="lazy"
                       src={item.image}
                       alt={item.title}
                       className="h-full w-full object-contain drop-shadow-[0_12px_18px_rgba(109,40,217,0.2)]"
@@ -385,7 +385,7 @@ export default function LearningJourney() {
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 className="relative z-20 -mb-6 flex h-32 w-36 items-center justify-center"
               >
-                <img
+                <img loading="lazy"
                   src="/Nigapepic/journey-robot.png"
                   alt="AI Engineer Destination Robot"
                   className="h-full w-full object-contain drop-shadow-[0_16px_24px_rgba(109,40,217,0.3)]"

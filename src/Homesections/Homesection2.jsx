@@ -151,7 +151,7 @@ export default function HomeSection2() {
 
           {/* Center 3D AI Graduation Visual */}
           <div className="relative flex items-center justify-center py-2 lg:col-span-4">
-            <motion.img
+            <motion.img loading="lazy"
               src="/Nigapepic/what-you-will-gain-center.png"
               alt="AI Graduation Chip 3D Visual"
               animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
