@@ -96,14 +96,15 @@ export default function Footer() {
             {/* ── Programs col 2 ── */}
             <div className="col-span-1 lg:col-span-2 flex flex-col gap-4">
               <h3 className="text-[#14122b] font-bold relative inline-block pb-2 border-b-2 border-[#6d28d9]/30">
-                More Programs
+                Quick Links 
               </h3>
               <ul className="flex flex-col gap-3">
                 {[
-                  { label: "AI Literacy for Everyone", href: "/courses/ai-literacy-for-everyone" },
-                  { label: "NLP Professional", href: "/courses/nlp-professional" },
-                  { label: "Computer Vision Professional", href: "/courses/computer-vision-professional" },
-                  { label: "Deep Learning Professional", href: "/courses/deep-learning-professional" },
+                  { label: "Home", href: "https://www.nigape.com/" },
+                  { label: "About us", href: "https://www.nigape.com/about-us" },
+                  { label: "All courses", href: "https://www.nigape.com/courses" },
+                  { label: "Blogs", href: "https://www.nigape.com/blog" },
+                  { lable : "Contact us", href:"https://www.nigape.com/contact-us"}
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href}
@@ -188,7 +189,6 @@ export default function Footer() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="text-[#6d28d9] font-semibold">Online</span>
             </div>
           </div>
 
