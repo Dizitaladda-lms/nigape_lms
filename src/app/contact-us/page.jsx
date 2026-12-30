@@ -4,7 +4,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
-import Iridescence from '@/Homesections/bits/Iridescence.js';
+import { HelpCircle, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 
 
 // const navItems = [
@@ -284,226 +284,283 @@ export default function ContactPage() {
           ]
         }) }}
       />
-      {/* Background */}
-      <div className="fixed inset-0 -z-10 overflow-hidden">
-        <Iridescence
-          color={[1, 0.25, 0.92]}
-          mouseReact={false}
-          amplitude={0.1}
-          speed={1.0}
-        />
-      </div>
-      <div className="  absolute inset-0 -z-[1] bg-black/50 "></div>
+      <div className="min-h-screen bg-gradient-to-b from-[#faf8ff] via-[#f5f0ff] to-[#ede5ff] text-[#14122b]">
+        {/* HERO */}
+        <section className="relative overflow-hidden px-4 pb-10 pt-28 text-center sm:px-6 sm:pt-32">
+          <div
+            className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#c4b5fd]/35 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#ddd6fe]/45 blur-3xl"
+            aria-hidden="true"
+          />
 
+          <div className="relative mx-auto max-w-4xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-xs">
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Contact &amp; Admissions</span>
+            </span>
 
-      {/* HERO */}
-      <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 pt-32 sm:pt-36 pb-32 sm:pb-40 text-center">
-        <div className="w-full max-w-2xl sm:max-w-3xl md:max-w-4xl mx-auto">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="text-3xl xs:text-4xl sm:text-5xl md:text-7xl font-extrabold text-white mb-4 sm:mb-6 tracking-tight"
-          >
-            Contact NIGAPE for Generative AI & Prompt Engineering
-          </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mt-4 text-3xl font-black leading-tight tracking-tight text-[#14122b] sm:text-5xl lg:text-[3.25rem]"
+            >
+              Contact <span className="text-[#6d28d9]">NIGAPE</span> for Generative AI &amp; Prompt Engineering
+            </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 1 }}
-            className="text-base xs:text-lg md:text-xl text-white leading-relaxed max-w-xl sm:max-w-3xl mx-auto"
-          >
-            Have questions about our Generative AI and Prompt Engineering courses in Delhi? Contact our team for course fees, batches, syllabus, admission, registration, training details, and career guidance.
-          </motion.p>
-        </div>
-      </section>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+              className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4b4866] sm:text-lg"
+            >
+              Have questions about our Generative AI and Prompt Engineering courses in Delhi? Reach out for course fees, batches, syllabus, admissions, and career guidance.
+            </motion.p>
 
-      {/* CONTACT SECTION */}
-      <section className="px-2 xs:px-4 sm:px-6 pb-20 sm:pb-32 bg-black/95 pt-10 sm:pt-20">
-        <div className="max-w-4xl sm:max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-16">
+            {/* Quick Contact Pills */}
+            <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+              <a
+                href="tel:+917428114918"
+                className="flex items-center justify-center gap-3 rounded-2xl border border-purple-200 bg-white/95 p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-[#6d28d9]/50 hover:shadow-md"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="text-left">
+                  <span className="block text-[11px] font-bold tracking-wider text-[#64748b] uppercase">Call Us</span>
+                  <span className="text-sm font-extrabold text-[#14122b]">+91 74281 14918</span>
+                </div>
+              </a>
 
-          {/* LEFT: FORM */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-8 sm:space-y-10"
-          >
-            <div>
-              <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 sm:mb-4">
-                We’re happy to help!
-              </h2>
-              <p className="text-pink-200/85 text-base xs:text-lg leading-relaxed">
-                Share your background and goals, and we’ll suggest the right NIGAPE learning path.
-              </p>
+              <a
+                href="mailto:info@nigape.com"
+                className="flex items-center justify-center gap-3 rounded-2xl border border-purple-200 bg-white/95 p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-[#6d28d9]/50 hover:shadow-md"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="text-left">
+                  <span className="block text-[11px] font-bold tracking-wider text-[#64748b] uppercase">Email Us</span>
+                  <span className="text-sm font-extrabold text-[#14122b]">info@nigape.com</span>
+                </div>
+              </a>
+
+              <div className="flex items-center justify-center gap-3 rounded-2xl border border-purple-200 bg-white/95 p-4 shadow-xs">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="text-left">
+                  <span className="block text-[11px] font-bold tracking-wider text-[#64748b] uppercase">Campus</span>
+                  <span className="text-sm font-extrabold text-[#14122b]">GK2, New Delhi</span>
+                </div>
+              </div>
             </div>
+          </div>
+        </section>
 
-            <form className="space-y-5 sm:space-y-7" onSubmit={handleSubmit}>
-              <div>
+        {/* CONTACT SECTION */}
+        <section className="px-4 pb-20 pt-6 sm:px-6">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            {/* LEFT: FORM CARD (7 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="rounded-3xl border border-purple-200 bg-white p-6 shadow-[0_20px_50px_rgba(109,40,217,0.12)] sm:p-8 lg:col-span-7"
+            >
+              <div className="mb-6">
+                <h2 className="text-2xl font-extrabold text-[#14122b] sm:text-3xl">
+                  We’re happy to <span className="text-[#6d28d9]">help!</span>
+                </h2>
+                <p className="mt-1.5 text-sm text-[#4b4866] sm:text-base">
+                  Share your background and goals, and we’ll suggest the right NIGAPE learning path.
+                </p>
+              </div>
+
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="* Your Name"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      className={`w-full rounded-xl border bg-[#faf8ff] px-4 py-3.5 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 ${formErrors.name ? 'border-rose-400' : 'border-purple-200'}`}
+                    />
+                    {formErrors.name && <p className="mt-1 text-xs font-medium text-rose-600">{formErrors.name}</p>}
+                  </div>
+
+                  <div>
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="* Your Email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      className={`w-full rounded-xl border bg-[#faf8ff] px-4 py-3.5 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 ${formErrors.email ? 'border-rose-400' : 'border-purple-200'}`}
+                    />
+                    {formErrors.email && <p className="mt-1 text-xs font-medium text-rose-600">{formErrors.email}</p>}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <input
+                      type="tel"
+                      name="phone"
+                      placeholder="* Phone Number"
+                      required
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={10}
+                      value={formData.phone}
+                      onChange={(e) => { const v = e.target.value.replace(/\D/g, ''); handleChange({ target: { name: 'phone', value: v } }); }}
+                      className={`w-full rounded-xl border bg-[#faf8ff] px-4 py-3.5 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 ${formErrors.phone ? 'border-rose-400' : 'border-purple-200'}`}
+                    />
+                    {formErrors.phone && <p className="mt-1 text-xs font-medium text-rose-600">{formErrors.phone}</p>}
+                  </div>
+
+                  <select
+                    name="course"
+                    value={formData.course}
+                    onChange={handleChange}
+                    className={`w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3.5 text-sm transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 ${formData.course ? 'text-[#14122b]' : 'text-[#64748b]'}`}
+                  >
+                    <option value="" className="bg-white text-[#64748b]">Course Interested In (optional)</option>
+                    {courseOptions.map((c) => (
+                      <option key={c} value={c} className="bg-white text-[#14122b]">{c}</option>
+                    ))}
+                  </select>
+                </div>
+
                 <input
                   type="text"
-                  name="name"
-                  placeholder="* Your Name"
-                  required
-                  value={formData.name}
+                  name="city"
+                  placeholder="City"
+                  value={formData.city}
                   onChange={handleChange}
-                  className={`w-full px-4 sm:px-6 py-4 sm:py-5 bg-white/10 border rounded-xl text-white placeholder-pink-300/70 focus:outline-none focus:border-pink-400 focus:bg-white/15 transition-all duration-300 backdrop-blur-sm text-base sm:text-lg ${formErrors.name ? 'border-red-400' : 'border-pink-500/30'}`}
+                  className="w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3.5 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
                 />
-                {formErrors.name && <p className="text-red-400 text-xs mt-1">{formErrors.name}</p>}
-              </div>
 
-              <div>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="* Your Email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className={`w-full px-4 sm:px-6 py-4 sm:py-5 bg-white/10 border rounded-xl text-white placeholder-pink-300/70 focus:outline-none focus:border-pink-400 focus:bg-white/15 transition-all duration-300 backdrop-blur-sm text-base sm:text-lg ${formErrors.email ? 'border-red-400' : 'border-pink-500/30'}`}
-                />
-                {formErrors.email && <p className="text-red-400 text-xs mt-1">{formErrors.email}</p>}
-              </div>
+                <div>
+                  <textarea
+                    rows={4}
+                    name="message"
+                    placeholder="Tell us about your current background and AI career goal... *"
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    className={`w-full resize-none rounded-xl border bg-[#faf8ff] px-4 py-3.5 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 ${formErrors.message ? 'border-rose-400' : 'border-purple-200'}`}
+                  />
+                  {formErrors.message && <p className="mt-1 text-xs font-medium text-rose-600">{formErrors.message}</p>}
+                </div>
 
-              <div>
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="* Phone Number"
-                  required
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  maxLength={10}
-                  value={formData.phone}
-                  onChange={(e) => { const v = e.target.value.replace(/\D/g, ''); handleChange({ target: { name: 'phone', value: v } }); }}
-                  className={`w-full px-4 sm:px-6 py-4 sm:py-5 bg-white/10 border rounded-xl text-white placeholder-pink-300/70 focus:outline-none focus:border-pink-400 focus:bg-white/15 transition-all duration-300 backdrop-blur-sm text-base sm:text-lg ${formErrors.phone ? 'border-red-400' : 'border-pink-500/30'}`}
-                />
-                {formErrors.phone && <p className="text-red-400 text-xs mt-1">{formErrors.phone}</p>}
-              </div>
-
-              <select
-                name="course"
-                value={formData.course}
-                onChange={handleChange}
-                className={`w-full px-4 sm:px-6 py-4 sm:py-5 bg-black/80 border rounded-xl focus:outline-none focus:border-pink-400 transition-all duration-300 backdrop-blur-sm text-base sm:text-lg ${formData.course ? 'text-white' : 'text-pink-300/70'} border-pink-500/30`}
-              >
-                <option value="" className="text-gray-400 bg-black">Course Interested In (optional)</option>
-                {courseOptions.map((c) => (
-                  <option key={c} value={c} className="bg-black text-white">{c}</option>
-                ))}
-              </select>
-
-              <input
-                type="text"
-                name="city"
-                placeholder="City"
-                value={formData.city}
-                onChange={handleChange}
-                className="w-full px-4 sm:px-6 py-4 sm:py-5 bg-white/10 border border-pink-500/30 rounded-xl text-white placeholder-pink-300/70 focus:outline-none focus:border-pink-400 focus:bg-white/15 transition-all duration-300 backdrop-blur-sm text-base sm:text-lg"
-              />
-
-              <div>
-                <textarea
-                  rows={5}
-                  name="message"
-                  placeholder="Tell us about your current background and AI career goal... *"
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  className={`w-full px-4 sm:px-6 py-4 sm:py-5 bg-white/10 border rounded-xl text-white placeholder-pink-300/70 focus:outline-none focus:border-pink-400 focus:bg-white/15 transition-all duration-300 resize-none backdrop-blur-sm text-base sm:text-lg ${formErrors.message ? 'border-red-400' : 'border-pink-500/30'}`}
-                />
-                {formErrors.message && <p className="text-red-400 text-xs mt-1">{formErrors.message}</p>}
-              </div>
-
-              {submitState.status !== "idle" && (
-                <p
-                  className={`text-sm ${submitState.status === "success" ? "text-green-300" : submitState.status === "error" ? "text-red-300" : "text-pink-100"}`}
-                >
-                  {submitState.message}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={submitState.status === "submitting"}
-                className="w-full py-4 sm:py-5 bg-gradient-to-r from-pink-600 to-purple-700 hover:from-pink-500 hover:to-purple-600 text-white font-bold text-base sm:text-lg rounded-xl transition-all duration-300 shadow-lg shadow-pink-600/30 hover:shadow-pink-600/50"
-              >
-                {submitState.status === "submitting" ? "Submitting..." : "Request Counseling Call"}
-              </button>
-            </form>
-          </motion.div>
-
-          {/* RIGHT: INFO */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-10 sm:space-y-16 text-white"
-          >
-            {/* FAQ */}
-            <div>
-              <h3 className="text-xl xs:text-2xl md:text-3xl font-bold text-pink-400 mb-3 sm:mb-5">
-                FAQs
-              </h3>
-              <p className="text-pink-100/90 text-sm xs:text-base leading-relaxed">
-                Have a quick question?
-                Check our FAQs for instant guidance on courses, eligibility, and placements.
-              </p>
-              <Link
-                href="/#faq"
-                className="inline-block mt-3 sm:mt-5 text-cyan-400 hover:text-cyan-300 font-medium underline underline-offset-4 transition"
-              >
-                View FAQs →
-              </Link>
-            </div>
-
-            {/* OFFICE */}
-            <div>
-              <h3 className="text-xl xs:text-2xl md:text-3xl font-bold text-pink-400 mb-3 sm:mb-5">
-                Campus Address
-              </h3>
-              <p className="text-pink-100/90 text-sm xs:text-base leading-relaxed">
-                Spacetime GK2,<br />
-                near Savitri Cinema Complex,<br />
-                New Delhi, Delhi 110048, India
-              </p>
-            </div>
-
-            {/* SOCIALS */}
-            <div>
-              <h3 className="text-xl xs:text-2xl md:text-3xl font-bold text-pink-400 mb-4 sm:mb-6">
-                Follow Us
-              </h3>
-              <div className="flex gap-3 sm:gap-5">
-                {socials.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    title={social.name}
-                    className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white/10 border border-pink-500/40 flex items-center justify-center text-[#FF40EB] hover:bg-pink-500/20 hover:border-pink-400 transition-all duration-300"
+                {submitState.status !== "idle" && (
+                  <p
+                    className={`text-sm font-semibold ${submitState.status === "success" ? "text-emerald-600" : submitState.status === "error" ? "text-rose-600" : "text-[#4b4866]"}`}
                   >
-                    {social.icon}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+                    {submitState.message}
+                  </p>
+                )}
 
-      {/* GLOBAL FONT */}
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-        body {
-          font-family: 'Inter', sans-serif;
-        }
-      `}</style>
+                <button
+                  type="submit"
+                  disabled={submitState.status === "submitting"}
+                  className="w-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition hover:brightness-110 disabled:opacity-60 sm:text-base"
+                >
+                  {submitState.status === "submitting" ? "Submitting..." : "Request Counseling Call →"}
+                </button>
+              </form>
+            </motion.div>
+
+            {/* RIGHT: CAMPUS INFO, MAP, FAQ & SOCIALS (5 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="space-y-6 lg:col-span-5"
+            >
+              {/* Campus Address + Map */}
+              <div className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-extrabold text-[#14122b]">Campus Address</h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[#4b4866]">
+                  Spacetime GK2, near Savitri Cinema Complex,<br />
+                  New Delhi, Delhi 110048, India
+                </p>
+
+                <div className="mt-4 overflow-hidden rounded-2xl border border-purple-200">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.9308349192866!2d77.23825707549749!3d28.54179857571441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce31a443269bd%3A0x3439cdd587d60b18!2sNational%20Institute%20of%20Generative%20Ai%20%26%20Prompt%20Engineering!5e0!3m2!1sen!2sin!4v1790837393023!5m2!1sen!2sin"
+                    width="100%"
+                    height="200"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    title="NIGAPE Campus Map"
+                    className="w-full"
+                  />
+                </div>
+              </div>
+
+              {/* Quick FAQ Card */}
+              <div className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                    <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-extrabold text-[#14122b]">FAQs</h3>
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#4b4866]">
+                  Have a quick question? Check our FAQs for instant guidance on courses, eligibility, and placements.
+                </p>
+                <Link
+                  href="/#faq"
+                  className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#6d28d9] hover:underline"
+                >
+                  View FAQs →
+                </Link>
+              </div>
+
+              {/* Socials */}
+              <div className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+                <h3 className="text-lg font-extrabold text-[#14122b]">Follow Us</h3>
+                <p className="mt-1 text-xs text-[#4b4866]">
+                  Stay connected for AI workshops, student projects &amp; batch updates.
+                </p>
+                <div className="mt-4 flex gap-3">
+                  {socials.map((social) => (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.name}
+                      title={social.name}
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-200 bg-purple-50 text-[#6d28d9] transition hover:scale-105 hover:bg-[#6d28d9] hover:text-white"
+                    >
+                      {social.icon}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }
