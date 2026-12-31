@@ -1,14 +1,25 @@
 import Link from "next/link";
 import { GraduationCap, Play } from "lucide-react";
-import HeroRobotScene from "@/Homesections/HeroRobotScene";
 
 export default function Homee() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#faf8ff] via-[#f4eeff] to-[#ebe2ff] text-[#14122b]">
+    <section className="relative min-h-screen w-full overflow-hidden bg-[#eef3ff] text-[#14122b]">
+      {/* Full-Bleed AI Robot & Hologram Background Image (Desktop & Tablet) */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <img
+          src="/Nigapepic/course-hero-bg.jpg"
+          alt=""
+          className="hidden h-full w-full object-cover object-right lg:block lg:object-[65%_center]"
+        />
+        {/* Soft Shadow / Readability Backdrop behind Left Text Area */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#f8faff]/95 via-[#f4f7ff]/85 to-transparent lg:w-[62%]" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#faf8ff] to-transparent" />
+      </div>
+
       <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-12 pt-20 sm:px-8 sm:pb-14 sm:pt-28 lg:pt-32">
-        <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column (Below Robot on Mobile, Left on Desktop): Headline, Description, CTAs, Feature Pills */}
-          <div className="order-2 space-y-5 lg:order-1 lg:col-span-6 lg:space-y-6">
+        <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column: Headline, Description, CTAs, Authorised By (with soft backdrop shadow for crisp readability) */}
+          <div className="order-2 space-y-5 rounded-3xl bg-white/65 p-5 shadow-[0_20px_60px_rgba(20,18,43,0.12)] backdrop-blur-md lg:order-1 lg:col-span-6 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none lg:space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-100/80 px-4 py-1.5 text-xs font-bold tracking-wider text-[#6d28d9] uppercase shadow-sm">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
               <span>AI Institute for Students</span>
@@ -46,14 +57,14 @@ export default function Homee() {
             <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 href="?enroll=1"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition hover:scale-[1.03] hover:brightness-110 sm:text-base"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.38)] transition-all duration-300 hover:scale-105 hover:shadow-[0_16px_36px_rgba(109,40,217,0.5)] hover:brightness-110 sm:text-base"
               >
                 <span>Enroll Now</span>
                 <span aria-hidden="true">&rarr;</span>
               </Link>
               <Link
                 href="/courses"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full border-2 border-[#6d28d9]/35 bg-white/80 px-6 py-3 text-sm font-bold text-[#1e1b4b] shadow-sm backdrop-blur-sm transition hover:border-[#6d28d9] hover:bg-purple-50 sm:text-base"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full border-2 border-[#6d28d9]/40 bg-white/95 px-6 py-3 text-sm font-bold text-[#1e1b4b] shadow-md backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-[#6d28d9] hover:bg-purple-50 hover:shadow-lg sm:text-base"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#6d28d9] text-[#6d28d9]">
                   <Play className="h-3 w-3 fill-current" aria-hidden="true" />
@@ -129,9 +140,15 @@ export default function Homee() {
             </div>
           </div>
 
-          {/* Right Column (Top on Mobile, Right on Desktop): Animated Robot, Pedestal & Orbiting Tools */}
+          {/* Right Column: Mobile Banner Image (< lg) + Open Window for Background Robot on Desktop (lg+) */}
           <div className="order-1 lg:order-2 lg:col-span-6">
-            <HeroRobotScene />
+            <div className="overflow-hidden rounded-3xl border-2 border-white bg-white p-1.5 shadow-[0_18px_44px_rgba(109,40,217,0.18)] lg:hidden">
+              <img
+                src="/Nigapepic/course-hero-bg.jpg"
+                alt="NIGAPE AI Robot Learning Workspace"
+                className="aspect-video w-full rounded-2xl object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>
