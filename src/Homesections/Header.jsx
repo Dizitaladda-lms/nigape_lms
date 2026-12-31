@@ -523,24 +523,26 @@ export default function Header() {
 
       {/* MOBILE TOPBAR — bare, no pill, only on < sm */}
       <div
-        className={`fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-2 sm:hidden backdrop-blur-md border-b ${
+        className={`fixed top-0 left-0 right-0 z-40 flex items-center justify-between gap-2 px-3.5 py-2 sm:hidden backdrop-blur-md border-b ${
           isLightHeader
-            ? "bg-white/90 border-purple-200/70"
+            ? "bg-white/95 border-purple-200/70"
             : "bg-black/40 border-white/10"
         }`}
       >
         {/* Logo */}
-        <Link href="/">
+        <Link href="/" className="shrink-0">
           <img
             src="/Nigapepic/nigape.svg"
             alt="Nigape Logo"
-            className={`h-16 w-auto object-contain${isBlogPage ? " blog-page-logo" : isLightHeader ? " brightness-0 opacity-90" : ""}`}
+            className={`h-11 w-auto object-contain${isBlogPage ? " blog-page-logo" : isLightHeader ? " brightness-0 opacity-90" : ""}`}
           />
         </Link>
 
         {/* Right tools (Country Selector + Hamburger) */}
-        <div className="flex items-center gap-2">
-          <CountrySelector />
+        <div className="flex min-w-0 items-center gap-1.5">
+          <div className="max-w-[165px]">
+            <CountrySelector />
+          </div>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}

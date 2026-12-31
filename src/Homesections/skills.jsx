@@ -303,7 +303,10 @@ export default function AIJobsSection() {
           </div>
 
           {/* Interactive SVG Area Chart */}
-          <div className="overflow-x-auto">
+          <p className="mb-2 text-right text-[11px] font-semibold text-[#6d28d9] sm:hidden">
+            Swipe chart →
+          </p>
+          <div className="overflow-x-auto pb-2">
             <div className="min-w-[680px]">
               <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full overflow-visible">
                 <defs>
