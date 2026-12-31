@@ -530,11 +530,11 @@ export default function Header() {
         }`}
       >
         {/* Logo */}
-        <Link href="/" className="shrink-0">
+        <Link href="/" className="flex h-12 shrink-0 items-center overflow-hidden">
           <img
             src="/Nigapepic/nigape.svg"
             alt="Nigape Logo"
-            className={`h-11 w-auto object-contain${isBlogPage ? " blog-page-logo" : isLightHeader ? " brightness-0 opacity-90" : ""}`}
+            className={`h-[88px] w-auto object-contain${isBlogPage ? " blog-page-logo" : isLightHeader ? " brightness-0 opacity-90" : ""}`}
           />
         </Link>
 

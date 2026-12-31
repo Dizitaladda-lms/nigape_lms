@@ -344,7 +344,7 @@ const Marquee = () => {
             key={`${tool}-${i}`}
             title={tool}
             aria-label={tool}
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-purple-200/80 bg-[#faf8ff] shadow-sm sm:h-16 sm:w-16"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-none border border-purple-200/80 bg-[#faf8ff] shadow-sm sm:h-16 sm:w-16"
           >
             <ToolLogoSvg name={tool} className="h-7 w-7 sm:h-8 sm:w-8" />
           </div>
@@ -398,7 +398,7 @@ const CourseCard = ({ course }) => {
             </div>
             {(course.rating >= 4.7 || course.students > 1000) && (
               <div className="flex items-center justify-start">
-                <span className="rounded-full bg-[#6d28d9] px-3 py-1 text-xs font-semibold text-white">Bestseller</span>
+                <span className="rounded-none bg-[#6d28d9] px-3 py-1 text-xs font-semibold text-white">Bestseller</span>
               </div>
             )}
           </div>
@@ -507,24 +507,24 @@ export default function CoursesPage() {
             <div className="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start lg:gap-5">
               <Link
                 href="?enroll=1"
-                className="w-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3 text-center text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:w-auto md:text-base"
+                className="w-full rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3 text-center text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:w-auto md:text-base"
               >
                 Enroll Now
               </Link>
               <a
                 href="#all-programs"
-                className="w-full rounded-full border-2 border-[#6d28d9]/40 bg-white px-7 py-3 text-center text-sm font-bold text-[#6d28d9] transition-all duration-300 hover:bg-purple-50 sm:w-auto md:text-base"
+                className="w-full rounded-none border-2 border-[#6d28d9]/40 bg-white px-7 py-3 text-center text-sm font-bold text-[#6d28d9] transition-all duration-300 hover:bg-purple-50 sm:w-auto md:text-base"
               >
                 Explore Our Courses
               </a>
             </div>
           </div>
           <div className="flex w-full justify-center lg:order-1">
-            <div className="w-full max-w-xs overflow-hidden rounded-3xl border border-purple-200 bg-white p-2 shadow-[0_20px_50px_rgba(109,40,217,0.14)] sm:max-w-sm md:max-w-md lg:max-w-lg">
+            <div className="w-full max-w-xs overflow-hidden rounded-none border border-purple-200 bg-white p-2 shadow-[0_20px_50px_rgba(109,40,217,0.14)] sm:max-w-sm md:max-w-md lg:max-w-lg">
               <img loading="lazy"
                 src="/group/newgroup.jpeg"
                 alt="NIGAPE Team"
-                className="h-[220px] w-full rounded-2xl object-cover object-center sm:h-[360px] md:h-[440px]"
+                className="h-[220px] w-full rounded-none object-cover object-center sm:h-[360px] md:h-[440px]"
               />
             </div>
           </div>
@@ -560,7 +560,7 @@ export default function CoursesPage() {
                     type="button"
                     onClick={() => setActiveTrack(track.id)}
                     aria-pressed={isActive}
-                    className={`flex flex-col items-start justify-between rounded-2xl border p-4 text-left transition-all duration-300 ${
+                    className={`flex flex-col items-start justify-between rounded-none border p-4 text-left transition-all duration-300 ${
                       isActive
                         ? "border-[#6d28d9] bg-white ring-4 ring-purple-200/80 shadow-[0_14px_34px_rgba(109,40,217,0.16)]"
                         : "border-purple-200/80 bg-white/80 shadow-sm hover:border-purple-300 hover:bg-white"
@@ -568,7 +568,7 @@ export default function CoursesPage() {
                   >
                     <div className="mb-2 flex w-full items-center justify-between gap-2">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
+                        className={`rounded-none px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
                           isActive
                             ? "bg-[#6d28d9] text-white"
                             : "bg-purple-100 text-[#6d28d9]"
@@ -600,7 +600,7 @@ export default function CoursesPage() {
                       placeholder="Search courses..."
                       value={searchQuery}
                       onChange={(e) => handleSearchChange(e.target.value)}
-                      className="w-full rounded-xl border border-purple-200 bg-white px-5 py-3 text-sm text-[#14122b] placeholder-[#64748b] shadow-sm transition-all focus:border-[#6d28d9] focus:outline-none focus:ring-2 focus:ring-purple-300/60"
+                      className="w-full rounded-none border border-purple-200 bg-white px-5 py-3 text-sm text-[#14122b] placeholder-[#64748b] shadow-sm transition-all focus:border-[#6d28d9] focus:outline-none focus:ring-2 focus:ring-purple-300/60"
                     />
                     <svg className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -609,7 +609,7 @@ export default function CoursesPage() {
                   <button
                     type="button"
                     onClick={toggleFilters}
-                    className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-300 ${
+                    className={`flex items-center gap-2 whitespace-nowrap rounded-none px-5 py-3 text-sm font-semibold transition-all duration-300 ${
                       showFilters
                         ? "bg-[#6d28d9] text-white shadow-lg shadow-purple-500/30"
                         : "border border-purple-200 bg-white text-[#6d28d9] shadow-sm hover:bg-purple-50"
@@ -623,7 +623,7 @@ export default function CoursesPage() {
                 </div>
 
                 {showFilters && (
-                  <div className="rounded-xl border border-purple-200 bg-white p-5 shadow-md">
+                  <div className="rounded-none border border-purple-200 bg-white p-5 shadow-md">
                     <div className="mb-5">
                       <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#64748b]">Category</h3>
                       <div className="flex flex-wrap gap-2">
@@ -632,7 +632,7 @@ export default function CoursesPage() {
                             key={cat.id}
                             type="button"
                             onClick={() => handleCategoryChange(cat.id)}
-                            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-300 ${
+                            className={`rounded-none px-3 py-1.5 text-xs font-medium transition-all duration-300 ${
                               selectedCategory === cat.id
                                 ? "bg-[#6d28d9] text-white shadow-sm"
                                 : "border border-purple-200 bg-purple-50 text-[#4b4866] hover:bg-purple-100"
@@ -651,7 +651,7 @@ export default function CoursesPage() {
                             key={dur.id}
                             type="button"
                             onClick={() => handleDurationChange(dur.id)}
-                            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-300 ${
+                            className={`rounded-none px-3 py-1.5 text-xs font-medium transition-all duration-300 ${
                               selectedDuration === dur.id
                                 ? "bg-[#6d28d9] text-white shadow-sm"
                                 : "border border-purple-200 bg-purple-50 text-[#4b4866] hover:bg-purple-100"
@@ -680,7 +680,7 @@ export default function CoursesPage() {
                     <button
                       type="button"
                       onClick={handleClearFilters}
-                      className="mt-4 rounded-lg border border-[#6d28d9] px-6 py-2 font-semibold text-[#6d28d9] transition-all hover:bg-purple-50"
+                      className="mt-4 rounded-none border border-[#6d28d9] px-6 py-2 font-semibold text-[#6d28d9] transition-all hover:bg-purple-50"
                     >
                       Clear all filters
                     </button>
@@ -695,8 +695,8 @@ export default function CoursesPage() {
               const meta = TRACK_META[activeTrack];
               return (
                 <div className="mx-auto max-w-7xl">
-                  <div className="mb-8 rounded-3xl border border-purple-200 bg-white p-6 text-center shadow-[0_14px_38px_rgba(109,40,217,0.09)] sm:p-10">
-                    <span className="inline-block rounded-full border border-purple-200 bg-purple-100 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
+                  <div className="mb-8 rounded-none border border-purple-200 bg-white p-6 text-center shadow-[0_14px_38px_rgba(109,40,217,0.09)] sm:p-10">
+                    <span className="inline-block rounded-none border border-purple-200 bg-purple-100 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
                       {currentTrack?.badge}
                     </span>
                     <h3 className="mt-3 text-2xl font-extrabold text-[#14122b] sm:text-3xl">
@@ -708,13 +708,13 @@ export default function CoursesPage() {
 
                     {meta && (
                       <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
-                        <span className="rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1.5 text-[#5b21b6]">
+                        <span className="rounded-none border border-purple-200 bg-purple-50 px-3.5 py-1.5 text-[#5b21b6]">
                           For: {meta.productFor}
                         </span>
-                        <span className="rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1.5 text-[#5b21b6]">
+                        <span className="rounded-none border border-purple-200 bg-purple-50 px-3.5 py-1.5 text-[#5b21b6]">
                           {meta.totalStages}
                         </span>
-                        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-emerald-700">
+                        <span className="rounded-none border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-emerald-700">
                           Mission: {meta.mission}
                         </span>
                       </div>
@@ -741,7 +741,7 @@ export default function CoursesPage() {
                           <div className="flex flex-1 flex-col justify-between p-6">
                           <div>
                             <div className="mb-3 flex items-center justify-between gap-2">
-                              <span className="rounded-full bg-[#6d28d9] px-3 py-1 text-xs font-bold text-white">
+                              <span className="rounded-none bg-[#6d28d9] px-3 py-1 text-xs font-bold text-white">
                                 {prog.programNumber}
                               </span>
                               <span className="text-xs font-semibold text-[#6d28d9]">
@@ -809,13 +809,13 @@ export default function CoursesPage() {
                           <div className="mt-auto flex items-center gap-2">
                             <Link
                               href={`/programs/${prog.slug}`}
-                              className="flex-1 rounded-full border border-purple-300 bg-purple-50 py-2.5 text-center text-xs font-bold text-[#6d28d9] transition hover:bg-purple-100"
+                              className="flex-1 rounded-none border border-purple-300 bg-purple-50 py-2.5 text-center text-xs font-bold text-[#6d28d9] transition hover:bg-purple-100"
                             >
                               View Details →
                             </Link>
                             <Link
                               href="?enroll=1"
-                              className="flex-1 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-2.5 text-center text-xs font-bold text-white shadow-md transition hover:brightness-110"
+                              className="flex-1 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-2.5 text-center text-xs font-bold text-white shadow-md transition hover:brightness-110"
                             >
                               Enroll Now →
                             </Link>
@@ -825,18 +825,18 @@ export default function CoursesPage() {
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-3xl border border-purple-200 bg-white p-10 text-center shadow-sm">
+                    <div className="rounded-none border border-purple-200 bg-white p-10 text-center shadow-sm">
                       <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
                         <Link
                           href="?enroll=1"
-                          className="rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3 text-sm font-bold text-white transition hover:scale-105"
+                          className="rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3 text-sm font-bold text-white transition hover:scale-105"
                         >
                           Request Curriculum &amp; Details
                         </Link>
                         <button
                           type="button"
                           onClick={() => setActiveTrack("certification")}
-                          className="rounded-full border border-purple-300 bg-purple-50 px-7 py-3 text-sm font-semibold text-[#6d28d9] transition hover:bg-purple-100"
+                          className="rounded-none border border-purple-300 bg-purple-50 px-7 py-3 text-sm font-semibold text-[#6d28d9] transition hover:bg-purple-100"
                         >
                           View Certification Courses
                         </button>

@@ -57,10 +57,10 @@ export default function StudentReviewVideos() {
 
   return (
     <section className="relative bg-gradient-to-b from-white via-[#f8f5ff] to-[#f3edff] px-5 py-14 text-[#14122b] sm:px-8 sm:py-16">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-8 text-center sm:mb-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.2em] text-[#6d28d9] uppercase shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.2em] text-[#6d28d9] uppercase shadow-sm">
             <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Student Reviews</span>
           </span>
@@ -88,7 +88,7 @@ export default function StudentReviewVideos() {
             {[...REVIEW_VIDEOS, ...REVIEW_VIDEOS].map((item, idx) => (
               <article
                 key={`${item.id}-${idx}`}
-                className="w-[240px] shrink-0 overflow-hidden rounded-3xl border border-purple-200/80 bg-black shadow-[0_14px_36px_rgba(109,40,217,0.14)] sm:w-[260px]"
+                className="w-[240px] shrink-0 overflow-hidden rounded-none border border-purple-200/80 bg-black shadow-[0_14px_36px_rgba(109,40,217,0.14)] sm:w-[260px]"
               >
                 <video
                   src={item.src}
@@ -112,7 +112,7 @@ export default function StudentReviewVideos() {
               type="button"
               onClick={() => nudgeScroll(-1)}
               aria-label="Previous student review video"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -123,7 +123,7 @@ export default function StudentReviewVideos() {
               type="button"
               onClick={() => nudgeScroll(1)}
               aria-label="Next student review video"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -135,7 +135,7 @@ export default function StudentReviewVideos() {
           {REVIEW_VIDEOS.map((item) => (
             <article
               key={item.id}
-              className="overflow-hidden rounded-3xl border border-purple-200/80 bg-black shadow-[0_16px_42px_rgba(109,40,217,0.12)] transition-transform duration-300 hover:-translate-y-1"
+              className="overflow-hidden rounded-none border border-purple-200/80 bg-black shadow-[0_16px_42px_rgba(109,40,217,0.12)] transition-transform duration-300 hover:-translate-y-1"
             >
               <video
                 src={item.src}

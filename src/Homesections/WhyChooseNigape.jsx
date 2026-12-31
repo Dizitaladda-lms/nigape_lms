@@ -55,12 +55,12 @@ const WHY_CARDS = [
 export default function WhyChooseNigape() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f8f5ff] to-[#f3edff] px-5 py-16 text-[#14122b] sm:px-8">
-      <div className="relative z-10 mx-auto max-w-[1400px]">
+      <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header with centered pill badge and horizontal lines */}
         <div className="mb-12 text-center">
           <div className="mx-auto mb-4 flex max-w-md items-center justify-center gap-3">
             <span className="h-px flex-1 bg-purple-200" />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-[11px] font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-[11px] font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
               <Star className="h-3.5 w-3.5 fill-[#6d28d9] text-[#6d28d9]" aria-hidden="true" />
               <span>Why Choose NIGAPE</span>
             </span>
@@ -97,11 +97,11 @@ export default function WhyChooseNigape() {
           {WHY_CARDS.map((card) => (
             <article
               key={card.num}
-              className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-3xl border border-purple-100 bg-white/95 p-6 shadow-[0_12px_34px_rgba(109,40,217,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 hover:shadow-[0_18px_44px_rgba(109,40,217,0.15)]"
+              className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-none border border-purple-100 bg-white/95 p-6 shadow-[0_12px_34px_rgba(109,40,217,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 hover:shadow-[0_18px_44px_rgba(109,40,217,0.15)]"
             >
               {/* Left Content */}
               <div className="relative z-10 flex min-w-0 flex-1 flex-col items-start">
-                <span className="inline-flex items-center justify-center rounded-full bg-[#6d28d9] px-3 py-0.5 text-xs font-extrabold text-white shadow-sm">
+                <span className="inline-flex items-center justify-center rounded-none bg-[#6d28d9] px-3 py-0.5 text-xs font-extrabold text-white shadow-sm">
                   {card.num}
                 </span>
 
@@ -115,7 +115,7 @@ export default function WhyChooseNigape() {
 
                 <Link
                   href={card.href}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_18px_rgba(109,40,217,0.25)] transition hover:brightness-110"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_18px_rgba(109,40,217,0.25)] transition hover:brightness-110"
                 >
                   <span>Explore More</span>
                   <span aria-hidden="true">&rarr;</span>

@@ -60,9 +60,9 @@ export default function ProgramEnquiryForm({ programTitle, trackLabel }) {
   };
 
   return (
-    <div className="rounded-3xl border border-purple-200 bg-white p-6 shadow-[0_24px_60px_rgba(109,40,217,0.16)] sm:p-7">
+    <div className="rounded-none border border-purple-200 bg-white p-6 shadow-[0_24px_60px_rgba(109,40,217,0.16)] sm:p-7">
       <div className="mb-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-[11px] font-bold tracking-wider text-[#6d28d9] uppercase">
+        <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-purple-50 px-3 py-1 text-[11px] font-bold tracking-wider text-[#6d28d9] uppercase">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Free Counseling &amp; Syllabus</span>
         </span>
@@ -86,7 +86,7 @@ export default function ProgramEnquiryForm({ programTitle, trackLabel }) {
             placeholder="Enter your name"
             value={formData.name}
             onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-            className="w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
+            className="w-full rounded-none border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
           />
         </div>
 
@@ -107,7 +107,7 @@ export default function ProgramEnquiryForm({ programTitle, trackLabel }) {
               const v = e.target.value.replace(/\D/g, "");
               setFormData((prev) => ({ ...prev, phone: v }));
             }}
-            className="w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
+            className="w-full rounded-none border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
           />
         </div>
 
@@ -120,7 +120,7 @@ export default function ProgramEnquiryForm({ programTitle, trackLabel }) {
             type="text"
             readOnly
             value={fullCourseName}
-            className="w-full cursor-default rounded-xl border border-purple-200 bg-purple-50/70 px-4 py-3 text-xs font-bold text-[#5b21b6] focus:outline-none sm:text-sm"
+            className="w-full cursor-default rounded-none border border-purple-200 bg-purple-50/70 px-4 py-3 text-xs font-bold text-[#5b21b6] focus:outline-none sm:text-sm"
           />
         </div>
 
@@ -134,7 +134,7 @@ export default function ProgramEnquiryForm({ programTitle, trackLabel }) {
             placeholder="you@example.com (optional)"
             value={formData.email}
             onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-            className="w-full rounded-xl border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
+            className="w-full rounded-none border border-purple-200 bg-[#faf8ff] px-4 py-3 text-sm text-[#14122b] placeholder-[#64748b] transition focus:border-[#6d28d9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
           />
         </div>
 
@@ -158,7 +158,7 @@ export default function ProgramEnquiryForm({ programTitle, trackLabel }) {
         <button
           type="submit"
           disabled={submitState.status === "submitting"}
-          className="w-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition hover:brightness-110 disabled:opacity-60"
+          className="w-full rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition hover:brightness-110 disabled:opacity-60"
         >
           {submitState.status === "submitting" ? "Submitting..." : "Request Call Back →"}
         </button>

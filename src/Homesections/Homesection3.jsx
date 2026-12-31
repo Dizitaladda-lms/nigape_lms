@@ -203,7 +203,7 @@ export default function NigapePlacements() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="flex items-center justify-center gap-4">
             <span className="hidden h-px w-24 bg-purple-200 sm:block md:w-36" aria-hidden="true" />
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#e5ddff] px-4 py-1.5 text-xs font-extrabold tracking-[0.16em] text-[#2e1065] uppercase shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-none bg-[#e5ddff] px-4 py-1.5 text-xs font-extrabold tracking-[0.16em] text-[#2e1065] uppercase shadow-sm">
               <Trophy className="h-3.5 w-3.5 text-[#5b21b6]" aria-hidden="true" />
               <span>Placements &amp; Career Outcomes</span>
             </span>
@@ -250,7 +250,7 @@ export default function NigapePlacements() {
 
           <div className="relative grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-4">
             {/* Left Wing Card */}
-            <div className="relative z-20 grid grid-cols-2 divide-x divide-purple-200/70 rounded-2xl border border-white/90 bg-gradient-to-b from-white/95 to-[#f7f4ff]/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.1)] backdrop-blur-md lg:col-span-4">
+            <div className="relative z-20 grid grid-cols-2 divide-x divide-purple-200/70 rounded-none border border-white/90 bg-gradient-to-b from-white/95 to-[#f7f4ff]/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.1)] backdrop-blur-md lg:col-span-4">
               <div className="flex flex-col items-center px-2 text-center">
                 <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
                   <Briefcase className="h-4 w-4" aria-hidden="true" />
@@ -286,7 +286,7 @@ export default function NigapePlacements() {
               </div>
 
               {/* Center 250+ Elevated Card */}
-              <div className="relative z-20 w-full max-w-[330px] rounded-[26px] border-2 border-white bg-gradient-to-b from-white to-[#f6f2ff] px-6 py-5 text-center shadow-[0_22px_50px_rgba(91,33,182,0.22)]">
+              <div className="relative z-20 w-full max-w-[330px] rounded-none border-2 border-white bg-gradient-to-b from-white to-[#f6f2ff] px-6 py-5 text-center shadow-[0_22px_50px_rgba(91,33,182,0.22)]">
                 <div className="flex items-center justify-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ede9fe] text-[#6d28d9]">
                     <Users className="h-7 w-7" aria-hidden="true" />
@@ -308,7 +308,7 @@ export default function NigapePlacements() {
             </div>
 
             {/* Right Wing Card */}
-            <div className="relative z-20 grid grid-cols-2 divide-x divide-purple-200/70 rounded-2xl border border-white/90 bg-gradient-to-b from-white/95 to-[#f7f4ff]/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.1)] backdrop-blur-md lg:col-span-4">
+            <div className="relative z-20 grid grid-cols-2 divide-x divide-purple-200/70 rounded-none border border-white/90 bg-gradient-to-b from-white/95 to-[#f7f4ff]/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.1)] backdrop-blur-md lg:col-span-4">
               <div className="flex flex-col items-center px-2 text-center">
                 <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
                   <Rocket className="h-4 w-4" aria-hidden="true" />
@@ -333,8 +333,8 @@ export default function NigapePlacements() {
           </div>
         </div>
 
-        {/* Auto-Scrolling Company Logos Pill Strip (No Arrows, No Dots) */}
-        <div className="relative mt-6 overflow-hidden rounded-full border border-white bg-white/95 py-4 shadow-[0_14px_40px_rgba(109,40,217,0.12)] backdrop-blur-md">
+        {/* Auto-Scrolling Company Logos Strip (No Arrows, No Dots) */}
+        <div className="relative mt-6 overflow-hidden rounded-none border border-white bg-white/95 py-4 shadow-[0_14px_40px_rgba(109,40,217,0.12)] backdrop-blur-md">
           {/* Soft Edge Fades */}
           <div
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent sm:w-20"

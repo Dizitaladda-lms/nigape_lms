@@ -175,7 +175,7 @@ export default function PopularCoursesGrid({ cards }) {
                       key={tool.name}
                       title={tool.name}
                       aria-label={tool.name}
-                      className="flex h-12 items-center justify-center rounded-2xl border border-purple-100 bg-[#faf8ff] shadow-[0_4px_12px_rgba(109,40,217,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-300 hover:bg-white hover:shadow-md"
+                      className="flex h-12 items-center justify-center rounded-none border border-purple-100 bg-[#faf8ff] shadow-[0_4px_12px_rgba(109,40,217,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-300 hover:bg-white hover:shadow-md"
                     >
                       <ToolLogoSvg name={tool.name} className="h-7 w-7" />
                     </div>
@@ -204,7 +204,7 @@ export default function PopularCoursesGrid({ cards }) {
                 <button
                   type="button"
                   onClick={() => openModal(card)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-purple-300 bg-purple-50 px-3 py-2 text-[11px] font-bold text-[#6d28d9] transition hover:bg-purple-100"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-none border border-purple-300 bg-purple-50 px-3 py-2 text-[11px] font-bold text-[#6d28d9] transition hover:bg-purple-100"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Brochure</span>
@@ -212,7 +212,7 @@ export default function PopularCoursesGrid({ cards }) {
 
                 <Link
                   href={card.href}
-                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-3 py-2 text-[11px] font-bold text-white shadow-[0_8px_20px_rgba(109,40,217,0.28)] transition hover:brightness-110"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-3 py-2 text-[11px] font-bold text-white shadow-[0_8px_20px_rgba(109,40,217,0.28)] transition hover:brightness-110"
                 >
                   <span>View Course</span>
                   <span aria-hidden="true">&rarr;</span>
@@ -229,7 +229,7 @@ export default function PopularCoursesGrid({ cards }) {
           type="button"
           onClick={() => slideCarousel(-1)}
           aria-label="Previous course"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
+          className="flex h-10 w-10 items-center justify-center rounded-none border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -240,7 +240,7 @@ export default function PopularCoursesGrid({ cards }) {
           type="button"
           onClick={() => slideCarousel(1)}
           aria-label="Next course"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
+          className="flex h-10 w-10 items-center justify-center rounded-none border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -254,17 +254,17 @@ export default function PopularCoursesGrid({ cards }) {
           aria-modal="true"
           aria-labelledby="brochure-modal-title"
         >
-          <div className="relative w-full max-w-md rounded-3xl border border-purple-200 bg-white p-6 text-[#14122b] shadow-2xl">
+          <div className="relative w-full max-w-md rounded-none border border-purple-200 bg-white p-6 text-[#14122b] shadow-2xl">
             <button
               type="button"
               onClick={closeModal}
               aria-label="Close modal"
-              className="absolute right-4 top-4 rounded-full p-1.5 text-gray-500 transition hover:bg-purple-50 hover:text-[#6d28d9]"
+              className="absolute right-4 top-4 rounded-none p-1.5 text-gray-500 transition hover:bg-purple-50 hover:text-[#6d28d9]"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <span className="inline-block rounded-full bg-purple-100 px-3 py-1 text-[11px] font-bold text-[#6d28d9] uppercase">
+            <span className="inline-block rounded-none bg-purple-100 px-3 py-1 text-[11px] font-bold text-[#6d28d9] uppercase">
               Download Course Brochure
             </span>
             <h3 id="brochure-modal-title" className="mt-2.5 text-xl font-extrabold leading-snug">
@@ -287,7 +287,7 @@ export default function PopularCoursesGrid({ cards }) {
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="mt-4 rounded-full bg-[#6d28d9] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#5b21b6]"
+                  className="mt-4 rounded-none bg-[#6d28d9] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#5b21b6]"
                 >
                   Done
                 </button>
@@ -341,7 +341,7 @@ export default function PopularCoursesGrid({ cards }) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>{submitting ? "Preparing Brochure..." : "Submit & Download Brochure"}</span>

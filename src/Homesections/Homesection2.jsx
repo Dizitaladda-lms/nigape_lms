@@ -50,10 +50,10 @@ function GainCard({ item }) {
   return (
     <Link
       href={item.href}
-      className="group relative flex items-center gap-4 rounded-2xl border border-white/95 border-l-4 border-l-[#7c3aed] bg-gradient-to-b from-white/95 to-[#f8f5ff]/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.09)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_46px_rgba(109,40,217,0.16)]"
+      className="group relative flex items-center gap-4 rounded-none border border-white/95 border-l-4 border-l-[#7c3aed] bg-gradient-to-b from-white/95 to-[#f8f5ff]/90 p-5 shadow-[0_14px_38px_rgba(109,40,217,0.09)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_46px_rgba(109,40,217,0.16)]"
     >
-      {/* Left Icon Circle */}
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#ede9fe] text-[#6d28d9] shadow-inner transition-transform duration-300 group-hover:scale-105">
+      {/* Left Icon Box */}
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9] shadow-inner transition-transform duration-300 group-hover:scale-105">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
 
@@ -70,9 +70,9 @@ function GainCard({ item }) {
         </p>
       </div>
 
-      {/* Right Arrow Pill */}
+      {/* Right Arrow Box */}
       <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f3e8ff] text-[#6d28d9] transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-[#6d28d9] group-hover:text-white"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-[#f3e8ff] text-[#6d28d9] transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-[#6d28d9] group-hover:text-white"
         aria-hidden="true"
       >
         <ArrowRight className="h-4 w-4" />
@@ -102,12 +102,12 @@ export default function HomeSection2() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-[1320px]">
+      <div className="relative mx-auto max-w-7xl">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <div className="flex items-center justify-center gap-4">
             <span className="hidden h-px w-24 bg-purple-200 sm:block md:w-36" aria-hidden="true" />
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#e5ddff] px-4 py-1.5 text-xs font-extrabold tracking-[0.14em] text-[#4c1d95] shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-none bg-[#e5ddff] px-4 py-1.5 text-xs font-extrabold tracking-[0.14em] text-[#4c1d95] shadow-sm">
               <BarChart3 className="h-3.5 w-3.5 text-[#6d28d9]" aria-hidden="true" />
               <span>What You Will Gain</span>
             </span>
@@ -172,7 +172,7 @@ export default function HomeSection2() {
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="?enroll=1"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#6d28d9] to-[#7c3aed] px-7 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(109,40,217,0.3)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(109,40,217,0.4)]"
+            className="inline-flex items-center justify-center gap-2 rounded-none bg-gradient-to-r from-[#6d28d9] to-[#7c3aed] px-7 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(109,40,217,0.3)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(109,40,217,0.4)]"
           >
             <span>Enroll Now</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

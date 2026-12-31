@@ -36,10 +36,10 @@ const TOOL_GROUPS = [
 export default function TechMarquee() {
   return (
     <section className="relative bg-gradient-to-b from-white via-[#faf8ff] to-white px-5 py-16 text-[#14122b] sm:px-8">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-10 text-center">
-          <span className="inline-block rounded-full border border-purple-200 bg-purple-50 px-4 py-1 text-[11px] font-bold tracking-[0.18em] text-[#6d28d9] uppercase">
+          <span className="inline-block rounded-none border border-purple-200 bg-purple-50 px-4 py-1 text-[11px] font-bold tracking-[0.18em] text-[#6d28d9] uppercase">
             AI Tools &amp; Ecosystem
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#14122b] sm:text-4xl">
@@ -55,7 +55,7 @@ export default function TechMarquee() {
           {TOOL_GROUPS.map((group) => (
             <article
               key={group.title}
-              className="rounded-3xl border border-purple-100 bg-white p-6 shadow-[0_12px_32px_rgba(109,40,217,0.06)] transition-all duration-300 hover:border-purple-200 hover:shadow-[0_16px_40px_rgba(109,40,217,0.1)]"
+              className="rounded-none border border-purple-100 bg-white p-6 shadow-[0_12px_32px_rgba(109,40,217,0.06)] transition-all duration-300 hover:border-purple-200 hover:shadow-[0_16px_40px_rgba(109,40,217,0.1)]"
             >
               <h3 className="text-lg font-extrabold text-[#14122b]">
                 {group.title}
@@ -68,9 +68,9 @@ export default function TechMarquee() {
                 {group.tools.map((tool) => (
                   <div
                     key={tool.name}
-                    className="flex items-center gap-3 rounded-xl border border-purple-100/80 bg-[#faf8ff] px-3 py-2.5 transition-colors hover:border-purple-200 hover:bg-purple-50/70"
+                    className="flex items-center gap-3 rounded-none border border-purple-100/80 bg-[#faf8ff] px-3 py-2.5 transition-colors hover:border-purple-200 hover:bg-purple-50/70"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-purple-100 bg-white shadow-xs">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-purple-100 bg-white shadow-xs">
                       <ToolLogoSvg name={tool.icon} className="h-5 w-5" />
                     </span>
                     <span className="text-sm font-bold text-[#1e1b4b]">

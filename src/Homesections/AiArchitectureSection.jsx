@@ -92,10 +92,10 @@ export default function AiArchitectureSection() {
 
   return (
     <section className="relative bg-gradient-to-b from-[#f3edff] via-[#faf8ff] to-white px-5 py-16 text-[#14122b] sm:px-8">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-8 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>AI Model Workflow</span>
           </span>
@@ -116,7 +116,7 @@ export default function AiArchitectureSection() {
                   key={step.id}
                   type="button"
                   onClick={() => handleStepClick(step)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                  className={`inline-flex items-center gap-2 rounded-none border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
                     isActive
                       ? "border-[#6d28d9] bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] text-white shadow-[0_8px_20px_rgba(109,40,217,0.3)]"
                       : "border-purple-200/80 bg-white text-[#2e2a4a] shadow-sm hover:border-purple-300 hover:bg-purple-50"
@@ -133,7 +133,7 @@ export default function AiArchitectureSection() {
         {/* Main 2-Column Layout */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left Panel: Zoomable 3D Isometric Workflow + Bottom Metrics */}
-          <div className="flex flex-col justify-between overflow-hidden rounded-3xl border border-purple-100 bg-white p-5 shadow-[0_16px_44px_rgba(109,40,217,0.09)] lg:col-span-8">
+          <div className="flex flex-col justify-between overflow-hidden rounded-none border border-purple-100 bg-white p-5 shadow-[0_16px_44px_rgba(109,40,217,0.09)] lg:col-span-8">
             {/* Top Status & Zoom Controls */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
@@ -220,10 +220,10 @@ export default function AiArchitectureSection() {
           </div>
 
           {/* Right Panel: Transformer / RAG / AI Agent Inspector */}
-          <div className="flex flex-col justify-between rounded-3xl border border-purple-100 bg-white p-6 shadow-[0_16px_44px_rgba(109,40,217,0.09)] lg:col-span-4">
+          <div className="flex flex-col justify-between rounded-none border border-purple-100 bg-white p-6 shadow-[0_16px_44px_rgba(109,40,217,0.09)] lg:col-span-4">
             <div>
               {/* 3 Tabs */}
-              <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-purple-50 p-1">
+              <div className="grid grid-cols-3 gap-1.5 rounded-none bg-purple-50 p-1">
                 {[
                   { id: "Transformer", icon: Cpu },
                   { id: "RAG", icon: Database },
@@ -236,7 +236,7 @@ export default function AiArchitectureSection() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-bold transition ${
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-none px-2 py-2 text-xs font-bold transition ${
                         isActive
                           ? "bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] text-white shadow-sm"
                           : "text-[#4b4866] hover:text-[#14122b]"
@@ -293,7 +293,7 @@ export default function AiArchitectureSection() {
 
             <Link
               href="/courses/advanced-generative-ai-prompt-engineering"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(109,40,217,0.3)] transition hover:brightness-110"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(109,40,217,0.3)] transition hover:brightness-110"
             >
               <span>Explore in Depth</span>
               <span aria-hidden="true">&rarr;</span>

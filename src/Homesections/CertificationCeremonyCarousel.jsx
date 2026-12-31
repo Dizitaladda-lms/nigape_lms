@@ -62,12 +62,12 @@ export default function CertificationCeremonyCarousel() {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#ede5ff] via-[#f6f2ff] to-white px-5 py-14 text-[#14122b] sm:px-8 sm:py-16">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-10 text-center">
           <div className="flex items-center justify-center gap-4">
             <span className="hidden h-px w-20 bg-purple-300/70 sm:block md:w-32" aria-hidden="true" />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white/95 px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white/95 px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
               <Award className="h-4 w-4" aria-hidden="true" />
               <span>Certification Ceremony</span>
             </span>
@@ -93,7 +93,7 @@ export default function CertificationCeremonyCarousel() {
             type="button"
             onClick={() => nudgeScroll(-1)}
             aria-label="Scroll ceremony photos left"
-            className="absolute left-2 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-purple-200 bg-white/95 text-[#6d28d9] shadow-lg transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400 sm:flex"
+            className="absolute left-2 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-none border border-purple-200 bg-white/95 text-[#6d28d9] shadow-lg transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400 sm:flex"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -102,7 +102,7 @@ export default function CertificationCeremonyCarousel() {
             type="button"
             onClick={() => nudgeScroll(1)}
             aria-label="Scroll ceremony photos right"
-            className="absolute right-2 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-purple-200 bg-white/95 text-[#6d28d9] shadow-lg transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400 sm:flex"
+            className="absolute right-2 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-none border border-purple-200 bg-white/95 text-[#6d28d9] shadow-lg transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400 sm:flex"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -127,10 +127,10 @@ export default function CertificationCeremonyCarousel() {
                 key={`${item.id}-${idx}`}
                 type="button"
                 onClick={() => setZoomPhoto(item)}
-                className="group relative w-[240px] shrink-0 overflow-hidden rounded-3xl border-2 border-white bg-white p-2 text-left shadow-[0_14px_36px_rgba(109,40,217,0.14)] transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-300 hover:shadow-[0_22px_48px_rgba(109,40,217,0.24)] focus:outline-none sm:w-[270px]"
+                className="group relative w-[240px] shrink-0 overflow-hidden rounded-none border-2 border-white bg-white p-2 text-left shadow-[0_14px_36px_rgba(109,40,217,0.14)] transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-300 hover:shadow-[0_22px_48px_rgba(109,40,217,0.24)] focus:outline-none sm:w-[270px]"
                 title="Click to view full photo"
               >
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#f5f0ff]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#f5f0ff]">
                   <img
                     src={item.src}
                     alt={item.caption}

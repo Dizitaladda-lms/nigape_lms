@@ -16,11 +16,11 @@ export default function NigapeGallery() {
 
   return (
     <div className="min-h-screen bg-black py-8 sm:py-12 lg:py-16 px-3 sm:px-6 lg:px-8 font-['Geist',sans-serif]">
-      <div className="max-w-[1200px] mx-auto">
+      <div className="max-w-7xl mx-auto">
         {/* First Row: Bento Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
           {/* LEFT: Large Hero Card (spans 2 columns on desktop) */}
-          <div className="lg:col-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-[#9234eb]/30 group bg-gradient-to-br from-[#1a1a2e] to-[#16213e] h-[280px] sm:h-[380px] md:h-[450px] lg:h-[500px]">
+          <div className="lg:col-span-2 relative rounded-none overflow-hidden shadow-2xl border border-[#9234eb]/30 group bg-gradient-to-br from-[#1a1a2e] to-[#16213e] h-[280px] sm:h-[380px] md:h-[450px] lg:h-[500px]">
             <img
               src={galleryItems[0].src}
               alt={galleryItems[0].alt}
@@ -29,7 +29,7 @@ export default function NigapeGallery() {
             />
            
             {/* Bottom Headline - Responsive positioning and sizing */}
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 lg:bottom-8 lg:left-8 lg:right-8 p-4 sm:p-5 lg:p-6 bg-black/60 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-[#9234eb]/50 shadow-2xl">
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 lg:bottom-8 lg:left-8 lg:right-8 p-4 sm:p-5 lg:p-6 bg-black/60 backdrop-blur-xl rounded-none border border-[#9234eb]/50 shadow-2xl">
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
                 Learn, Build, and Launch <br />Your AI Career
               </h2>
@@ -39,7 +39,7 @@ export default function NigapeGallery() {
           {/* RIGHT: Two Stacked Cards */}
           <div className="lg:col-span-1 flex flex-col gap-3 sm:gap-4 lg:gap-5">
             {/* TOP CARD */}
-            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-[#9234eb]/30 group bg-gradient-to-br from-[#1a1a2e] to-[#16213e] h-[180px] sm:h-[200px] md:h-[220px] lg:h-[245px]">
+            <div className="relative rounded-none overflow-hidden shadow-2xl border border-[#9234eb]/30 group bg-gradient-to-br from-[#1a1a2e] to-[#16213e] h-[180px] sm:h-[200px] md:h-[220px] lg:h-[245px]">
               <img
                 src={galleryItems[1].src}
                 alt={galleryItems[1].alt}
@@ -51,7 +51,7 @@ export default function NigapeGallery() {
                 <Link
                   href="/about-us"
                   aria-label="Visit About Us"
-                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-black/80 backdrop-blur-sm text-white text-lg sm:text-xl font-bold shadow-lg border border-white/20 transition-all duration-300 hover:bg-black hover:scale-110"
+                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-none bg-black/80 backdrop-blur-sm text-white text-lg sm:text-xl font-bold shadow-lg border border-white/20 transition-all duration-300 hover:bg-black hover:scale-110"
                 >
                   ↗
                 </Link>
@@ -59,7 +59,7 @@ export default function NigapeGallery() {
             </div>
 
             {/* BOTTOM CARD */}
-            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-[#9234eb]/30 group bg-gradient-to-br from-[#1a1a2e] to-[#16213e] h-[180px] sm:h-[200px] md:h-[220px] lg:h-[245px]">
+            <div className="relative rounded-none overflow-hidden shadow-2xl border border-[#9234eb]/30 group bg-gradient-to-br from-[#1a1a2e] to-[#16213e] h-[180px] sm:h-[200px] md:h-[220px] lg:h-[245px]">
               <img
                 src={galleryItems[2].src}
                 alt={galleryItems[2].alt}
@@ -81,7 +81,7 @@ export default function NigapeGallery() {
         {/* Second Row: 3 Equal Cards - Stack on mobile, row on tablet+ */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 lg:gap-5 mt-3 sm:mt-4 lg:mt-5">
           {galleryItems.slice(3, 6).map((item) => (
-            <div key={item.id} className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-[#9234eb]/30 group bg-gradient-to-br from-[#1a1a2e] to-[#16213e] h-[200px] sm:h-[240px] md:h-[260px] lg:h-[280px]">
+            <div key={item.id} className="relative rounded-none overflow-hidden shadow-2xl border border-[#9234eb]/30 group bg-gradient-to-br from-[#1a1a2e] to-[#16213e] h-[200px] sm:h-[240px] md:h-[260px] lg:h-[280px]">
               <img
                 src={item.src}
                 alt={item.alt}
@@ -96,10 +96,10 @@ export default function NigapeGallery() {
         {/* Footer CTAs - Better mobile spacing */}
         <div className="text-center mt-8 sm:mt-10 lg:mt-12">
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center px-2 sm:px-0">
-            <Link href="?enroll=1" className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#9234eb] to-[#7b2cbf] text-white font-bold text-sm sm:text-base hover:from-[#8a2edc] hover:to-[#6a1fa8] hover:scale-105 transition-all duration-300 shadow-xl text-center">
+            <Link href="?enroll=1" className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-none bg-gradient-to-r from-[#9234eb] to-[#7b2cbf] text-white font-bold text-sm sm:text-base hover:from-[#8a2edc] hover:to-[#6a1fa8] hover:scale-105 transition-all duration-300 shadow-xl text-center">
               Enroll  Now
             </Link>
-            <Link href="/courses" className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-transparent border-2 border-[#9234eb] text-white font-bold text-sm sm:text-base hover:bg-[#9234eb]/20 hover:scale-105 transition-all duration-300 shadow-lg text-center">
+            <Link href="/courses" className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-none bg-transparent border-2 border-[#9234eb] text-white font-bold text-sm sm:text-base hover:bg-[#9234eb]/20 hover:scale-105 transition-all duration-300 shadow-lg text-center">
               Explore Our Courses
             </Link>
           </div>

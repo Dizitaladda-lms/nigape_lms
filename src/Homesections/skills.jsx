@@ -159,31 +159,28 @@ export default function AIJobsSection() {
 
   return (
     <section className="relative bg-gradient-to-b from-[#faf8ff] via-[#f5f0ff] to-[#faf8ff] px-5 py-16 text-[#14122b] sm:px-8">
-      <div className="mx-auto max-w-[1400px]">
-        {/* Header Row */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ede9fe] to-[#ddd6fe] text-[#6d28d9] shadow-sm">
-              <TrendingUp className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#14122b] sm:text-3xl">
-                AI Career Landscape
-              </h2>
-              <p className="mt-0.5 text-xs text-[#4b4866] sm:text-sm">
-                NIGAPE · GK2 Delhi · 2025 — Top AI roles, salary packages &amp; growth trajectories
-              </p>
-            </div>
-          </div>
+      <div className="mx-auto max-w-7xl">
+        {/* Centered Header Row */}
+        <div className="mb-8 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
+            <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>NIGAPE · GK2 Delhi · 2025</span>
+          </span>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#14122b] sm:text-4xl">
+            AI Career <span className="text-[#6d28d9]">Landscape</span>
+          </h2>
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#4b4866] sm:text-base">
+            Top AI roles, salary packages, and growth trajectories shaping India&apos;s future workforce.
+          </p>
 
-          {/* Category Filter Pill Bar */}
-          <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-purple-200/80 bg-white p-1.5 shadow-sm">
+          {/* Category Filter Bar */}
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-1 rounded-none border border-purple-200/80 bg-white p-1.5 shadow-sm">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                className={`rounded-none px-3.5 py-1.5 text-xs font-bold transition ${
                   filter === cat
                     ? "bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] text-white shadow-sm"
                     : "text-[#4b4866] hover:bg-purple-50 hover:text-[#6d28d9]"
@@ -231,7 +228,7 @@ export default function AIJobsSection() {
             return (
               <div
                 key={kpi.label}
-                className="relative overflow-hidden rounded-2xl border border-purple-100 bg-white p-4 shadow-[0_10px_28px_rgba(109,40,217,0.06)]"
+                className="relative overflow-hidden rounded-none border border-purple-100 bg-white p-4 shadow-[0_10px_28px_rgba(109,40,217,0.06)]"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -263,7 +260,7 @@ export default function AIJobsSection() {
         </div>
 
         {/* Main Smooth Area Graph Card */}
-        <div className="rounded-3xl border border-purple-100 bg-white p-6 shadow-[0_18px_48px_rgba(109,40,217,0.08)]">
+        <div className="rounded-none border border-purple-100 bg-white p-6 shadow-[0_18px_48px_rgba(109,40,217,0.08)]">
           {/* Card Header */}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -294,7 +291,7 @@ export default function AIJobsSection() {
 
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-purple-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#14122b] transition hover:border-[#6d28d9] hover:text-[#6d28d9]"
+                className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#14122b] transition hover:border-[#6d28d9] hover:text-[#6d28d9]"
               >
                 <span>View Courses</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

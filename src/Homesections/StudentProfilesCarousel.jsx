@@ -214,25 +214,26 @@ export default function StudentProfilesCarousel() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-7xl">
         {/* Header + Carousel Controls */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
-              <Users className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Student Community &amp; Portfolios</span>
-            </span>
-            <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#14122b] sm:text-3xl">
-              Meet Our <span className="text-[#6d28d9]">Learners</span> &amp; Their Profiles
-            </h2>
-          </div>
+        <div className="mb-8 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
+            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Student Community &amp; Portfolios</span>
+          </span>
+          <h2 className="mt-2.5 text-3xl font-extrabold tracking-tight text-[#14122b] sm:text-4xl">
+            Meet Our <span className="text-[#6d28d9]">Learners</span> &amp; Their Profiles
+          </h2>
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#4b4866] sm:text-base">
+            Explore real GitHub repositories and LinkedIn portfolios built by NIGAPE learners.
+          </p>
 
-          <div className="flex items-center gap-2">
+          <div className="mt-5 flex items-center justify-center gap-2">
             <button
               type="button"
               onClick={() => scrollByCard(-1)}
               aria-label="Previous student cards"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -240,7 +241,7 @@ export default function StudentProfilesCarousel() {
               type="button"
               onClick={() => scrollByCard(1)}
               aria-label="Next student cards"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition hover:bg-purple-50"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -255,7 +256,7 @@ export default function StudentProfilesCarousel() {
           {[...STUDENTS, ...STUDENTS].map((student, index) => (
             <article
               key={`${student.name}-${index}`}
-              className="flex w-[300px] shrink-0 flex-col justify-between rounded-3xl border border-purple-100 bg-white p-5 shadow-[0_12px_32px_rgba(109,40,217,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 sm:w-[325px]"
+              className="flex w-[300px] shrink-0 flex-col justify-between rounded-none border border-purple-100 bg-white p-5 shadow-[0_12px_32px_rgba(109,40,217,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 sm:w-[325px]"
             >
               <div>
                 {/* Student Header */}
@@ -293,7 +294,7 @@ export default function StudentProfilesCarousel() {
                       rel="noopener noreferrer"
                       aria-label={`${student.name} GitHub profile`}
                       title="View GitHub"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-purple-200 bg-[#faf8ff] text-[#14122b] transition hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-none border border-purple-200 bg-[#faf8ff] text-[#14122b] transition hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
                     >
                       <GithubSvg />
                     </a>
@@ -305,7 +306,7 @@ export default function StudentProfilesCarousel() {
                       rel="noopener noreferrer"
                       aria-label={`${student.name} LinkedIn profile`}
                       title="View LinkedIn"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-purple-200 bg-[#faf8ff] text-[#0a66c2] transition hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-none border border-purple-200 bg-[#faf8ff] text-[#0a66c2] transition hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white"
                     >
                       <LinkedInSvg />
                     </a>

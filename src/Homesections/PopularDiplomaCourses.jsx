@@ -82,7 +82,7 @@ export default function PopularDiplomaCourses() {
 
   return (
     <section className="relative bg-gradient-to-b from-[#efe8ff] via-[#f7f4ff] to-white px-5 py-16 text-[#14122b] sm:px-8">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-7xl">
         <div className="mb-10 text-center">
           <p className="text-xs font-bold tracking-[0.25em] text-[#6d28d9] uppercase">
             Popular Courses

@@ -85,10 +85,10 @@ export default function LearningJourney() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-12 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
             <span>Your Learning Journey</span>
           </span>
@@ -237,7 +237,7 @@ export default function LearningJourney() {
               return (
                 <Link
                   href="/courses/diploma-in-generative-ai-prompt-engineering"
-                  className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] p-4 text-white shadow-lg"
+                  className="mt-4 flex items-center justify-between gap-3 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] p-4 text-white shadow-lg"
                 >
                   <div>
                     <span className="text-[10px] font-bold tracking-wider text-purple-200 uppercase">
@@ -245,7 +245,7 @@ export default function LearningJourney() {
                     </span>
                     <h3 className="text-base font-black">AI ENGINEER — Build. Innovate. Grow.</h3>
                   </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#6d28d9]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none bg-white text-[#6d28d9]">
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </Link>
@@ -256,8 +256,8 @@ export default function LearningJourney() {
             const ActiveBadgeIcon = activeStep.badgeIcon;
 
             return (
-              <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-purple-200 bg-white p-4 shadow-[0_12px_28px_rgba(109,40,217,0.1)]">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f5f0ff] p-1.5">
+              <div className="mt-4 flex items-center gap-3.5 rounded-none border border-purple-200 bg-white p-4 shadow-[0_12px_28px_rgba(109,40,217,0.1)]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-[#f5f0ff] p-1.5">
                   <img loading="lazy"
                     src={activeStep.image}
                     alt={activeStep.title}
@@ -338,7 +338,7 @@ export default function LearningJourney() {
 
                   {/* Card Body */}
                   <div
-                    className={`flex w-full flex-col items-center rounded-3xl border bg-white px-4 pb-5 pt-8 text-center transition-all duration-300 ${
+                    className={`flex w-full flex-col items-center rounded-none border bg-white px-4 pb-5 pt-8 text-center transition-all duration-300 ${
                       isActive
                         ? "border-[#6d28d9] ring-4 ring-purple-200/80 shadow-[0_18px_40px_rgba(109,40,217,0.18)]"
                         : "border-purple-100 shadow-[0_10px_28px_rgba(109,40,217,0.07)] hover:border-purple-300"
@@ -394,7 +394,7 @@ export default function LearningJourney() {
 
               <Link
                 href="/courses/diploma-in-generative-ai-prompt-engineering"
-                className={`relative flex w-full flex-col items-center rounded-3xl bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#4c1d95] px-4 pb-5 pt-8 text-center text-white transition-all duration-300 ${
+                className={`relative flex w-full flex-col items-center rounded-none bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#4c1d95] px-4 pb-5 pt-8 text-center text-white transition-all duration-300 ${
                   activeIndex === 5
                     ? "ring-4 ring-purple-300 shadow-[0_22px_48px_rgba(109,40,217,0.38)]"
                     : "shadow-[0_16px_38px_rgba(109,40,217,0.26)] hover:brightness-110"
@@ -424,7 +424,7 @@ export default function LearningJourney() {
 
         {/* Bottom Summary Pill + Primary CTA */}
         <div className="mt-10 flex flex-col items-center gap-5">
-          <div className="flex flex-wrap items-center justify-center gap-4 rounded-2xl border border-purple-100 bg-white px-6 py-3 text-xs font-bold text-[#1e1b4b] shadow-sm sm:gap-6 sm:rounded-full">
+          <div className="flex flex-wrap items-center justify-center gap-4 rounded-none border border-purple-100 bg-white px-6 py-3 text-xs font-bold text-[#1e1b4b] shadow-sm sm:gap-6">
             <span className="inline-flex items-center gap-2">
               <Briefcase className="h-4 w-4 text-[#6d28d9]" aria-hidden="true" />
               <span>Build Real Projects</span>
@@ -443,7 +443,7 @@ export default function LearningJourney() {
 
           <Link
             href="/courses/diploma-in-generative-ai-prompt-engineering"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.34)] transition hover:scale-[1.03] hover:brightness-110 sm:text-base"
+            className="inline-flex items-center gap-2 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.34)] transition hover:scale-[1.03] hover:brightness-110 sm:text-base"
           >
             <span>Start Your Learning Journey</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

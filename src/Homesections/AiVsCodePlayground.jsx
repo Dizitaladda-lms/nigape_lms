@@ -230,9 +230,9 @@ export default function AiVsCodePlayground() {
 
   return (
     <section className="relative bg-white px-5 pb-20 pt-8 text-[#14122b] sm:px-8">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-7xl">
         <div className="mb-8 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-100/80 px-4 py-1 text-xs font-bold tracking-[0.2em] text-[#6d28d9] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-purple-100/80 px-4 py-1 text-xs font-bold tracking-[0.2em] text-[#6d28d9] uppercase">
             Hands-On AI Code Lab
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#14122b] sm:text-4xl">
@@ -247,7 +247,7 @@ export default function AiVsCodePlayground() {
         </div>
 
         {/* Authentic SynthWave VS Code Frame */}
-        <div className="overflow-hidden rounded-2xl border border-[#2b214a] bg-[#0d091a] text-slate-200 shadow-[0_28px_70px_rgba(13,9,26,0.45)]">
+        <div className="overflow-hidden rounded-none border border-[#2b214a] bg-[#0d091a] text-slate-200 shadow-[0_28px_70px_rgba(13,9,26,0.45)]">
           {/* Top Menu & Title Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#251d42] bg-[#140f24] px-3 py-1.5 text-[11px] text-slate-300">
             <div className="flex items-center gap-3">
@@ -277,7 +277,7 @@ export default function AiVsCodePlayground() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 rounded bg-[#231b3d] px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-[#312654]"
+                className="inline-flex items-center gap-1 rounded-none bg-[#231b3d] px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-[#312654]"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Reset</span>
@@ -285,7 +285,7 @@ export default function AiVsCodePlayground() {
               <button
                 type="button"
                 onClick={handleRun}
-                className="inline-flex items-center gap-1 rounded bg-[#7c3aed] px-3 py-1 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#6d28d9]"
+                className="inline-flex items-center gap-1 rounded-none bg-[#7c3aed] px-3 py-1 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#6d28d9]"
               >
                 <Play className="h-3 w-3 fill-current" />
                 <span>Run</span>

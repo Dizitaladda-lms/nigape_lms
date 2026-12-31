@@ -125,10 +125,10 @@ export default function FAQSection() {
       id="faq"
       className="relative z-10 bg-gradient-to-b from-white via-[#f7f4ff] to-[#ede5ff] px-4 py-16 text-[#14122b] sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-10 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
             <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Got Questions?</span>
           </span>
@@ -142,13 +142,13 @@ export default function FAQSection() {
         </div>
 
         {/* Single-Column FAQ List (10 by default + View More) */}
-        <div className="space-y-3">
+        <div className="mx-auto max-w-4xl space-y-3">
           {visibleFaqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={faq.question}
-                className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
+                className={`overflow-hidden rounded-none border bg-white transition-all duration-300 ${
                   isOpen
                     ? "border-[#7c3aed]/70 shadow-[0_12px_32px_rgba(109,40,217,0.12)]"
                     : "border-purple-200/80 shadow-sm hover:border-purple-300"
@@ -199,7 +199,7 @@ export default function FAQSection() {
                   setOpenIndex(null);
                 }
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-purple-300 bg-white px-7 py-3 text-sm font-bold text-[#6d28d9] shadow-sm transition hover:-translate-y-0.5 hover:bg-purple-50 hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-none border border-purple-300 bg-white px-7 py-3 text-sm font-bold text-[#6d28d9] shadow-sm transition hover:-translate-y-0.5 hover:bg-purple-50 hover:shadow-md"
             >
               <span>{showAll ? "Show Less" : `View More (${remainingCount} More)`}</span>
               <ChevronDown
@@ -217,7 +217,7 @@ export default function FAQSection() {
           <p className="mb-4 text-sm text-[#4b4866]">Still have questions?</p>
           <Link
             href="?enroll=1"
-            className="inline-block rounded-full bg-gradient-to-r from-[#6d28d9] to-[#7c3aed] px-8 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(109,40,217,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(109,40,217,0.38)]"
+            className="inline-block rounded-none bg-gradient-to-r from-[#6d28d9] to-[#7c3aed] px-8 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(109,40,217,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(109,40,217,0.38)]"
           >
             Enroll Now
           </Link>

@@ -297,7 +297,7 @@ export default function ContactPage() {
           />
 
           <div className="relative mx-auto max-w-4xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-xs">
               <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Contact &amp; Admissions</span>
             </span>
@@ -324,9 +324,9 @@ export default function ContactPage() {
             <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
               <a
                 href="tel:+917428114918"
-                className="flex items-center justify-center gap-3 rounded-2xl border border-purple-200 bg-white/95 p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-[#6d28d9]/50 hover:shadow-md"
+                className="flex items-center justify-center gap-3 rounded-none border border-purple-200 bg-white/95 p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-[#6d28d9]/50 hover:shadow-md"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9]">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="text-left">
@@ -337,9 +337,9 @@ export default function ContactPage() {
 
               <a
                 href="mailto:info@nigape.com"
-                className="flex items-center justify-center gap-3 rounded-2xl border border-purple-200 bg-white/95 p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-[#6d28d9]/50 hover:shadow-md"
+                className="flex items-center justify-center gap-3 rounded-none border border-purple-200 bg-white/95 p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-[#6d28d9]/50 hover:shadow-md"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9]">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="text-left">
@@ -348,8 +348,8 @@ export default function ContactPage() {
                 </div>
               </a>
 
-              <div className="flex items-center justify-center gap-3 rounded-2xl border border-purple-200 bg-white/95 p-4 shadow-xs">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+              <div className="flex items-center justify-center gap-3 rounded-none border border-purple-200 bg-white/95 p-4 shadow-xs">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9]">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="text-left">
@@ -370,7 +370,7 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="rounded-3xl border border-purple-200 bg-white p-6 shadow-[0_20px_50px_rgba(109,40,217,0.12)] sm:p-8 lg:col-span-7"
+              className="rounded-none border border-purple-200 bg-white p-6 shadow-[0_20px_50px_rgba(109,40,217,0.12)] sm:p-8 lg:col-span-7"
             >
               <div className="mb-6">
                 <h2 className="text-2xl font-extrabold text-[#14122b] sm:text-3xl">
@@ -473,7 +473,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitState.status === "submitting"}
-                  className="w-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition hover:brightness-110 disabled:opacity-60 sm:text-base"
+                  className="w-full rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.3)] transition hover:brightness-110 disabled:opacity-60 sm:text-base"
                 >
                   {submitState.status === "submitting" ? "Submitting..." : "Request Counseling Call →"}
                 </button>
@@ -489,9 +489,9 @@ export default function ContactPage() {
               className="space-y-6 lg:col-span-5"
             >
               {/* Campus Address + Map */}
-              <div className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+              <div className="rounded-none border border-purple-200 bg-white p-6 shadow-sm">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9]">
                     <MapPin className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <h3 className="text-lg font-extrabold text-[#14122b]">Campus Address</h3>
@@ -501,7 +501,7 @@ export default function ContactPage() {
                   New Delhi, Delhi 110048, India
                 </p>
 
-                <div className="mt-4 overflow-hidden rounded-2xl border border-purple-200">
+                <div className="mt-4 overflow-hidden rounded-none border border-purple-200">
                   <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.9308349192866!2d77.23825707549749!3d28.54179857571441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce31a443269bd%3A0x3439cdd587d60b18!2sNational%20Institute%20of%20Generative%20Ai%20%26%20Prompt%20Engineering!5e0!3m2!1sen!2sin!4v1790837393023!5m2!1sen!2sin"
                     width="100%"
@@ -517,9 +517,9 @@ export default function ContactPage() {
               </div>
 
               {/* Quick FAQ Card */}
-              <div className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+              <div className="rounded-none border border-purple-200 bg-white p-6 shadow-sm">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9]">
                     <HelpCircle className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <h3 className="text-lg font-extrabold text-[#14122b]">FAQs</h3>
@@ -536,7 +536,7 @@ export default function ContactPage() {
               </div>
 
               {/* Socials */}
-              <div className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+              <div className="rounded-none border border-purple-200 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-extrabold text-[#14122b]">Follow Us</h3>
                 <p className="mt-1 text-xs text-[#4b4866]">
                   Stay connected for AI workshops, student projects &amp; batch updates.
@@ -550,7 +550,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       aria-label={social.name}
                       title={social.name}
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-200 bg-purple-50 text-[#6d28d9] transition hover:scale-105 hover:bg-[#6d28d9] hover:text-white"
+                      className="flex h-11 w-11 items-center justify-center rounded-none border border-purple-200 bg-purple-50 text-[#6d28d9] transition hover:scale-105 hover:bg-[#6d28d9] hover:text-white"
                     >
                       {social.icon}
                     </a>

@@ -95,10 +95,10 @@ export default function CertifiedGraduatesSection() {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f5f0ff] to-[#ede5ff] px-5 py-8 text-[#14122b] sm:px-8 sm:py-10">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-5 text-center sm:mb-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase shadow-sm">
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
             <span>Verified NIGAPE Graduates</span>
           </span>
@@ -186,7 +186,7 @@ export default function CertifiedGraduatesSection() {
               type="button"
               onClick={goPrev}
               aria-label="Previous certificate"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white/90 text-[#6d28d9] shadow-md transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-purple-200 bg-white/90 text-[#6d28d9] shadow-md transition hover:scale-105 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -211,7 +211,7 @@ export default function CertifiedGraduatesSection() {
                   }
                   transition={{ duration: 0.42, ease: "easeOut" }}
                   onAnimationComplete={recalcBeam}
-                  className="relative overflow-hidden rounded-xl border-2 border-[#7c3aed]/85 shadow-[0_0_32px_rgba(124,58,237,0.42),0_16px_40px_rgba(91,33,182,0.22)]"
+                  className="relative overflow-hidden rounded-none border-2 border-[#7c3aed]/85 shadow-[0_0_32px_rgba(124,58,237,0.42),0_16px_40px_rgba(91,33,182,0.22)]"
                 >
                   <button
                     type="button"

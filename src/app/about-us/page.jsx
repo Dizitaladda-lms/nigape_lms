@@ -217,10 +217,10 @@ const FeatureCard = memo(({ icon, title, desc, index }) => (
     viewport={{ once: true }}
     transition={{ delay: index * 0.12 }}
     whileHover={{ scale: 1.03, y: -6 }}
-    className="group relative overflow-hidden rounded-3xl border border-purple-200/80 bg-white/95 p-6 shadow-[0_14px_38px_rgba(109,40,217,0.09)] backdrop-blur-xl transition-shadow hover:border-[#7c3aed]/50 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)] md:p-8"
+    className="group relative overflow-hidden rounded-none border border-purple-200/80 bg-white/95 p-6 shadow-[0_14px_38px_rgba(109,40,217,0.09)] backdrop-blur-xl transition-shadow hover:border-[#7c3aed]/50 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)] md:p-8"
   >
     <div className="relative z-10">
-      <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ede9fe] text-[#6d28d9] transition-transform group-hover:scale-110">
+      <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9] transition-transform group-hover:scale-110">
         {icon}
       </div>
       <h3 className="mb-2 text-lg font-bold text-[#14122b] md:text-xl">{title}</h3>
@@ -244,8 +244,8 @@ const TeamCard = memo(({ member, index }) => (
     className="group"
   >
     <div className="relative mx-auto w-full max-w-xs">
-      <div className="rounded-3xl border border-purple-200/90 bg-white p-3 shadow-[0_16px_40px_rgba(109,40,217,0.12)] transition-all duration-300 group-hover:border-[#7c3aed]/60 group-hover:shadow-[0_22px_50px_rgba(109,40,217,0.2)] md:p-4">
-        <div className="mb-3 flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#f5f0ff]">
+      <div className="rounded-none border border-purple-200/90 bg-white p-3 shadow-[0_16px_40px_rgba(109,40,217,0.12)] transition-all duration-300 group-hover:border-[#7c3aed]/60 group-hover:shadow-[0_22px_50px_rgba(109,40,217,0.2)] md:p-4">
+        <div className="mb-3 flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-none bg-[#f5f0ff]">
           <img
             src={member.img}
             alt={member.name}
@@ -484,7 +484,7 @@ export default function About() {
           >
             <Link
               href="/courses"
-              className="group flex items-center gap-3 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-8 py-3.5 text-base font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition-all duration-300 hover:scale-105 sm:px-10 sm:py-4 sm:text-lg"
+              className="group flex items-center gap-3 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-8 py-3.5 text-base font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition-all duration-300 hover:scale-105 sm:px-10 sm:py-4 sm:text-lg"
             >
               <span>Explore Our Programs</span>
               <ArrowRight className="transition-transform group-hover:translate-x-2" size={18} />
@@ -517,9 +517,9 @@ export default function About() {
               return (
                 <div
                   key={stat.label}
-                  className="flex flex-col items-center rounded-2xl border border-purple-200/90 bg-white/90 p-4 text-center shadow-[0_10px_28px_rgba(109,40,217,0.08)] backdrop-blur-sm"
+                  className="flex flex-col items-center rounded-none border border-purple-200/90 bg-white/90 p-4 text-center shadow-[0_10px_28px_rgba(109,40,217,0.08)] backdrop-blur-sm"
                 >
-                  <span className="mb-1.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <span className="mb-1.5 flex h-9 w-9 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9]">
                     <IconComp className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span className="text-xl font-black text-[#14122b] sm:text-2xl">
@@ -564,8 +564,8 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="relative rounded-3xl border border-purple-200 bg-white/95 p-6 text-center shadow-[0_20px_50px_rgba(109,40,217,0.14)] backdrop-blur-xl md:p-10">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#ede9fe] text-[#6d28d9]">
+            <div className="relative rounded-none border border-purple-200 bg-white/95 p-6 text-center shadow-[0_20px_50px_rgba(109,40,217,0.14)] backdrop-blur-xl md:p-10">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9]">
                 <Brain className="h-8 w-8" aria-hidden="true" />
               </div>
               <h3 className="mb-3 text-2xl font-bold text-[#14122b] md:text-3xl">Industry-Driven Learning</h3>
@@ -577,8 +577,8 @@ export default function About() {
 
       {/* Authorisations & ISO Recognition */}
       <section className="bg-white px-4 py-12 text-[#14122b] sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-6xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase">
+        <div className="mx-auto max-w-7xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-purple-50 px-4 py-1 text-xs font-bold tracking-[0.18em] text-[#6d28d9] uppercase">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Recognised &amp; Authorised</span>
           </span>
@@ -596,9 +596,9 @@ export default function About() {
               return (
                 <div
                   key={item.title}
-                  className="flex flex-col items-center justify-center rounded-2xl border border-purple-200/80 bg-[#faf8ff] p-5 shadow-xs transition hover:-translate-y-1 hover:border-purple-300"
+                  className="flex flex-col items-center justify-center rounded-none border border-purple-200/80 bg-[#faf8ff] p-5 shadow-xs transition hover:-translate-y-1 hover:border-purple-300"
                 >
-                  <span className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]">
+                  <span className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-none bg-[#ede9fe] text-[#6d28d9]">
                     <BadgeIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="text-base font-extrabold text-[#14122b]">{item.title}</h3>
@@ -627,7 +627,7 @@ export default function About() {
 
       {/* Team */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#ede5ff] via-[#f5f0ff] to-white px-4 py-20 text-[#14122b] sm:px-6 md:py-28">
-        <div className="relative z-10 mx-auto max-w-6xl text-center">
+        <div className="relative z-10 mx-auto max-w-7xl text-center">
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} className="mb-4 text-3xl font-bold text-[#14122b] sm:text-4xl md:text-5xl lg:text-6xl">
             Meet Our <span className="text-[#6d28d9]">Expert Team</span>
           </motion.h2>
@@ -647,7 +647,7 @@ export default function About() {
       {/* Final CTA & GK2 Campus */}
       <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#f5f0ff] px-4 py-16 text-[#14122b] sm:px-6 md:py-24">
         <div className="relative z-10 mx-auto max-w-4xl px-2 text-center">
-          <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.14em] text-[#6d28d9] uppercase shadow-xs">
+          <span className="mb-4 inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.14em] text-[#6d28d9] uppercase shadow-xs">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             <span>GK2, New Delhi &amp; Online Cohorts</span>
           </span>
@@ -671,13 +671,13 @@ export default function About() {
           >
             <Link
               href="?enroll=1"
-              className="inline-block rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-9 py-3.5 text-base font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition-all duration-300 hover:scale-105 sm:text-lg"
+              className="inline-block rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-9 py-3.5 text-base font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition-all duration-300 hover:scale-105 sm:text-lg"
             >
               Book Counseling Session →
             </Link>
             <Link
               href="/courses"
-              className="inline-block rounded-full border-2 border-[#6d28d9]/40 bg-white px-9 py-3.5 text-base font-bold text-[#6d28d9] transition-all duration-300 hover:bg-purple-50 sm:text-lg"
+              className="inline-block rounded-none border-2 border-[#6d28d9]/40 bg-white px-9 py-3.5 text-base font-bold text-[#6d28d9] transition-all duration-300 hover:bg-purple-50 sm:text-lg"
             >
               Explore Programs
             </Link>
