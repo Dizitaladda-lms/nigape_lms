@@ -11,12 +11,12 @@ export default function Homee() {
           alt=""
           className="h-full w-full object-cover object-[72%_center] lg:object-center"
         />
-        {/* Left Readability Gradient + Subtle Bottom Edge Blend */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0b0817]/92 via-[#0b0817]/75 to-[#0b0817]/20 lg:w-[68%]" />
+        {/* Left Readability Gradient (smooth full-width fade, no vertical seam) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b0817]/95 via-[#0b0817]/65 via-45% to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0817]/85 via-transparent to-[#0b0817]/35 lg:hidden" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-32">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:pl-12 xl:pl-16">
         <div className="max-w-xl space-y-5 text-left">
           <div className="inline-flex items-center gap-2 rounded-none border border-purple-400/40 bg-[#6d28d9]/30 px-4 py-1.5 text-xs font-bold tracking-wider text-purple-200 uppercase backdrop-blur-sm">
             <GraduationCap className="h-4 w-4 text-purple-300" aria-hidden="true" />

@@ -100,8 +100,20 @@ export default function Header() {
   const [activeNavTrack, setActiveNavTrack] = useState("certification");
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
   const [hoveredCourse, setHoveredCourse] = useState(null);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const dropdownRef = useRef(null);
   const closeTimerRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolledPastHero(window.scrollY > window.innerHeight * 0.68);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isHomeDarkHero = normalizedPath === "/" && !scrolledPastHero;
 
   const openCoursesMenu = useCallback(() => {
     if (closeTimerRef.current) {
@@ -189,7 +201,15 @@ export default function Header() {
           <img
             src="/Nigapepic/nigape.svg"
             alt="Nigape Logo"
-            className={`h-[150px] w-auto${isBlogPage ? " blog-page-logo" : isLightHeader ? " brightness-0 opacity-90" : ""}`}
+            className={`h-[150px] w-auto transition-all duration-300${
+              isBlogPage
+                ? " blog-page-logo"
+                : isHomeDarkHero
+                ? " brightness-0 invert"
+                : isLightHeader
+                ? " brightness-0 opacity-90"
+                : ""
+            }`}
           />
         </Link>
       </div>
