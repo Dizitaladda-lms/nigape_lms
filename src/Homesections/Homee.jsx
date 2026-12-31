@@ -3,28 +3,11 @@ import { GraduationCap, Play } from "lucide-react";
 
 export default function Homee() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-white text-[#14122b]">
-      {/* Full-Bleed AI Robot & Hologram Background Image (Mobile + Desktop) */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="relative h-[320px] w-full sm:h-[400px] lg:h-full">
-          <img
-            src="/Nigapepic/hero-robot-desk.jpg"
-            alt=""
-            className="h-full w-full object-contain object-center lg:object-contain lg:object-right"
-          />
-          {/* Mobile & Tablet vertical fade so image blends seamlessly into the section */}
-          <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-white/80 to-transparent lg:hidden" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/85 to-transparent lg:hidden" />
-        </div>
-        {/* Desktop Soft Readability Backdrop behind Left Text Area */}
-        <div className="hidden lg:block lg:absolute lg:inset-0 lg:w-[54%] lg:bg-gradient-to-r lg:from-white lg:via-white/90 lg:to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#faf8ff] to-transparent" />
-      </div>
-
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-12 pt-[250px] sm:px-8 sm:pb-14 sm:pt-[320px] lg:pt-32">
-        <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+    <section className="relative flex min-h-screen w-full items-center overflow-hidden bg-gradient-to-b from-white via-[#faf8ff] to-[#f4efff] text-[#14122b]">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28 lg:pt-32">
+        <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Headline, Description, CTAs, Authorised By */}
-          <div className="space-y-5 lg:col-span-6 lg:space-y-6">
+          <div className="order-2 space-y-5 lg:order-1 lg:col-span-6 lg:space-y-6">
             <div className="inline-flex items-center gap-2 rounded-none border border-purple-200 bg-purple-100/80 px-4 py-1.5 text-xs font-bold tracking-wider text-[#6d28d9] uppercase shadow-sm">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
               <span>AI Institute for Students</span>
@@ -78,44 +61,50 @@ export default function Homee() {
               </Link>
             </div>
 
-            {/* Authorised By Section */}
+            {/* Authorised By Section (No background box, larger & clearly visible) */}
             <div className="pt-4">
               <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#475569] uppercase">
                 Authorised By
               </p>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="flex flex-wrap items-center gap-6 sm:gap-8">
                 {/* Skill India */}
-                <div className="flex h-20 items-center justify-center rounded-none border border-purple-100 bg-white px-4 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                <div className="flex h-20 items-center justify-center overflow-hidden">
                   <img
                     src="/Nigapepic/skill-india-logo.png"
                     alt="Skill India - Kaushal Bharat Kushal Bharat"
-                    className="h-full max-h-14 w-auto object-contain"
+                    className="h-24 w-auto scale-110 object-contain mix-blend-multiply"
                   />
                 </div>
 
                 {/* Digital India */}
-                <div className="flex h-20 items-center justify-center rounded-none border border-purple-100 bg-white px-4 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                <div className="flex h-20 items-center justify-center overflow-hidden">
                   <img
                     src="/Nigapepic/digital-india-logo.png"
                     alt="Digital India - Power To Empower"
-                    className="h-full max-h-14 w-auto object-contain"
+                    className="h-24 w-auto scale-110 object-contain mix-blend-multiply"
                   />
                 </div>
 
                 {/* Google Partner */}
-                <div className="flex h-20 items-center justify-center rounded-none border border-purple-100 bg-white px-4 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                <div className="flex h-20 items-center justify-center overflow-hidden">
                   <img
                     src="/Nigapepic/google-partner-logo.png"
                     alt="Google Partner"
-                    className="h-full max-h-14 w-auto object-contain"
+                    className="h-24 w-auto scale-110 object-contain mix-blend-multiply"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Open Window for Background Robot on Desktop (lg+) */}
-          <div className="hidden lg:block lg:col-span-6" />
+          {/* Right Column: Full Robot Desk Image (Sized cleanly on the side, no overlap) */}
+          <div className="order-1 flex items-center justify-center lg:order-2 lg:col-span-6 lg:justify-end">
+            <img
+              src="/Nigapepic/hero-robot-desk.jpg"
+              alt="NIGAPE AI Robot Learning Workspace"
+              className="h-auto w-full max-w-[540px] object-contain mix-blend-multiply lg:max-w-[600px]"
+            />
+          </div>
         </div>
       </div>
     </section>
