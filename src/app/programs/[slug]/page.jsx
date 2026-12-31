@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import Homesection7 from "@/Homesections/Homesection7";
 import ProgramEnquiryForm from "@/components/ProgramEnquiryForm";
+import ToolLogoSvg from "@/components/ToolLogoSvg";
 import {
   ALL_TRACK_PROGRAMS,
   PROGRAM_TRACKS,
@@ -58,6 +59,17 @@ export async function generateMetadata({ params }) {
     },
   };
 }
+
+const HERO_TOOLS = [
+  "ChatGPT",
+  "Gemini",
+  "Meta AI",
+  "LangChain",
+  "Python",
+  "Hugging Face",
+  "Midjourney",
+  "Power BI",
+];
 
 const WHY_CHOOSE_ITEMS = [
   {
@@ -219,37 +231,31 @@ export default async function DedicatedTrackProgramPage({ params }) {
             </h1>
 
             <p className="max-w-2xl text-sm leading-relaxed text-[#4b4866] sm:text-base">
-              Master {program.content.join(", ")} with NIGAPE&apos;s structured{" "}
-              <strong className="text-[#14122b]">{program.timeFrame}</strong> program designed for{" "}
-              <strong className="text-[#6d28d9]">{meta?.productFor}</strong>.
+              Build real-world AI agents, automation workflows, and production projects with live mentor guidance —{" "}
+              <strong className="text-[#14122b]">100% hands-on training</strong> designed to make you{" "}
+              <strong className="text-[#6d28d9]">job, freelance, and startup ready</strong>.
             </p>
 
-            {/* Quick Info Grid */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-purple-200 bg-white p-3.5 shadow-xs">
-                <span className="block text-[10px] font-bold tracking-wider text-[#64748b] uppercase">
-                  Duration
+            {/* AI Tools Showcase Strip (Replaces Duration / Designed For / Mission boxes) */}
+            <div className="rounded-2xl border border-purple-200 bg-white/95 p-4 shadow-sm">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-extrabold tracking-wider text-[#6d28d9] uppercase">
+                  AI Tools &amp; Tech Stack You&apos;ll Master
                 </span>
-                <span className="mt-1 flex items-center gap-1.5 text-sm font-extrabold text-[#14122b]">
-                  <Clock className="h-4 w-4 text-[#6d28d9]" aria-hidden="true" />
-                  {program.timeFrame}
-                </span>
-              </div>
-              <div className="rounded-2xl border border-purple-200 bg-white p-3.5 shadow-xs">
-                <span className="block text-[10px] font-bold tracking-wider text-[#64748b] uppercase">
-                  Designed For
-                </span>
-                <span className="mt-1 block text-xs font-extrabold text-[#14122b] sm:text-sm">
-                  {meta?.productFor}
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                  2,850+ Learners Trained • Live Projects
                 </span>
               </div>
-              <div className="rounded-2xl border border-purple-200 bg-white p-3.5 shadow-xs">
-                <span className="block text-[10px] font-bold tracking-wider text-[#64748b] uppercase">
-                  Mission / Track
-                </span>
-                <span className="mt-1 block text-xs font-extrabold text-[#6d28d9] sm:text-sm">
-                  {meta?.mission}
-                </span>
+              <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-8">
+                {HERO_TOOLS.map((tool) => (
+                  <div
+                    key={tool}
+                    title={tool}
+                    className="flex h-12 items-center justify-center rounded-xl border border-purple-100 bg-[#faf8ff] p-2 shadow-xs transition hover:scale-105 hover:border-purple-300"
+                  >
+                    <ToolLogoSvg name={tool} className="h-6 w-6" />
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -258,14 +264,14 @@ export default async function DedicatedTrackProgramPage({ params }) {
                 href="?enroll=1"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(109,40,217,0.35)] transition hover:scale-[1.03] hover:brightness-110"
               >
-                <span>Enroll Now</span>
+                <span>Book Free Demo &amp; Enroll</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="#roadmap"
                 className="inline-flex items-center gap-2 rounded-full border-2 border-purple-300 bg-white px-6 py-3 text-sm font-bold text-[#6d28d9] transition hover:bg-purple-50"
               >
-                <span>View Full Roadmap</span>
+                <span>Explore Full Roadmap</span>
               </a>
             </div>
           </div>
