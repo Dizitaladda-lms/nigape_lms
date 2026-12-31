@@ -107,43 +107,37 @@ const WHY_CHOOSE_ITEMS = [
 const WHAT_WE_PROVIDE = [
   {
     icon: Sparkles,
-    image: "/Nigapepic/journey-01.png",
-    tag: "01 • Live Training",
+    image: "/group/newgroup.jpeg",
     title: "Live Mentor-Led Classes",
     desc: "Interactive live sessions with industry AI practitioners — both at our GK2 Delhi campus and live online.",
   },
   {
     icon: Layers,
-    image: "/Nigapepic/journey-02.png",
-    tag: "02 • Execution",
+    image: "/Nigapepic/course-hero-bg.jpg",
     title: "Real-World Capstone Projects",
     desc: "Build portfolio-grade AI chatbots, multi-agent systems, and business automation workflows from scratch.",
   },
   {
     icon: Headphones,
-    image: "/Nigapepic/journey-03.png",
-    tag: "03 • Mentorship",
+    image: "/shagun-trainer.jpg",
     title: "Dedicated Doubt & Lab Support",
     desc: "Guided troubleshooting for prompts, Python workflows, API integrations, and project deployment.",
   },
   {
-    icon: Award,
-    image: "/Nigapepic/journey-04.png",
-    tag: "04 • Branding",
+    icon: Code2,
+    image: "/group/group_final.webp",
     title: "GitHub, Portfolio & LinkedIn Setup",
     desc: "We help package every project into a recruiter-ready portfolio and professional GitHub profile.",
   },
   {
     icon: Rocket,
-    image: "/Nigapepic/journey-05.png",
-    tag: "05 • Growth",
+    image: "/convocation/ceremony-3.webp",
     title: "Startup & Freelancing Launchpad",
     desc: "Learn how to price AI services, pitch clients or investors, and launch independent AI solutions.",
   },
   {
     icon: GraduationCap,
-    image: "/Nigapepic/journey-robot.png",
-    tag: "06 • Career",
+    image: "/convocation/ceremony-1.webp",
     title: "Campus Convocation & Placement Help",
     desc: "Resume refinement, mock interviews, and verified certification awarded at campus convocation.",
   },
@@ -318,18 +312,26 @@ export default async function DedicatedTrackProgramPage({ params }) {
         </div>
       </section>
 
-      {/* 3. WHAT WE PROVIDE (3D Graphic Cards + Centerpiece) */}
-      <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-16">
+      {/* 3. WHAT WE PROVIDE (3x2 Cards with Blended Right-Side Photos) */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#faf8ff] via-[#f4efff] to-[#ede5ff] px-4 py-14 sm:px-6 sm:py-16">
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c4b5fd]/30 blur-3xl"
+          className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#c4b5fd]/30 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#c4b5fd]/30 blur-3xl"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto mb-10 max-w-3xl text-center">
-            <span className="inline-block rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.16em] text-[#6d28d9] uppercase shadow-xs">
-              Program Deliverables
-            </span>
+            <div className="flex items-center justify-center gap-4">
+              <span className="hidden h-px w-20 bg-purple-200 sm:block md:w-32" aria-hidden="true" />
+              <span className="inline-block rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.16em] text-[#6d28d9] uppercase shadow-xs">
+                Program Deliverables
+              </span>
+              <span className="hidden h-px w-20 bg-purple-200 sm:block md:w-32" aria-hidden="true" />
+            </div>
             <h2 className="mt-3 text-2xl font-black text-[#14122b] sm:text-4xl">
               What We <span className="text-[#6d28d9]">Provide</span> in This Program
             </h2>
@@ -338,58 +340,50 @@ export default async function DedicatedTrackProgramPage({ params }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Left 3D Visual Centerpiece (4 cols) */}
-            <div className="flex flex-col items-center justify-center lg:col-span-4">
-              <div className="relative flex w-full max-w-[340px] flex-col items-center rounded-3xl border-2 border-white bg-gradient-to-b from-white/95 to-[#ede5ff]/90 p-6 text-center shadow-[0_24px_60px_rgba(109,40,217,0.18)] backdrop-blur-md">
-                <img
-                  src="/Nigapepic/what-you-will-gain-center.png"
-                  alt="NIGAPE 3D AI Program Deliverables"
-                  loading="lazy"
-                  className="h-auto w-full max-w-[260px] object-contain drop-shadow-[0_18px_30px_rgba(109,40,217,0.28)]"
-                />
-                <span className="mt-3 inline-block rounded-full bg-[#6d28d9] px-4 py-1 text-xs font-bold text-white shadow-sm">
-                  360° AI Career Ecosystem
-                </span>
-                <p className="mt-2 text-xs leading-relaxed text-[#4b4866]">
-                  Live Training + Real Projects + Internship + Portfolio + Placement Support
-                </p>
-              </div>
-            </div>
-
-            {/* Right 6 Interactive 3D Deliverable Cards (8 cols) */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
-              {WHAT_WE_PROVIDE.map((item) => (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {WHAT_WE_PROVIDE.map((item) => {
+              const IconComp = item.icon;
+              return (
                 <article
                   key={item.title}
-                  className="group [perspective:900px]"
+                  className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-purple-200/80 bg-white p-5 shadow-[0_14px_36px_rgba(109,40,217,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-[#6d28d9]/60 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)]"
                 >
-                  <div className="relative flex h-full items-start gap-4 rounded-3xl border border-purple-200/90 bg-white/95 p-5 shadow-[0_14px_34px_rgba(109,40,217,0.1)] transition-all duration-300 [transform-style:preserve-3d] group-hover:border-[#6d28d9]/60 group-hover:[transform:rotateX(3deg)_rotateY(-3deg)_translateY(-5px)] group-hover:shadow-[0_22px_48px_rgba(109,40,217,0.2)]">
-                    {/* Floating 3D Icon Box */}
-                    <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-purple-100 bg-gradient-to-br from-[#faf8ff] to-[#ede5ff] p-2 shadow-[0_10px_20px_rgba(109,40,217,0.16)] transition-transform duration-300 group-hover:scale-110">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        loading="lazy"
-                        className="h-full w-full object-contain drop-shadow-[0_8px_12px_rgba(109,40,217,0.25)]"
-                      />
-                    </div>
+                  {/* Right-Side Blended Photo */}
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-[52%]" aria-hidden="true">
+                    <img
+                      src={item.image}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-white via-white/75 to-transparent" />
+                  </div>
 
-                    <div className="min-w-0 flex-1">
-                      <span className="inline-block text-[10px] font-extrabold tracking-wider text-[#6d28d9] uppercase">
-                        {item.tag}
+                  {/* Left Content */}
+                  <div className="relative z-10 flex h-full max-w-[62%] flex-col justify-between">
+                    <div>
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#6d28d9] text-white shadow-md shadow-purple-500/25">
+                        <IconComp className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <h3 className="mt-0.5 text-base font-extrabold leading-snug text-[#14122b]">
+                      <h3 className="mt-3.5 text-base font-extrabold leading-snug text-[#14122b]">
                         {item.title}
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#4b4866] sm:text-[13px]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#4b4866]">
                         {item.desc}
                       </p>
                     </div>
+
+                    <Link
+                      href="?enroll=1"
+                      aria-label={`Enquire about ${item.title}`}
+                      className="mt-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] text-white shadow-sm transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 </article>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
