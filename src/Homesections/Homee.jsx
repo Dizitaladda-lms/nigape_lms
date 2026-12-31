@@ -3,22 +3,22 @@ import { GraduationCap, Play } from "lucide-react";
 
 export default function Homee() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#f4f7ff] text-[#14122b]">
+    <section className="relative min-h-screen w-full overflow-hidden bg-white text-[#14122b]">
       {/* Full-Bleed AI Robot & Hologram Background Image (Mobile + Desktop) */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="relative h-[320px] w-full sm:h-[400px] lg:h-full">
           <img
-            src="/Nigapepic/course-hero-bg.jpg"
+            src="/Nigapepic/hero-robot-desk.jpg"
             alt=""
-            className="h-full w-full object-cover object-[72%_center] lg:object-[65%_center]"
+            className="h-full w-full object-contain object-center lg:object-contain lg:object-right"
           />
           {/* Mobile & Tablet vertical fade so image blends seamlessly into the section */}
-          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/70 to-transparent lg:hidden" />
-          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#f4f7ff] via-[#f4f7ff]/85 to-transparent lg:hidden" />
+          <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-white/80 to-transparent lg:hidden" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/85 to-transparent lg:hidden" />
         </div>
-        {/* Desktop Soft Shadow / Readability Backdrop behind Left Text Area */}
-        <div className="hidden lg:block lg:absolute lg:inset-0 lg:w-[62%] lg:bg-gradient-to-r lg:from-[#f8faff]/95 lg:via-[#f4f7ff]/85 lg:to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#faf8ff] to-transparent" />
+        {/* Desktop Soft Readability Backdrop behind Left Text Area */}
+        <div className="hidden lg:block lg:absolute lg:inset-0 lg:w-[54%] lg:bg-gradient-to-r lg:from-white lg:via-white/90 lg:to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#faf8ff] to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-12 pt-[250px] sm:px-8 sm:pb-14 sm:pt-[320px] lg:pt-32">
@@ -85,61 +85,30 @@ export default function Homee() {
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {/* Skill India */}
-                <div className="flex h-16 items-center justify-center rounded-none border border-purple-100 bg-white px-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
-                  <div className="flex flex-col items-center text-center">
-                    <svg viewBox="0 0 36 24" className="mb-0.5 h-5 w-8" aria-hidden="true">
-                      <rect x="6" y="1.5" width="24" height="16" rx="2" fill="#f8fafc" stroke="#1e293b" strokeWidth="1.6" />
-                      <circle cx="18" cy="8" r="2.6" fill="#f97316" />
-                      <path d="M12.5 14.5c1.5-2.6 9.5-2.6 11 0" stroke="#16a34a" strokeWidth="2" fill="none" strokeLinecap="round" />
-                      <path d="M13 21h10" stroke="#1e293b" strokeWidth="1.8" strokeLinecap="round" />
-                    </svg>
-                    <span className="text-[13px] font-extrabold leading-none tracking-tight text-[#1e293b]">
-                      Skill India
-                    </span>
-                    <span className="mt-0.5 text-[8px] font-semibold text-[#475569]">
-                      कौशल भारत - कुशल भारत
-                    </span>
-                  </div>
+                <div className="flex h-20 items-center justify-center rounded-none border border-purple-100 bg-white px-4 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                  <img
+                    src="/Nigapepic/skill-india-logo.png"
+                    alt="Skill India - Kaushal Bharat Kushal Bharat"
+                    className="h-full max-h-14 w-auto object-contain"
+                  />
                 </div>
 
                 {/* Digital India */}
-                <div className="flex h-16 items-center justify-center rounded-none border border-purple-100 bg-white px-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
-                  <div className="flex items-center gap-2">
-                    <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" aria-hidden="true">
-                      <path d="M15 4c6.6 0 12 5.4 12 12s-5.4 12-12 12" fill="none" stroke="#f97316" strokeWidth="4" strokeLinecap="round" />
-                      <path d="M15 9c3.9 0 7 3.1 7 7s-3.1 7-7 7" fill="none" stroke="#16a34a" strokeWidth="3.5" strokeLinecap="round" />
-                      <circle cx="10.5" cy="10.5" r="2.2" fill="#0284c7" />
-                      <path d="M10.5 15v7.5" stroke="#0284c7" strokeWidth="3.2" strokeLinecap="round" />
-                    </svg>
-                    <div className="text-left">
-                      <span className="block text-[13px] font-bold leading-tight text-[#334155]">
-                        Digital India
-                      </span>
-                      <span className="block text-[9px] font-medium text-[#64748b]">
-                        Power To Empower
-                      </span>
-                    </div>
-                  </div>
+                <div className="flex h-20 items-center justify-center rounded-none border border-purple-100 bg-white px-4 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                  <img
+                    src="/Nigapepic/digital-india-logo.png"
+                    alt="Digital India - Power To Empower"
+                    className="h-full max-h-14 w-auto object-contain"
+                  />
                 </div>
 
                 {/* Google Partner */}
-                <div className="flex h-16 items-center justify-center rounded-none border border-purple-100 bg-white px-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-9 w-1.5 rounded-sm bg-[#4285f4]" aria-hidden="true" />
-                    <div className="text-left leading-tight">
-                      <span className="block text-[13px] font-semibold tracking-tight">
-                        <span className="text-[#4285f4]">G</span>
-                        <span className="text-[#ea4335]">o</span>
-                        <span className="text-[#fbbc05]">o</span>
-                        <span className="text-[#4285f4]">g</span>
-                        <span className="text-[#34a853]">l</span>
-                        <span className="text-[#ea4335]">e</span>
-                      </span>
-                      <span className="block text-[15px] font-medium text-[#5f6368]">
-                        Partner
-                      </span>
-                    </div>
-                  </div>
+                <div className="flex h-20 items-center justify-center rounded-none border border-purple-100 bg-white px-4 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                  <img
+                    src="/Nigapepic/google-partner-logo.png"
+                    alt="Google Partner"
+                    className="h-full max-h-14 w-auto object-contain"
+                  />
                 </div>
               </div>
             </div>
