@@ -5,21 +5,21 @@ import {
   ArrowRight,
   Award,
   Briefcase,
+  Building2,
   CheckCircle2,
   Clock,
   Code2,
-  Compass,
   GraduationCap,
   Headphones,
   Layers,
-  Mic,
   Rocket,
   ShieldCheck,
   Sparkles,
-  TrendingUp,
+  Users,
   XCircle,
 } from "lucide-react";
 import Homesection7 from "@/Homesections/Homesection7";
+import ProgramEnquiryForm from "@/components/ProgramEnquiryForm";
 import {
   ALL_TRACK_PROGRAMS,
   PROGRAM_TRACKS,
@@ -61,34 +61,34 @@ export async function generateMetadata({ params }) {
 
 const WHY_CHOOSE_ITEMS = [
   {
-    icon: Code2,
-    title: "100% Practical, Project-First Training",
-    desc: "No outdated textbook theory. Every stage focuses on building real AI agents, RAG pipelines, and working applications.",
+    icon: GraduationCap,
+    title: "DU SOL Degree",
+    desc: "Recognised Delhi University (DU SOL) degree pathway alongside your complete AI & Prompt Engineering mastery.",
   },
   {
-    icon: Mic,
-    title: "American & British Accent + Pitching",
-    desc: "Dedicated communication, accent refinement, and investor/client pitching training so learners stand out globally.",
+    icon: Award,
+    title: "Private College Degree",
+    desc: "Flexible Private College / University Graduation & Post Graduation degree option for well-rounded academic credentials.",
+  },
+  {
+    icon: Code2,
+    title: "In-Demand AI Skills",
+    desc: "Learn practical Generative AI, Prompt Engineering, LLMs, RAG, AI Agents, and automation tools from scratch.",
+  },
+  {
+    icon: Building2,
+    title: "Corporate Environment & Real Projects",
+    desc: "Train inside a corporate-style workspace with sprint reviews while building real-world industry AI projects.",
+  },
+  {
+    icon: Users,
+    title: "Hands-On Internship",
+    desc: "Gain real internship exposure working on live client and business automation use-cases before you graduate.",
   },
   {
     icon: Briefcase,
-    title: "Job, Business & Freelancing Ready",
-    desc: "Structured training designed to prepare learners for high-paying AI jobs, freelance clients, and startup creation.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Verified Degrees & ISO Certification",
-    desc: "Backed by NIGAPE's ISO-aligned curriculum with DU SOL / Private College degree options in graduate & PG tracks.",
-  },
-  {
-    icon: Compass,
-    title: "Personalised 1-on-1 Mentor Guidance",
-    desc: "Small batch mentorship with live code reviews, architecture feedback, and step-by-step doubt resolution.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Updated for Latest 2026 AI Stack",
-    desc: "Continuously updated curriculum covering ChatGPT, Gemini, Claude, LangChain, Langflow, OpenAI Swarm & Vector DBs.",
+    title: "Dedicated Placement Support",
+    desc: "Get resume refinement, mock interviews, portfolio building, and direct placement assistance with hiring partners.",
   },
 ];
 
@@ -258,15 +258,9 @@ export default async function DedicatedTrackProgramPage({ params }) {
             </div>
           </div>
 
-          {/* Right Cover Image (5 cols) */}
+          {/* Right Enquiry Form (5 cols) */}
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border-2 border-white bg-white p-2 shadow-[0_20px_50px_rgba(109,40,217,0.16)]">
-              <img
-                src={program.image}
-                alt={program.title}
-                className="aspect-video w-full rounded-2xl object-cover"
-              />
-            </div>
+            <ProgramEnquiryForm programTitle={program.title} trackLabel={track?.label} />
           </div>
         </div>
       </section>
