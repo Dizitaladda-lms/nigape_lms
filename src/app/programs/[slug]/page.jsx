@@ -95,31 +95,43 @@ const WHY_CHOOSE_ITEMS = [
 const WHAT_WE_PROVIDE = [
   {
     icon: Sparkles,
+    image: "/Nigapepic/journey-01.png",
+    tag: "01 • Live Training",
     title: "Live Mentor-Led Classes",
     desc: "Interactive live sessions with industry AI practitioners — both at our GK2 Delhi campus and live online.",
   },
   {
     icon: Layers,
+    image: "/Nigapepic/journey-02.png",
+    tag: "02 • Execution",
     title: "Real-World Capstone Projects",
     desc: "Build portfolio-grade AI chatbots, multi-agent systems, and business automation workflows from scratch.",
   },
   {
     icon: Headphones,
+    image: "/Nigapepic/journey-03.png",
+    tag: "03 • Mentorship",
     title: "Dedicated Doubt & Lab Support",
     desc: "Guided troubleshooting for prompts, Python workflows, API integrations, and project deployment.",
   },
   {
     icon: Award,
+    image: "/Nigapepic/journey-04.png",
+    tag: "04 • Branding",
     title: "GitHub, Portfolio & LinkedIn Setup",
     desc: "We help package every project into a recruiter-ready portfolio and professional GitHub profile.",
   },
   {
     icon: Rocket,
+    image: "/Nigapepic/journey-05.png",
+    tag: "05 • Growth",
     title: "Startup & Freelancing Launchpad",
     desc: "Learn how to price AI services, pitch clients or investors, and launch independent AI solutions.",
   },
   {
     icon: GraduationCap,
+    image: "/Nigapepic/journey-robot.png",
+    tag: "06 • Career",
     title: "Campus Convocation & Placement Help",
     desc: "Resume refinement, mock interviews, and verified certification awarded at campus convocation.",
   },
@@ -300,11 +312,16 @@ export default async function DedicatedTrackProgramPage({ params }) {
         </div>
       </section>
 
-      {/* 3. WHAT WE PROVIDE */}
-      <section className="px-4 py-14 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-7xl">
+      {/* 3. WHAT WE PROVIDE (3D Graphic Cards + Centerpiece) */}
+      <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-16">
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c4b5fd]/30 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto mb-10 max-w-3xl text-center">
-            <span className="inline-block rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.16em] text-[#6d28d9] uppercase">
+            <span className="inline-block rounded-full border border-purple-200 bg-white px-4 py-1 text-xs font-bold tracking-[0.16em] text-[#6d28d9] uppercase shadow-xs">
               Program Deliverables
             </span>
             <h2 className="mt-3 text-2xl font-black text-[#14122b] sm:text-4xl">
@@ -315,22 +332,58 @@ export default async function DedicatedTrackProgramPage({ params }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {WHAT_WE_PROVIDE.map((item) => {
-              const IconComp = item.icon;
-              return (
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            {/* Left 3D Visual Centerpiece (4 cols) */}
+            <div className="flex flex-col items-center justify-center lg:col-span-4">
+              <div className="relative flex w-full max-w-[340px] flex-col items-center rounded-3xl border-2 border-white bg-gradient-to-b from-white/95 to-[#ede5ff]/90 p-6 text-center shadow-[0_24px_60px_rgba(109,40,217,0.18)] backdrop-blur-md">
+                <img
+                  src="/Nigapepic/what-you-will-gain-center.png"
+                  alt="NIGAPE 3D AI Program Deliverables"
+                  loading="lazy"
+                  className="h-auto w-full max-w-[260px] object-contain drop-shadow-[0_18px_30px_rgba(109,40,217,0.28)]"
+                />
+                <span className="mt-3 inline-block rounded-full bg-[#6d28d9] px-4 py-1 text-xs font-bold text-white shadow-sm">
+                  360° AI Career Ecosystem
+                </span>
+                <p className="mt-2 text-xs leading-relaxed text-[#4b4866]">
+                  Live Training + Real Projects + Internship + Portfolio + Placement Support
+                </p>
+              </div>
+            </div>
+
+            {/* Right 6 Interactive 3D Deliverable Cards (8 cols) */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
+              {WHAT_WE_PROVIDE.map((item) => (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-purple-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#6d28d9]/60"
+                  className="group [perspective:900px]"
                 >
-                  <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#6d28d9] text-white">
-                    <IconComp className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="text-lg font-extrabold text-[#14122b]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4b4866]">{item.desc}</p>
+                  <div className="relative flex h-full items-start gap-4 rounded-3xl border border-purple-200/90 bg-white/95 p-5 shadow-[0_14px_34px_rgba(109,40,217,0.1)] transition-all duration-300 [transform-style:preserve-3d] group-hover:border-[#6d28d9]/60 group-hover:[transform:rotateX(3deg)_rotateY(-3deg)_translateY(-5px)] group-hover:shadow-[0_22px_48px_rgba(109,40,217,0.2)]">
+                    {/* Floating 3D Icon Box */}
+                    <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-purple-100 bg-gradient-to-br from-[#faf8ff] to-[#ede5ff] p-2 shadow-[0_10px_20px_rgba(109,40,217,0.16)] transition-transform duration-300 group-hover:scale-110">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="h-full w-full object-contain drop-shadow-[0_8px_12px_rgba(109,40,217,0.25)]"
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-block text-[10px] font-extrabold tracking-wider text-[#6d28d9] uppercase">
+                        {item.tag}
+                      </span>
+                      <h3 className="mt-0.5 text-base font-extrabold leading-snug text-[#14122b]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#4b4866] sm:text-[13px]">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
                 </article>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
       </section>
