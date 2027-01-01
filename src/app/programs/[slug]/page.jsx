@@ -108,37 +108,37 @@ const WHY_CHOOSE_ITEMS = [
 const WHAT_WE_PROVIDE = [
   {
     icon: Sparkles,
-    image: "/group/newgroup.jpeg",
+    image: "/Nigapepic/deliverable-1.jpg",
     title: "Live Mentor-Led Classes",
     desc: "Interactive live sessions with industry AI practitioners — both at our GK2 Delhi campus and live online.",
   },
   {
     icon: Layers,
-    image: "/Nigapepic/course-hero-bg.jpg",
+    image: "/Nigapepic/deliverable-2.jpg",
     title: "Real-World Capstone Projects",
     desc: "Build portfolio-grade AI chatbots, multi-agent systems, and business automation workflows from scratch.",
   },
   {
     icon: Headphones,
-    image: "/shagun-trainer.jpg",
+    image: "/Nigapepic/deliverable-3.jpg",
     title: "Dedicated Doubt & Lab Support",
     desc: "Guided troubleshooting for prompts, Python workflows, API integrations, and project deployment.",
   },
   {
     icon: Code2,
-    image: "/group/group_final.webp",
+    image: "/Nigapepic/deliverable-4.jpg",
     title: "GitHub, Portfolio & LinkedIn Setup",
     desc: "We help package every project into a recruiter-ready portfolio and professional GitHub profile.",
   },
   {
     icon: Rocket,
-    image: "/convocation/ceremony-3.webp",
+    image: "/Nigapepic/deliverable-5.jpg",
     title: "Startup & Freelancing Launchpad",
     desc: "Learn how to price AI services, pitch clients or investors, and launch independent AI solutions.",
   },
   {
     icon: GraduationCap,
-    image: "/convocation/ceremony-1.webp",
+    image: "/Nigapepic/deliverable-6.jpg",
     title: "Campus Convocation & Placement Help",
     desc: "Resume refinement, mock interviews, and verified certification awarded at campus convocation.",
   },
@@ -368,15 +368,15 @@ export default async function DedicatedTrackProgramPage({ params }) {
                   key={item.title}
                   className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-none border border-purple-200/80 bg-white p-5 shadow-[0_14px_36px_rgba(109,40,217,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-[#6d28d9]/60 hover:shadow-[0_20px_48px_rgba(109,40,217,0.16)]"
                 >
-                  {/* Right-Side Blended Photo */}
-                  <div className="pointer-events-none absolute inset-y-0 right-0 w-[52%]" aria-hidden="true">
+                  {/* Right-Side Pre-Blended Photo across full card width */}
+                  <div className="pointer-events-none absolute inset-0" aria-hidden="true">
                     <img
                       src={item.image}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-right transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-white via-white/75 to-transparent" />
+                    <div className="absolute inset-y-0 left-0 w-[56%] bg-gradient-to-r from-white via-white/80 to-transparent" />
                   </div>
 
                   {/* Left Content */}
