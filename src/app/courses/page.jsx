@@ -3,6 +3,8 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from "next/link";
 import ToolLogoSvg from "@/components/ToolLogoSvg";
+import StudentReviewVideos from "@/Homesections/StudentReviewVideos";
+import StudentProfilesCarousel from "@/Homesections/StudentProfilesCarousel";
 import { PROGRAM_TRACKS, TRACK_META, TRACK_COURSES } from "@/Data/trackPrograms";
 import { courses as dataCourses } from "../../Data/data";
 
@@ -849,6 +851,10 @@ export default function CoursesPage() {
           )}
         </div>
       </section>
+
+      {/* Student Review Videos & Comments */}
+      <StudentReviewVideos />
+      <StudentProfilesCarousel />
 
       <style jsx global>{`
         @keyframes marquee {

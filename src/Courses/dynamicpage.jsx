@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Homsection7 from '@/Homesections/Homesection7';
 import StudentReviewVideos from '@/Homesections/StudentReviewVideos';
+import StudentProfilesCarousel from '@/Homesections/StudentProfilesCarousel';
 import ToolLogoSvg from '@/components/ToolLogoSvg';
 import {
   Award,
@@ -453,8 +454,9 @@ const CoursePage = ({ course }) => {
         </div>
       </section>
 
-      {/* Student Review Videos */}
+      {/* Student Review Videos & Comments */}
       <StudentReviewVideos />
+      <StudentProfilesCarousel />
 
       {/* Recommended Courses (Square Cards) */}
       <section className="border-t border-purple-200/70 bg-white px-4 py-16 sm:px-6">

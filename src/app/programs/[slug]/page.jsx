@@ -17,6 +17,8 @@ import {
   Users,
 } from "lucide-react";
 import Homesection7 from "@/Homesections/Homesection7";
+import StudentProfilesCarousel from "@/Homesections/StudentProfilesCarousel";
+import StudentReviewVideos from "@/Homesections/StudentReviewVideos";
 import ProgramEnquiryForm from "@/components/ProgramEnquiryForm";
 import RoadmapStackCards from "@/components/RoadmapStackCards";
 import StoryComparisonSection from "@/components/StoryComparisonSection";
@@ -505,6 +507,10 @@ export default async function DedicatedTrackProgramPage({ params }) {
           </div>
         </div>
       </section>
+
+      {/* Student Review Videos & Comments */}
+      <StudentReviewVideos />
+      <StudentProfilesCarousel />
 
       {/* FAQ */}
       <Homesection7 />

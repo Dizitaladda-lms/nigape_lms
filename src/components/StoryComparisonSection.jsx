@@ -99,165 +99,149 @@ export default function StoryComparisonSection() {
 
   return (
     <section className="relative bg-white text-[#14122b]">
-      {/* DESKTOP (lg+): Sticky Scroll-Lock Storytelling ("screen still ho jaygi") */}
-      <div ref={containerRef} className="relative hidden lg:block lg:h-[300vh]">
-        <div className="sticky top-16 flex h-[calc(100vh-4.5rem)] items-center py-6">
-          <div className="mx-auto w-full max-w-7xl px-6">
-            {/* Compact Header + Chapter Progress Bar */}
-            <div className="mb-6 flex flex-col items-center text-center">
-              <span className="inline-block rounded-none border border-rose-200 bg-rose-50 px-3.5 py-1 text-[11px] font-bold tracking-[0.16em] text-rose-700 uppercase">
-                Make The Right Choice
-              </span>
-              <h2 className="mt-2 text-3xl font-black tracking-tight text-[#14122b] xl:text-4xl">
-                What Happens If You{" "}
-                <span className="text-[#6d28d9]">Don&apos;t Choose NIGAPE?</span>
-              </h2>
-              <p className="mt-1.5 max-w-2xl text-sm text-[#4b4866]">
-                See the clear difference between traditional theory-only courses and NIGAPE&apos;s career-first AI training.
-              </p>
+      {/* DESKTOP (lg+): Full-Screen Sticky Scroll-Lock Storytelling */}
+      <div ref={containerRef} className="relative hidden lg:block lg:h-[340vh]">
+        <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-[#0b0817] pb-8 pt-24 text-white">
+          {/* Full-Screen Animated Split-Comparison Background Image */}
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={current.chapter}
+                src={current.image}
+                alt={`${current.phase}: Without NIGAPE vs With NIGAPE`}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 1.04 }
+                }
+                animate={{ opacity: 1, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.99 }
+                }
+                transition={{ duration: 0.45, ease: "easeOut" }}
+                className="h-full w-full object-cover object-center"
+              />
+            </AnimatePresence>
+            {/* Top & Bottom Readability Gradients so floating content stays crisp */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0b0817]/85 via-[#0b0817]/25 to-[#0b0817]/90" />
+            <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#0b0817]/95 via-[#0b0817]/65 to-transparent" />
+          </div>
 
-              {/* 4 Chapter Steps + Progress Track */}
-              <div className="mt-4 w-full max-w-2xl">
-                <div className="grid grid-cols-4 gap-2">
-                  {STORY_CHAPTERS.map((ch, idx) => {
-                    const isActive = idx === activeIdx;
-                    const isPast = idx < activeIdx;
-                    return (
-                      <button
-                        key={ch.chapter}
-                        type="button"
-                        onClick={() => setActiveIdx(idx)}
-                        className={`rounded-none border px-3 py-1.5 text-xs font-extrabold transition ${
-                          isActive
-                            ? "border-[#6d28d9] bg-[#6d28d9] text-white shadow-sm"
-                            : isPast
-                            ? "border-purple-300 bg-purple-50 text-[#6d28d9]"
-                            : "border-purple-100 bg-white text-[#64748b] hover:border-purple-300"
-                        }`}
-                      >
-                        {ch.chapter} • {ch.shortLabel}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="mt-2 h-1 w-full bg-purple-100">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] transition-all duration-300"
-                    style={{ width: `${progressPct}%` }}
-                  />
-                </div>
-              </div>
-            </div>
+          {/* TOP OVERLAY: Title + 4 Level Tabs + Progress Bar */}
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-6 text-center">
+            <span className="inline-block rounded-none border border-rose-300/40 bg-rose-950/70 px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-rose-200 uppercase backdrop-blur-md">
+              Make The Right Choice
+            </span>
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-white drop-shadow-md xl:text-4xl">
+              What Happens If You{" "}
+              <span className="text-[#c084fc]">Don&apos;t Choose NIGAPE?</span>
+            </h2>
+            <p className="mx-auto mt-1 max-w-2xl text-xs text-slate-200 sm:text-sm">
+              See the clear difference between traditional theory-only courses and NIGAPE&apos;s career-first AI training.
+            </p>
 
-            {/* Split Visual + Comparison Content */}
-            <div className="grid grid-cols-12 items-center gap-8">
-              {/* Left (7 cols): Animated Visual Comparison Image */}
-              <div className="col-span-7">
-                <div className="relative aspect-video w-full overflow-hidden rounded-none border border-purple-200 bg-[#faf8ff] p-2 shadow-[0_20px_50px_rgba(109,40,217,0.12)]">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={current.chapter}
-                      initial={
-                        prefersReducedMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.97 }
-                      }
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={
-                        prefersReducedMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 1.02 }
-                      }
-                      transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="relative h-full w-full overflow-hidden"
+            {/* 4 Level Stepper */}
+            <div className="mx-auto mt-4 w-full max-w-3xl">
+              <div className="grid grid-cols-4 gap-2">
+                {STORY_CHAPTERS.map((ch, idx) => {
+                  const isActive = idx === activeIdx;
+                  const isPast = idx < activeIdx;
+                  return (
+                    <button
+                      key={ch.chapter}
+                      type="button"
+                      onClick={() => setActiveIdx(idx)}
+                      className={`rounded-none border px-3 py-2 text-xs font-extrabold backdrop-blur-md transition ${
+                        isActive
+                          ? "border-[#a855f7] bg-[#6d28d9] text-white shadow-[0_0_20px_rgba(124,58,237,0.5)]"
+                          : isPast
+                          ? "border-purple-400/50 bg-[#1e1b4b]/75 text-purple-200"
+                          : "border-white/20 bg-black/45 text-slate-300 hover:border-purple-400/60 hover:text-white"
+                      }`}
                     >
-                      <img
-                        src={current.image}
-                        alt={`${current.phase}: Without NIGAPE vs With NIGAPE`}
-                        className="h-full w-full object-cover"
-                      />
-                      {/* Bottom Corner Labels */}
-                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-rose-950/90 px-3 py-1 text-[11px] font-bold text-rose-100 backdrop-blur-xs">
-                        <AlertTriangle className="h-3.5 w-3.5 text-rose-300" aria-hidden="true" />
-                        <span>Without NIGAPE</span>
-                      </span>
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-[#4c1d95]/90 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
-                        <ShieldCheck className="h-3.5 w-3.5 text-purple-200" aria-hidden="true" />
-                        <span>With NIGAPE</span>
-                      </span>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
+                      {ch.chapter} • {ch.shortLabel}
+                    </button>
+                  );
+                })}
               </div>
-
-              {/* Right (5 cols): Active Chapter Comparison Cards */}
-              <div className="col-span-5">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.chapter}
-                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="space-y-4"
-                  >
-                    <div className="inline-flex items-center gap-2 border border-purple-200 bg-[#faf8ff] px-3 py-1 text-xs font-extrabold text-[#6d28d9]">
-                      <span className="bg-[#6d28d9] px-2 py-0.5 text-[10px] text-white uppercase">
-                        {current.chapter}
-                      </span>
-                      <span>{current.phase}</span>
-                    </div>
-
-                    {/* Traditional Path Card */}
-                    <article className="flex items-start gap-3 border border-rose-200 bg-rose-50/60 p-4">
-                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" aria-hidden="true" />
-                      <div>
-                        <p className="text-[10px] font-extrabold tracking-wider text-rose-700 uppercase">
-                          Without NIGAPE (Traditional)
-                        </p>
-                        <h3 className="mt-0.5 text-base font-extrabold text-rose-950">
-                          {current.traditional.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-rose-900/85">
-                          {current.traditional.text}
-                        </p>
-                      </div>
-                    </article>
-
-                    {/* NIGAPE Path Card */}
-                    <article className="flex items-start gap-3 border-2 border-[#6d28d9]/40 bg-gradient-to-br from-[#faf8ff] to-[#ede5ff] p-4 shadow-sm">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
-                      <div>
-                        <p className="text-[10px] font-extrabold tracking-wider text-[#6d28d9] uppercase">
-                          With NIGAPE (Career-First)
-                        </p>
-                        <h3 className="mt-0.5 text-base font-extrabold text-[#14122b]">
-                          {current.nigape.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#4b4866]">
-                          {current.nigape.text}
-                        </p>
-                      </div>
-                    </article>
-
-                    <div className="flex items-center justify-between pt-1">
-                      <Link
-                        href="?enroll=1"
-                        className="inline-flex items-center gap-2 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:brightness-110"
-                      >
-                        <span>Choose the NIGAPE Path</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                      <span className="text-[11px] font-semibold text-[#64748b]">
-                        {activeIdx < STORY_CHAPTERS.length - 1
-                          ? "Scroll for next chapter ↓"
-                          : "Story complete ✓"}
-                      </span>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+              <div className="mt-2 h-1 w-full bg-white/15">
+                <div
+                  className="h-full bg-gradient-to-r from-[#a855f7] to-[#7c3aed] transition-all duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
               </div>
             </div>
+          </div>
+
+          {/* BOTTOM OVERLAY: Floating Comparison Cards aligned over Left & Right halves */}
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.chapter}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="space-y-4"
+              >
+                <div className="grid grid-cols-2 gap-8">
+                  {/* Left Floating Card (Over Traditional Half) */}
+                  <article className="flex items-start gap-3.5 border border-rose-400/40 bg-[#1f0a14]/80 p-5 shadow-2xl backdrop-blur-md">
+                    <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+                    <div>
+                      <p className="text-[11px] font-extrabold tracking-wider text-rose-300 uppercase">
+                        Without NIGAPE • {current.phase}
+                      </p>
+                      <h3 className="mt-1 text-lg font-extrabold text-white">
+                        {current.traditional.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-rose-100/90 sm:text-sm">
+                        {current.traditional.text}
+                      </p>
+                    </div>
+                  </article>
+
+                  {/* Right Floating Card (Over NIGAPE Half) */}
+                  <article className="flex items-start gap-3.5 border-2 border-[#a855f7]/70 bg-[#1a0b38]/85 p-5 shadow-[0_20px_50px_rgba(124,58,237,0.35)] backdrop-blur-md">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#c084fc]" aria-hidden="true" />
+                    <div>
+                      <p className="text-[11px] font-extrabold tracking-wider text-[#d8b4fe] uppercase">
+                        With NIGAPE • {current.phase}
+                      </p>
+                      <h3 className="mt-1 text-lg font-extrabold text-white">
+                        {current.nigape.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-purple-100/95 sm:text-sm">
+                        {current.nigape.text}
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                {/* Bottom Action & Scroll Level Indicator */}
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-xs font-bold tracking-wider text-purple-200 uppercase">
+                    Level {activeIdx + 1} of {STORY_CHAPTERS.length}
+                  </span>
+
+                  <Link
+                    href="?enroll=1"
+                    className="inline-flex items-center gap-2 rounded-none bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-7 py-3 text-sm font-bold text-white shadow-[0_12px_28px_rgba(124,58,237,0.45)] transition hover:scale-105 hover:brightness-110"
+                  >
+                    <span>Choose the NIGAPE Path</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+
+                  <span className="text-xs font-semibold text-slate-300">
+                    {activeIdx < STORY_CHAPTERS.length - 1
+                      ? "Scroll for next level ↓"
+                      : "All levels explored ✓"}
+                  </span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
