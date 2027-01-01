@@ -30,7 +30,7 @@ import {
   Video,
   Zap,
 } from 'lucide-react';
-import Accordion from './Accordion';
+import RoadmapStackCards from '@/components/RoadmapStackCards';
 import { courses as allCourses } from '@/Data/data';
 
 const FEATURED_TOOLS = [
@@ -353,29 +353,36 @@ const CoursePage = ({ course }) => {
             </ul>
           </section>
 
-          {/* Curriculum (Left 8 cols) + Your Mentor & Course Includes (Right 4 cols) */}
-          <div id="curriculum" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            {/* Course Curriculum */}
-            <section className="rounded-3xl border border-purple-200 bg-white/95 p-6 shadow-sm sm:p-8 lg:col-span-8">
-              <div className="mb-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-[11px] font-bold text-[#6d28d9]">
-                  <span className="h-2 w-2 rounded-full bg-[#7c3aed]" aria-hidden="true" />
-                  Course Curriculum
-                </span>
-                <h2 className="mt-2.5 text-2xl font-black tracking-tight text-[#14122b] sm:text-3xl">
-                  Course <span className="text-[#6d28d9]">Curriculum</span>
-                </h2>
-                <p className="mt-1 text-xs text-[#4b4866] sm:text-sm">
-                  Structured learning path to master AI from basics to advanced level.
-                </p>
-              </div>
-              <Accordion modules={course.modulesByMonth} />
-            </section>
+          {/* Course Curriculum (Full-Width Sticky Stacking Cards) */}
+          <div id="curriculum" className="space-y-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-none border border-purple-200 bg-purple-50 px-4 py-1 text-xs font-bold tracking-[0.16em] text-[#6d28d9] uppercase">
+                Course Curriculum
+              </span>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-[#14122b] sm:text-4xl">
+                Course <span className="text-[#6d28d9]">Curriculum &amp; Roadmap</span>
+              </h2>
+              <p className="mt-2 text-sm text-[#4b4866] sm:text-base">
+                Structured learning path to master AI from basics to advanced level.
+              </p>
+            </div>
 
-            {/* Right Column: Your Mentor + This Course Includes */}
-            <div className="space-y-6 lg:col-span-4">
+            <RoadmapStackCards
+              items={(course.modulesByMonth || []).map((mod, idx) => ({
+                label: `MODULE ${mod.month || idx + 1}:`,
+                title: mod.title,
+                duration: `${mod.hours} Hours • Live Mentor-Led Sessions`,
+                description: `Master ${mod.title} through guided hands-on labs, real-world AI workflows, and industry capstone execution.`,
+                checklist: mod.topics || [],
+                goal: 'Presentations, Live Demo & Mock Interviews',
+                footnote: '*Live projects & AI tools updated every batch',
+              }))}
+            />
+
+            {/* Your Mentor + This Course Includes */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               {/* Your Mentor */}
-              <section className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+              <section className="rounded-none border border-purple-200 bg-white p-6 shadow-sm lg:col-span-6">
                 <div className="mb-4 flex items-center gap-2">
                   <UserCheck className="h-5 w-5 text-[#6d28d9]" aria-hidden="true" />
                   <h2 className="text-lg font-extrabold text-[#14122b]">Your Mentor</h2>
@@ -418,7 +425,7 @@ const CoursePage = ({ course }) => {
               </section>
 
               {/* This Course Includes */}
-              <section className="rounded-3xl border border-purple-200 bg-white p-6 shadow-sm">
+              <section className="rounded-none border border-purple-200 bg-white p-6 shadow-sm lg:col-span-6">
                 <div className="mb-4 flex items-center gap-2">
                   <Gift className="h-5 w-5 text-[#6d28d9]" aria-hidden="true" />
                   <h2 className="text-lg font-extrabold text-[#14122b]">This Course Includes</h2>

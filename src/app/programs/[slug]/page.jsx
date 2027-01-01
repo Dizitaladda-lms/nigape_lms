@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import Homesection7 from "@/Homesections/Homesection7";
 import ProgramEnquiryForm from "@/components/ProgramEnquiryForm";
+import RoadmapStackCards from "@/components/RoadmapStackCards";
 import ToolLogoSvg from "@/components/ToolLogoSvg";
 import {
   ALL_TRACK_PROGRAMS,
@@ -481,28 +482,22 @@ export default async function DedicatedTrackProgramPage({ params }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {program.content.map((moduleTitle, idx) => (
-              <article
-                key={moduleTitle}
-                className="relative flex flex-col justify-between rounded-none border border-purple-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#6d28d9]/60"
-              >
-                <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="inline-flex h-8 items-center rounded-none bg-[#6d28d9] px-3 text-xs font-bold text-white">
-                      Stage {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-xs font-semibold text-[#64748b]">Hands-On Module</span>
-                  </div>
-                  <h3 className="text-lg font-extrabold text-[#14122b]">{moduleTitle}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#4b4866] sm:text-sm">
-                    Practical guided labs, real-world assignments, and mentor review focused on mastering{" "}
-                    <strong className="text-[#14122b]">{moduleTitle}</strong>.
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <RoadmapStackCards
+            items={program.content.map((moduleTitle, idx) => ({
+              label: `STAGE ${String(idx + 1).padStart(2, "0")}:`,
+              title: moduleTitle,
+              duration: `${program.timeFrame} • Guided Hands-On Lab`,
+              description: `Build and deploy production-ready ${moduleTitle} workflows with live mentor guidance, real datasets, and industry-aligned assignments.`,
+              checklist: [
+                `${moduleTitle} Architecture & Briefing`,
+                "Live Mentor-Led Practical Lab Session",
+                "Real-World Project & Prompt/Code Execution",
+                "Portfolio Review & Performance Optimization",
+              ],
+              goal: "Presentations, Live Demo & Mock Interviews",
+              footnote: "*Live projects & AI tools updated every batch",
+            }))}
+          />
 
           {/* Short Course Flexible Duration Tiers Grid (if applicable) */}
           {program.tiers && (
