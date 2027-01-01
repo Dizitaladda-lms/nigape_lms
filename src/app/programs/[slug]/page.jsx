@@ -144,20 +144,55 @@ const WHAT_WE_PROVIDE = [
   },
 ];
 
-const WITHOUT_NIGAPE = [
-  "Stuck watching passive recorded videos with zero practical implementation.",
-  "No real AI portfolio, GitHub projects, or proof of skills for recruiters or clients.",
-  "Outdated curriculum without Agentic AI, RAG, LangChain, or Vector Databases.",
-  "Weak communication & pitching confidence during interviews or client calls.",
-  "No structured roadmap — wasting months figuring out which AI tools actually matter.",
-];
-
-const WITH_NIGAPE = [
-  "Hands-on sprint projects reviewed live by experienced AI mentors.",
-  "Deployable AI chatbots, RAG systems, and automation workflows in your portfolio.",
-  "Complete mastery of modern LLMs, Multi-Agent Frameworks & Vector Databases.",
-  "American & British accent training + confident client and investor pitching.",
-  "Clear stage-by-stage roadmap towards jobs, freelancing income, or company building.",
+const STORY_CHAPTERS = [
+  {
+    chapter: "Chapter 01",
+    phase: "Day 1 • The Starting Line",
+    traditional: {
+      title: "Passive Recorded Videos",
+      text: "Starts watching 3-hour pre-recorded lectures alone. Doubts pile up with no mentor to ask.",
+    },
+    nigape: {
+      title: "Live Mentor Kickoff & First AI Build",
+      text: "Joins live interactive sessions at GK2 / online and builds a working AI workflow on Day 1.",
+    },
+  },
+  {
+    chapter: "Chapter 02",
+    phase: "Week 6 • Real-World Execution",
+    traditional: {
+      title: "Outdated Slides, Zero Production Tools",
+      text: "Stuck reading theory slides — never touches Agentic AI, RAG, LangChain, or Vector Databases.",
+    },
+    nigape: {
+      title: "Deployable AI Agents & RAG Systems",
+      text: "Ships live AI chatbots, multi-agent pipelines, and business automation projects reviewed by mentors.",
+    },
+  },
+  {
+    chapter: "Chapter 03",
+    phase: "Month 3 • Portfolio & Confidence",
+    traditional: {
+      title: "Empty GitHub & Interview Fear",
+      text: "No real portfolio to show recruiters, and struggles with communication during client or job calls.",
+    },
+    nigape: {
+      title: "Recruiter-Ready Portfolio & Pitching",
+      text: "Builds a verified GitHub + LinkedIn showcase with American & British accent and pitching practice.",
+    },
+  },
+  {
+    chapter: "Chapter 04",
+    phase: "Graduation • Career Outcome",
+    traditional: {
+      title: "Just Another PDF Certificate",
+      text: "Ends with a static PDF and still wonders which AI skills actually lead to jobs or freelance income.",
+    },
+    nigape: {
+      title: "Job, Freelance & Startup Ready",
+      text: "Walks into campus convocation with verified certification, placement guidance & earning confidence.",
+    },
+  },
 ];
 
 export default async function DedicatedTrackProgramPage({ params }) {
@@ -408,7 +443,7 @@ export default async function DedicatedTrackProgramPage({ params }) {
         </div>
       </section>
 
-      {/* 4. WHAT HAPPENS IF YOU DON'T CHOOSE US (Comparison Grid) */}
+      {/* 4. WHAT HAPPENS IF YOU DON'T CHOOSE US (4-Chapter Storytelling Timeline) */}
       <section className="bg-white px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-10 max-w-3xl text-center">
@@ -423,46 +458,106 @@ export default async function DedicatedTrackProgramPage({ params }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Without NIGAPE */}
-            <div className="rounded-none border border-rose-200 bg-rose-50/50 p-6 sm:p-8">
-              <div className="mb-5 flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-none bg-rose-100 text-rose-600">
-                  <AlertTriangle className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="text-xl font-extrabold text-rose-950">
-                  Without NIGAPE (Traditional Path)
+          {/* Two Student Journeys Header */}
+          <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="flex items-center gap-3 border border-rose-200 bg-rose-50/70 px-5 py-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-rose-100 text-rose-600">
+                <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-extrabold tracking-wider text-rose-700 uppercase">
+                  Path A • Without NIGAPE
+                </p>
+                <h3 className="text-base font-extrabold text-rose-950 sm:text-lg">
+                  Traditional Theory-Only Journey
                 </h3>
               </div>
-              <ul className="space-y-3.5 text-sm text-rose-950/90">
-                {WITHOUT_NIGAPE.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            {/* With NIGAPE */}
-            <div className="rounded-none border-2 border-[#6d28d9]/40 bg-gradient-to-br from-[#faf8ff] to-[#ede5ff] p-6 shadow-[0_18px_46px_rgba(109,40,217,0.12)] sm:p-8">
-              <div className="mb-5 flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-none bg-[#6d28d9] text-white">
-                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="text-xl font-extrabold text-[#14122b]">
-                  With NIGAPE (Practical AI Advantage)
+            <div className="flex items-center gap-3 border-2 border-[#6d28d9]/40 bg-gradient-to-r from-[#faf8ff] to-[#ede5ff] px-5 py-4 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#6d28d9] text-white">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-extrabold tracking-wider text-[#6d28d9] uppercase">
+                  Path B • With NIGAPE
+                </p>
+                <h3 className="text-base font-extrabold text-[#14122b] sm:text-lg">
+                  Practical Career-First AI Journey
                 </h3>
               </div>
-              <ul className="space-y-3.5 text-sm font-medium text-[#14122b]">
-                {WITH_NIGAPE.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
+          </div>
+
+          {/* 4-Chapter Timeline */}
+          <div className="relative space-y-6">
+            {/* Center Vertical Spine (Desktop) */}
+            <div
+              className="pointer-events-none absolute bottom-4 left-1/2 top-4 hidden w-0.5 -translate-x-1/2 bg-gradient-to-b from-purple-200 via-[#7c3aed] to-purple-200 lg:block"
+              aria-hidden="true"
+            />
+
+            {STORY_CHAPTERS.map((item) => (
+              <div key={item.chapter} className="relative">
+                {/* Chapter Pill */}
+                <div className="mb-3 flex justify-center">
+                  <span className="relative z-10 inline-flex items-center gap-2 border border-purple-200 bg-white px-4 py-1.5 text-xs font-extrabold tracking-wide text-[#6d28d9] shadow-xs">
+                    <span className="bg-[#6d28d9] px-2 py-0.5 text-[10px] text-white uppercase">
+                      {item.chapter}
+                    </span>
+                    <span>{item.phase}</span>
+                  </span>
+                </div>
+
+                {/* Split Story Cards */}
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-10">
+                  {/* Traditional Path Card */}
+                  <article className="flex items-start gap-3.5 border border-rose-200/90 bg-rose-50/40 p-5 transition hover:border-rose-300">
+                    <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" aria-hidden="true" />
+                    <div>
+                      <h4 className="text-base font-extrabold text-rose-950">
+                        {item.traditional.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-rose-900/85 sm:text-sm">
+                        {item.traditional.text}
+                      </p>
+                    </div>
+                  </article>
+
+                  {/* NIGAPE Path Card */}
+                  <article className="flex items-start gap-3.5 border-2 border-[#6d28d9]/30 bg-gradient-to-br from-[#faf8ff] to-[#f3edff] p-5 shadow-sm transition hover:border-[#6d28d9]/60">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
+                    <div>
+                      <h4 className="text-base font-extrabold text-[#14122b]">
+                        {item.nigape.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-[#4b4866] sm:text-sm">
+                        {item.nigape.text}
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Story Takeaway CTA */}
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 border border-purple-200 bg-[#faf8ff] p-6 text-center sm:flex-row sm:text-left">
+            <div>
+              <p className="text-xs font-extrabold tracking-wider text-[#6d28d9] uppercase">
+                Your Choice Decides Your Outcome
+              </p>
+              <h3 className="mt-1 text-lg font-extrabold text-[#14122b] sm:text-xl">
+                Write your practical AI success story with NIGAPE mentorship.
+              </h3>
+            </div>
+            <Link
+              href="?enroll=1"
+              className="inline-flex shrink-0 items-center gap-2 bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110"
+            >
+              <span>Choose the NIGAPE Path</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
