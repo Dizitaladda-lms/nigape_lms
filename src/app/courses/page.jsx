@@ -522,11 +522,12 @@ export default function CoursesPage() {
             </div>
           </div>
           <div className="flex w-full justify-center lg:order-1">
-            <div className="w-full max-w-xs overflow-hidden rounded-none border border-purple-200 bg-white p-2 shadow-[0_20px_50px_rgba(109,40,217,0.14)] sm:max-w-sm md:max-w-md lg:max-w-lg">
-              <img loading="lazy"
-                src="/group/newgroup.jpeg"
-                alt="NIGAPE Team"
-                className="h-[220px] w-full rounded-none object-cover object-center sm:h-[360px] md:h-[440px]"
+            <div className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg">
+              <img
+                loading="lazy"
+                src="/Nigapepic/senior-ai-robot.png"
+                alt="NIGAPE Senior AI Robot"
+                className="h-[260px] w-full object-contain object-center mix-blend-multiply sm:h-[380px] md:h-[440px]"
               />
             </div>
           </div>
