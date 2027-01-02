@@ -435,7 +435,7 @@ export default async function DedicatedTrackProgramPage({ params }) {
       </section>
 
       {/* 4. WHAT HAPPENS IF YOU DON'T CHOOSE US (Sticky Scroll-Lock Visual Story) */}
-      <StoryComparisonSection />
+      <StoryComparisonSection trackId={program.trackId} />
 
       {/* 5. FULL COURSE DETAILS & STEP-BY-STEP ROADMAP */}
       <section id="roadmap" className="px-4 py-14 sm:px-6 sm:py-16">

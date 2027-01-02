@@ -17,6 +17,65 @@ import {
   XCircle,
 } from "lucide-react";
 
+const SCHOOLING_CHAPTERS = [
+  {
+    chapter: "Chapter 01",
+    shortLabel: "After School",
+    phase: "After School • Phone vs Creation",
+    image: "/Nigapepic/school-story-1.jpg",
+    traditional: {
+      title: "Scrolls Phone & Plays Games After School",
+      text: "Comes home from school and spends hours playing mobile games or scrolling reels with zero skill growth.",
+    },
+    nigape: {
+      title: "Learns to Build Games & AI Apps",
+      text: "Uses after-school hours at NIGAPE to build real AI apps, chatbots, and interactive games from scratch.",
+    },
+  },
+  {
+    chapter: "Chapter 02",
+    shortLabel: "Skills & Accent",
+    phase: "Schooling • Rote vs Real Skills",
+    image: "/Nigapepic/school-story-2.jpg",
+    traditional: {
+      title: "Only Textbook Memorization",
+      text: "Stuck in rote school memorization with stage fear and hesitation in English communication.",
+    },
+    nigape: {
+      title: "AI Mastery + American & British Accent",
+      text: "Masters Prompt Engineering, AI Agents, and fluent American & British accent communication early.",
+    },
+  },
+  {
+    chapter: "Chapter 03",
+    shortLabel: "After 12th",
+    phase: "After 12th • Confusion vs Mindset",
+    image: "/Nigapepic/school-story-3.jpg",
+    traditional: {
+      title: "Confused About Career After 12th",
+      text: "After Class 12th, struggles to decide which degree, field, or career path to choose.",
+    },
+    nigape: {
+      title: "Business & Startup Mindset Ready",
+      text: "Reaches Class 12th with a clear startup/business mindset, live AI portfolio, and investor-ready confidence.",
+    },
+  },
+  {
+    chapter: "Chapter 04",
+    shortLabel: "Outcome",
+    phase: "Future • Job Seeker vs Entrepreneur",
+    image: "/Nigapepic/school-story-4.jpg",
+    traditional: {
+      title: "Struggles for Basic Entry-Level Jobs",
+      text: "Depends on traditional degrees alone and faces intense competition just to land a first job.",
+    },
+    nigape: {
+      title: "Young Entrepreneur & Freelance Earner",
+      text: "Starts freelancing early, pitches investors, and builds AI companies under Vikshit Bharat 2047.",
+    },
+  },
+];
+
 const STORY_CHAPTERS = [
   {
     chapter: "Chapter 01",
@@ -76,7 +135,9 @@ const STORY_CHAPTERS = [
   },
 ];
 
-export default function StoryComparisonSection() {
+export default function StoryComparisonSection({ trackId = "" }) {
+  const chapters =
+    trackId === "skilling-with-schooling" ? SCHOOLING_CHAPTERS : STORY_CHAPTERS;
   const containerRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const prefersReducedMotion = useReducedMotion();
@@ -88,14 +149,14 @@ export default function StoryComparisonSection() {
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const nextIdx = Math.min(
-      STORY_CHAPTERS.length - 1,
-      Math.max(0, Math.floor(latest * STORY_CHAPTERS.length))
+      chapters.length - 1,
+      Math.max(0, Math.floor(latest * chapters.length))
     );
     setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
   });
 
-  const current = STORY_CHAPTERS[activeIdx] || STORY_CHAPTERS[0];
-  const progressPct = ((activeIdx + 1) / STORY_CHAPTERS.length) * 100;
+  const current = chapters[activeIdx] || chapters[0];
+  const progressPct = ((activeIdx + 1) / chapters.length) * 100;
 
   return (
     <section className="relative bg-white text-[#14122b]">
@@ -145,7 +206,7 @@ export default function StoryComparisonSection() {
             {/* 4 Level Stepper */}
             <div className="mx-auto mt-4 w-full max-w-3xl">
               <div className="grid grid-cols-4 gap-2">
-                {STORY_CHAPTERS.map((ch, idx) => {
+                {chapters.map((ch, idx) => {
                   const isActive = idx === activeIdx;
                   const isPast = idx < activeIdx;
                   return (
@@ -223,7 +284,7 @@ export default function StoryComparisonSection() {
                 {/* Bottom Action & Scroll Level Indicator */}
                 <div className="flex items-center justify-between pt-1">
                   <span className="text-xs font-bold tracking-wider text-purple-200 uppercase">
-                    Level {activeIdx + 1} of {STORY_CHAPTERS.length}
+                    Level {activeIdx + 1} of {chapters.length}
                   </span>
 
                   <Link
@@ -235,7 +296,7 @@ export default function StoryComparisonSection() {
                   </Link>
 
                   <span className="text-xs font-semibold text-slate-300">
-                    {activeIdx < STORY_CHAPTERS.length - 1
+                    {activeIdx < chapters.length - 1
                       ? "Scroll for next level ↓"
                       : "All levels explored ✓"}
                   </span>
@@ -264,7 +325,7 @@ export default function StoryComparisonSection() {
 
           {/* Mobile Chapter Tabs */}
           <div className="mb-4 grid grid-cols-4 gap-1.5">
-            {STORY_CHAPTERS.map((ch, idx) => {
+            {chapters.map((ch, idx) => {
               const isActive = idx === activeIdx;
               return (
                 <button
