@@ -198,7 +198,7 @@ export async function getBlogListing({
     const [items, count] = await Promise.all([
       prisma.blog.findMany({
         where,
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { updatedAt: "desc" }],
         skip,
         take: safeLimit,
         select: BLOG_CARD_SELECT,
@@ -216,9 +216,7 @@ export async function getBlogListing({
       },
     };
 
-    if (useCache) {
-      cacheStore.set(cacheKey, { timestamp: Date.now(), data: result });
-    }
+    cacheStore.set(cacheKey, { timestamp: Date.now(), data: result });
 
     return result;
   } catch (error) {
@@ -305,15 +303,11 @@ export const getBlogBySlug = cache(async function getBlogBySlug(slug) {
 });
 
 export const getBlogSidebarData = cache(async function getBlogSidebarData() {
-  if (isFresh(sidebarCache)) {
-    return sidebarCache.data;
-  }
-
   try {
     const [latestPosts, publishedPosts] = await Promise.all([
       prisma.blog.findMany({
         where: { published: true },
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { updatedAt: "desc" }],
         take: 4,
         select: {
           id: true,

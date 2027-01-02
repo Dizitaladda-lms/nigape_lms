@@ -48,7 +48,7 @@ export default async function BlogPage({ searchParams }) {
     search: searchQuery,
     category: currentCategory,
     limit: 18,
-    useCache: true,
+    useCache: false,
   });
 
   const blogs = data?.data || [];
