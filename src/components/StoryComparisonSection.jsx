@@ -25,11 +25,23 @@ const SCHOOLING_CHAPTERS = [
     image: "/Nigapepic/school-story-1.jpg",
     traditional: {
       title: "Scrolls Phone & Plays Games After School",
-      text: "Comes home from school and spends hours playing mobile games or scrolling reels with zero skill growth.",
+      points: [
+        "Spends 3–4 hours daily scrolling reels & mobile games",
+        "Zero practical digital or AI creation skills",
+        "Consumes apps built by others instead of creating",
+        "No mentor to channel curiosity into real tech",
+        "Wastes peak teenage learning years passively",
+      ],
     },
     nigape: {
       title: "Learns to Build Games & AI Apps",
-      text: "Uses after-school hours at NIGAPE to build real AI apps, chatbots, and interactive games from scratch.",
+      points: [
+        "Builds real AI apps, chatbots & mini-games after school",
+        "Hands-on Prompt Engineering & AI tool mastery",
+        "Guided by live AI mentors without disturbing school study",
+        "Turns screen time into a live tech project portfolio",
+        "Starts thinking like a young creator & innovator",
+      ],
     },
   },
   {
@@ -39,11 +51,23 @@ const SCHOOLING_CHAPTERS = [
     image: "/Nigapepic/school-story-2.jpg",
     traditional: {
       title: "Only Textbook Memorization",
-      text: "Stuck in rote school memorization with stage fear and hesitation in English communication.",
+      points: [
+        "Stuck in rote textbook memorization for exams only",
+        "Stage fear & hesitation while speaking English",
+        "Zero exposure to ChatGPT, LangFlow, or AI Agents",
+        "No real-world projects to show beyond report cards",
+        "Falls behind peers who learn future AI skills early",
+      ],
     },
     nigape: {
       title: "AI Mastery + American & British Accent",
-      text: "Masters Prompt Engineering, AI Agents, and fluent American & British accent communication early.",
+      points: [
+        "American & British accent training for global confidence",
+        "Masters LLMs, AI Agents, RAG & Vector Databases",
+        "Live presentations & investor-style pitching practice",
+        "Builds automation workflows & creative AI visuals",
+        "Develops leadership & team communication skills",
+      ],
     },
   },
   {
@@ -53,11 +77,23 @@ const SCHOOLING_CHAPTERS = [
     image: "/Nigapepic/school-story-3.jpg",
     traditional: {
       title: "Confused About Career After 12th",
-      text: "After Class 12th, struggles to decide which degree, field, or career path to choose.",
+      points: [
+        "Huge confusion after 12th about which career to pick",
+        "Follows the crowd into generic, outdated courses",
+        "No clarity on high-paying AI & tech opportunities",
+        "Zero freelance or business-building experience",
+        "Starts college from zero like everyone else",
+      ],
     },
     nigape: {
       title: "Business & Startup Mindset Ready",
-      text: "Reaches Class 12th with a clear startup/business mindset, live AI portfolio, and investor-ready confidence.",
+      points: [
+        "Clear tech & AI career roadmap ready before 12th ends",
+        "Strong startup & business mindset built over 20 stages",
+        "Live GitHub & AI product portfolio already published",
+        "Knows how to pitch ideas & solve real market problems",
+        "Enters college or business years ahead of peers",
+      ],
     },
   },
   {
@@ -67,11 +103,23 @@ const SCHOOLING_CHAPTERS = [
     image: "/Nigapepic/school-story-4.jpg",
     traditional: {
       title: "Struggles for Basic Entry-Level Jobs",
-      text: "Depends on traditional degrees alone and faces intense competition just to land a first job.",
+      points: [
+        "Depends only on degree marksheets for entry-level jobs",
+        "Faces intense competition with thousands of graduates",
+        "No independent income or freelancing confidence",
+        "Misses the AI wave while learning theory late",
+        "Waits years after college to start earning",
+      ],
     },
     nigape: {
       title: "Young Entrepreneur & Freelance Earner",
-      text: "Starts freelancing early, pitches investors, and builds AI companies under Vikshit Bharat 2047.",
+      points: [
+        "Freelancing & early earning started while still young",
+        "Confident in pitching investors & building a company",
+        "100% job-ready across Prompt, GenAI & Agentic AI domains",
+        "Verified NIGAPE certification & real project proof",
+        "Future-ready Young Entrepreneur (Vikshit Bharat 2047)",
+      ],
     },
   },
 ];
@@ -84,11 +132,23 @@ const STORY_CHAPTERS = [
     image: "/Nigapepic/story-ch1.jpg",
     traditional: {
       title: "Passive Recorded Videos",
-      text: "Starts watching 3-hour pre-recorded lectures alone. Doubts pile up with no mentor to ask.",
+      points: [
+        "Watches 3-hour pre-recorded videos alone",
+        "No live mentor to solve doubts immediately",
+        "Zero hands-on prompting or tool practice",
+        "Loses motivation within the first 2 weeks",
+        "No structured accountability or feedback",
+      ],
     },
     nigape: {
       title: "Live Mentor Kickoff & First AI Build",
-      text: "Joins live interactive sessions at GK2 / online and builds a working AI workflow on Day 1.",
+      points: [
+        "Interactive live classes at GK2 Delhi & online",
+        "Builds first working AI workflow on Day 1",
+        "Direct 1-on-1 doubt resolution with AI mentors",
+        "Structured corporate-style sprint roadmap",
+        "Surrounded by ambitious AI builders",
+      ],
     },
   },
   {
@@ -98,11 +158,23 @@ const STORY_CHAPTERS = [
     image: "/Nigapepic/story-ch2.jpg",
     traditional: {
       title: "Outdated Slides, Zero Production Tools",
-      text: "Stuck reading theory slides — never touches Agentic AI, RAG, LangChain, or Vector Databases.",
+      points: [
+        "Memorizes outdated theory slides & definitions",
+        "Never touches LangChain, RAG, or Vector DBs",
+        "No Multi-Agent or LangFlow automation practice",
+        "Zero exposure to real client problem statements",
+        "Cannot deploy a working AI app independently",
+      ],
     },
     nigape: {
       title: "Deployable AI Agents & RAG Systems",
-      text: "Ships live AI chatbots, multi-agent pipelines, and business automation projects reviewed by mentors.",
+      points: [
+        "Builds production AI chatbots & RAG pipelines",
+        "Hands-on with LangChain, OpenAI Swarm & LangFlow",
+        "Real-world business automation capstone projects",
+        "Live code & prompt reviews by industry experts",
+        "Masters 30+ modern Generative AI tools",
+      ],
     },
   },
   {
@@ -112,11 +184,23 @@ const STORY_CHAPTERS = [
     image: "/Nigapepic/story-ch3.jpg",
     traditional: {
       title: "Empty GitHub & Interview Fear",
-      text: "No real portfolio to show recruiters, and struggles with communication during client or job calls.",
+      points: [
+        "Blank GitHub & weak LinkedIn profile",
+        "Struggles to explain AI projects in interviews",
+        "No pitching or client communication practice",
+        "Generic resume ignored by AI hiring teams",
+        "Unsure how to price or land freelance gigs",
+      ],
     },
     nigape: {
       title: "Recruiter-Ready Portfolio & Pitching",
-      text: "Builds a verified GitHub + LinkedIn showcase with American & British accent and pitching practice.",
+      points: [
+        "Verified GitHub & LinkedIn project showcase",
+        "American & British accent & pitching mastery",
+        "Live mock interviews & presentation drills",
+        "Corporate internship & real sprint experience",
+        "Confident handling of clients & investors",
+      ],
     },
   },
   {
@@ -126,11 +210,23 @@ const STORY_CHAPTERS = [
     image: "/Nigapepic/story-ch4.jpg",
     traditional: {
       title: "Just Another PDF Certificate",
-      text: "Ends with a static PDF and still wonders which AI skills actually lead to jobs or freelance income.",
+      points: [
+        "Ends with a static PDF certificate only",
+        "Still confused about real AI job roles",
+        "Zero placement or startup launch support",
+        "No proof of real-world AI execution",
+        "Months wasted hunting for direction",
+      ],
     },
     nigape: {
       title: "Job, Freelance & Startup Ready",
-      text: "Walks into campus convocation with verified certification, placement guidance & earning confidence.",
+      points: [
+        "Campus convocation & verified ISO certification",
+        "Dedicated placement support & hiring referrals",
+        "Freelancing & independent AI earning launchpad",
+        "Business development & company building skills",
+        "Ready for high-growth AI careers across India",
+      ],
     },
   },
 ];
@@ -156,7 +252,6 @@ export default function StoryComparisonSection({ trackId = "" }) {
   });
 
   const current = chapters[activeIdx] || chapters[0];
-  const progressPct = ((activeIdx + 1) / chapters.length) * 100;
 
   return (
     <section className="relative bg-white text-[#14122b]">
@@ -190,7 +285,7 @@ export default function StoryComparisonSection({ trackId = "" }) {
             <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#0b0817]/95 via-[#0b0817]/65 to-transparent" />
           </div>
 
-          {/* TOP OVERLAY: Title + 4 Level Tabs + Progress Bar */}
+          {/* TOP OVERLAY: Clean Heading Only (No option tabs blocking visual) */}
           <div className="relative z-10 mx-auto w-full max-w-7xl px-6 text-center">
             <span className="inline-block rounded-none border border-rose-300/40 bg-rose-950/70 px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-rose-200 uppercase backdrop-blur-md">
               Make The Right Choice
@@ -202,38 +297,6 @@ export default function StoryComparisonSection({ trackId = "" }) {
             <p className="mx-auto mt-1 max-w-2xl text-xs text-slate-200 sm:text-sm">
               See the clear difference between traditional theory-only courses and NIGAPE&apos;s career-first AI training.
             </p>
-
-            {/* 4 Level Stepper */}
-            <div className="mx-auto mt-4 w-full max-w-3xl">
-              <div className="grid grid-cols-4 gap-2">
-                {chapters.map((ch, idx) => {
-                  const isActive = idx === activeIdx;
-                  const isPast = idx < activeIdx;
-                  return (
-                    <button
-                      key={ch.chapter}
-                      type="button"
-                      onClick={() => setActiveIdx(idx)}
-                      className={`rounded-none border px-3 py-2 text-xs font-extrabold backdrop-blur-md transition ${
-                        isActive
-                          ? "border-[#a855f7] bg-[#6d28d9] text-white shadow-[0_0_20px_rgba(124,58,237,0.5)]"
-                          : isPast
-                          ? "border-purple-400/50 bg-[#1e1b4b]/75 text-purple-200"
-                          : "border-white/20 bg-black/45 text-slate-300 hover:border-purple-400/60 hover:text-white"
-                      }`}
-                    >
-                      {ch.chapter} • {ch.shortLabel}
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="mt-2 h-1 w-full bg-white/15">
-                <div
-                  className="h-full bg-gradient-to-r from-[#a855f7] to-[#7c3aed] transition-all duration-300"
-                  style={{ width: `${progressPct}%` }}
-                />
-              </div>
-            </div>
           </div>
 
           {/* BOTTOM OVERLAY: Floating Comparison Cards aligned over Left & Right halves */}
@@ -247,37 +310,51 @@ export default function StoryComparisonSection({ trackId = "" }) {
                 transition={{ duration: 0.35, ease: "easeOut" }}
                 className="space-y-4"
               >
-                <div className="grid grid-cols-2 gap-8">
+                <div className="grid grid-cols-2 gap-6">
                   {/* Left Floating Card (Over Traditional Half) */}
-                  <article className="flex items-start gap-3.5 border border-rose-400/40 bg-[#1f0a14]/80 p-5 shadow-2xl backdrop-blur-md">
-                    <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
-                    <div>
-                      <p className="text-[11px] font-extrabold tracking-wider text-rose-300 uppercase">
-                        Without NIGAPE • {current.phase}
-                      </p>
-                      <h3 className="mt-1 text-lg font-extrabold text-white">
-                        {current.traditional.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-rose-100/90 sm:text-sm">
-                        {current.traditional.text}
-                      </p>
+                  <article className="border border-rose-400/40 bg-[#1f0a14]/82 p-5 shadow-2xl backdrop-blur-md">
+                    <div className="flex items-start gap-3">
+                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+                      <div>
+                        <p className="text-[11px] font-extrabold tracking-wider text-rose-300 uppercase">
+                          Without NIGAPE • {current.phase}
+                        </p>
+                        <h3 className="mt-0.5 text-lg font-extrabold text-white">
+                          {current.traditional.title}
+                        </h3>
+                      </div>
                     </div>
+                    <ul className="mt-3 space-y-1.5 text-xs text-rose-100/95">
+                      {current.traditional.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2">
+                          <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" aria-hidden="true" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </article>
 
                   {/* Right Floating Card (Over NIGAPE Half) */}
-                  <article className="flex items-start gap-3.5 border-2 border-[#a855f7]/70 bg-[#1a0b38]/85 p-5 shadow-[0_20px_50px_rgba(124,58,237,0.35)] backdrop-blur-md">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#c084fc]" aria-hidden="true" />
-                    <div>
-                      <p className="text-[11px] font-extrabold tracking-wider text-[#d8b4fe] uppercase">
-                        With NIGAPE • {current.phase}
-                      </p>
-                      <h3 className="mt-1 text-lg font-extrabold text-white">
-                        {current.nigape.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-purple-100/95 sm:text-sm">
-                        {current.nigape.text}
-                      </p>
+                  <article className="border-2 border-[#a855f7]/70 bg-[#1a0b38]/88 p-5 shadow-[0_20px_50px_rgba(124,58,237,0.35)] backdrop-blur-md">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#c084fc]" aria-hidden="true" />
+                      <div>
+                        <p className="text-[11px] font-extrabold tracking-wider text-[#d8b4fe] uppercase">
+                          With NIGAPE • {current.phase}
+                        </p>
+                        <h3 className="mt-0.5 text-lg font-extrabold text-white">
+                          {current.nigape.title}
+                        </h3>
+                      </div>
                     </div>
+                    <ul className="mt-3 space-y-1.5 text-xs font-medium text-purple-50">
+                      {current.nigape.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c084fc]" aria-hidden="true" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </article>
                 </div>
 
@@ -362,34 +439,48 @@ export default function StoryComparisonSection({ trackId = "" }) {
 
           {/* Mobile Comparison Cards */}
           <div className="space-y-3">
-            <article className="flex items-start gap-3 border border-rose-200 bg-rose-50/60 p-4">
-              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" aria-hidden="true" />
-              <div>
-                <p className="text-[10px] font-extrabold tracking-wider text-rose-700 uppercase">
-                  Without NIGAPE • {current.shortLabel}
-                </p>
-                <h3 className="text-sm font-extrabold text-rose-950">
-                  {current.traditional.title}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-rose-900/85">
-                  {current.traditional.text}
-                </p>
+            <article className="border border-rose-200 bg-rose-50/60 p-4">
+              <div className="flex items-start gap-2.5">
+                <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" aria-hidden="true" />
+                <div>
+                  <p className="text-[10px] font-extrabold tracking-wider text-rose-700 uppercase">
+                    Without NIGAPE • {current.shortLabel}
+                  </p>
+                  <h3 className="text-sm font-extrabold text-rose-950">
+                    {current.traditional.title}
+                  </h3>
+                </div>
               </div>
+              <ul className="mt-2.5 space-y-1.5 text-xs text-rose-900/90">
+                {current.traditional.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2">
+                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-500" aria-hidden="true" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
 
-            <article className="flex items-start gap-3 border-2 border-[#6d28d9]/40 bg-gradient-to-br from-[#faf8ff] to-[#ede5ff] p-4">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
-              <div>
-                <p className="text-[10px] font-extrabold tracking-wider text-[#6d28d9] uppercase">
-                  With NIGAPE • {current.shortLabel}
-                </p>
-                <h3 className="text-sm font-extrabold text-[#14122b]">
-                  {current.nigape.title}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#4b4866]">
-                  {current.nigape.text}
-                </p>
+            <article className="border-2 border-[#6d28d9]/40 bg-gradient-to-br from-[#faf8ff] to-[#ede5ff] p-4">
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
+                <div>
+                  <p className="text-[10px] font-extrabold tracking-wider text-[#6d28d9] uppercase">
+                    With NIGAPE • {current.shortLabel}
+                  </p>
+                  <h3 className="text-sm font-extrabold text-[#14122b]">
+                    {current.nigape.title}
+                  </h3>
+                </div>
               </div>
+              <ul className="mt-2.5 space-y-1.5 text-xs font-medium text-[#14122b]">
+                {current.nigape.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6d28d9]" aria-hidden="true" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
 
             <Link
