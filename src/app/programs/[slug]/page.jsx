@@ -44,6 +44,10 @@ export async function generateMetadata({ params }) {
   }
   const track = PROGRAM_TRACKS.find((t) => t.id === program.trackId);
   const meta = TRACK_META[program.trackId];
+  const whyChooseItems =
+    program.trackId === "skilling-with-schooling"
+      ? WHY_CHOOSE_SCHOOLING
+      : WHY_CHOOSE_ITEMS;
   const title = `${program.title} — ${track?.label || "NIGAPE"} | NIGAPE`;
   const description = `${program.title} (${program.timeFrame}) by NIGAPE for ${meta?.productFor || "AI Learners"}. Master ${program.content.slice(0, 4).join(", ")} with live projects, mentorship, and career support.`;
 
@@ -71,6 +75,39 @@ const HERO_TOOLS = [
   "Hugging Face",
   "Midjourney",
   "Power BI",
+];
+
+const WHY_CHOOSE_SCHOOLING = [
+  {
+    icon: GraduationCap,
+    title: "Skilling With Schooling (Class 6th–12th)",
+    desc: "Designed specifically for school students to master future-ready AI skills alongside regular school studies without academic disruption.",
+  },
+  {
+    icon: Layers,
+    title: "20-Stage Structured AI Mastery",
+    desc: "Step-by-step 3-month per stage progression covering Prompt Engineering, GenAI, AI Agents, RAG, and Vector Databases across all domains.",
+  },
+  {
+    icon: Users,
+    title: "American & British Accent Training",
+    desc: "Develop fluent spoken English, clear communication confidence, and stage presence early in your academic journey.",
+  },
+  {
+    icon: Rocket,
+    title: "Investor Pitching & Company Building",
+    desc: "Young Entrepreneur mindset — learn how to validate startup ideas, pitch to investors, and build real AI-powered companies.",
+  },
+  {
+    icon: Code2,
+    title: "Freelancing & Early Earning",
+    desc: "Convert practical AI automation and chatbot skills into real-world freelance projects and start earning while still in school.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Job & Future Ready (Vikshit Bharat 2047)",
+    desc: "Graduate school years ahead with a verified AI portfolio, real project experience, and complete career readiness.",
+  },
 ];
 
 const WHY_CHOOSE_ITEMS = [
@@ -154,6 +191,10 @@ export default async function DedicatedTrackProgramPage({ params }) {
 
   const track = PROGRAM_TRACKS.find((t) => t.id === program.trackId);
   const meta = TRACK_META[program.trackId];
+  const whyChooseItems =
+    program.trackId === "skilling-with-schooling"
+      ? WHY_CHOOSE_SCHOOLING
+      : WHY_CHOOSE_ITEMS;
 
   const courseSchema = {
     "@context": "https://schema.org",
@@ -298,7 +339,7 @@ export default async function DedicatedTrackProgramPage({ params }) {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {WHY_CHOOSE_ITEMS.map((item) => {
+            {whyChooseItems.map((item) => {
               const IconComp = item.icon;
               return (
                 <article
