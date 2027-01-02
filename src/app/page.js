@@ -290,103 +290,63 @@ const homeSchema = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is NIGAPE?",
-          "acceptedAnswer": { "@type": "Answer", "text": "NIGAPE is an India-first institute dedicated to Generative AI and Prompt Engineering with project-first training for students, graduates, and professionals." }
+          "name": "What is Generative AI and Prompt Engineering?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Generative AI creates text, images, code and more. Prompt Engineering is the skill of giving AI clear instructions to get accurate, useful results." }
         },
         {
           "@type": "Question",
-          "name": "What makes NIGAPE different from other AI institutes?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Our curriculum is focused on real Prompt Engineering workflows, GenAI tools, sprint projects, and career mentoring instead of only theoretical lectures." }
+          "name": "Can I learn Generative AI without coding?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can start with AI tools and prompting without coding. To build AI apps and agents later, you will need Python." }
         },
         {
           "@type": "Question",
-          "name": "What kind of projects will I build?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You will build GenAI assistants, prompt libraries, automation workflows, chatbots, and domain projects relevant to real business use-cases." }
+          "name": "Will AI take my job?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AI is changing how many tasks are done. Learning to use it well, along with your own domain knowledge, helps you stay relevant." }
         },
         {
           "@type": "Question",
-          "name": "Are classes available online or offline?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. NIGAPE offers hybrid learning options, so you can attend from our Delhi campus or join live online cohorts depending on the course format." }
+          "name": "What are the salary and career opportunities after learning Generative AI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You can explore roles such as AI Engineer, GenAI Developer, AI Content Specialist and Automation Specialist. Pay varies with role, skills and experience. As a reference, AmbitionBox figures reported in October 2026 show ₹10.4–11.5 lakh a year for AI Engineers with 1–3 years’ experience, while the Prompt Engineer average is ₹6.3 lakh. These are market figures, not guaranteed salaries." }
         },
         {
           "@type": "Question",
-          "name": "Will I receive a certificate after completing the course?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Students receive a NIGAPE course completion certificate after successfully finishing the program requirements, projects, and assessments where applicable." }
+          "name": "Is Prompt Engineering alone enough to get a job?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is a useful skill, but it works best with domain knowledge or technical skills such as Python, APIs and model evaluation." }
         },
         {
           "@type": "Question",
-          "name": "Can non-technical students learn Generative AI here?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. We have beginner-friendly programs designed for school students, college learners, business professionals, and career switchers with little or no technical background." }
+          "name": "I am a fresher or from a non-IT background. Where should I start?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Begin with AI basics and prompting, then build small projects related to your field. Add Python if you want a technical role." }
         },
         {
           "@type": "Question",
-          "name": "Will I build a portfolio during training?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our project-first structure helps students create portfolio-ready AI projects, prompt workflows, automation use-cases, and practical assignments that can be showcased to recruiters." }
+          "name": "I watch free tutorials but still can't build anything. What should I do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Move from watching to building. Structured projects, feedback and a portfolio help you show what you can do." }
         },
         {
           "@type": "Question",
-          "name": "Do you provide weekend or flexible learning support?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Selected programs include flexible schedules, revision sessions, and guided support to help students and working professionals stay consistent with their learning." }
+          "name": "Which AI tools should a beginner learn?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Start with an assistant such as ChatGPT or Gemini. Then explore tools such as Microsoft Copilot, Zapier and LangChain based on your goals." }
         },
         {
           "@type": "Question",
-          "name": "Are the courses suitable for college students?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. NIGAPE courses are suitable for college students who want to build practical AI skills, strengthen their resumes, and start creating portfolio-ready projects early in their careers." }
+          "name": "What are LLMs, RAG and AI Agents?",
+          "acceptedAnswer": { "@type": "Answer", "text": "An LLM understands and generates text. RAG supplies it with information retrieved from your documents, and AI agents use models and tools to complete multi-step tasks." }
         },
         {
           "@type": "Question",
-          "name": "What kind of career roles can these courses help with?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Our training can support roles related to Prompt Engineering, AI operations, AI automation, GenAI project work, AI-assisted marketing, chatbot building, and other practical AI-focused opportunities." }
+          "name": "Which NIGAPE course is right for me?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Choose AI Literacy (1.5 months) for basics, GenAI for Professionals (4 months) for work use, Advanced GenAI (20 weeks) for technical depth, or the 12-month Diploma for a complete path." }
         },
         {
           "@type": "Question",
-          "name": "Who can join NIGAPE courses?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Anyone from Class 12 students to working professionals and career switchers can join. We provide beginner and advanced tracks, with coding support where needed." }
+          "name": "Does NIGAPE provide placement support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "NIGAPE offers placement assistance, resume guidance, interview preparation, live projects and an in-house internship." }
         },
         {
           "@type": "Question",
-          "name": "Do I need coding experience to start?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. We have beginner-friendly pathways and guided labs for non-coders, plus advanced tracks for technical learners." }
-        },
-        {
-          "@type": "Question",
-          "name": "Will I get placement support after the course?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. We provide resume refinement, mock interviews, project reviews, and role guidance for opportunities across India and remote teams." }
-        },
-        {
-          "@type": "Question",
-          "name": "How long do NIGAPE courses usually last?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Course duration depends on the program. We offer short AI literacy courses, medium-duration professional certifications, and longer diploma programs for deeper career preparation." }
-        },
-        {
-          "@type": "Question",
-          "name": "Do the courses include live mentorship?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most NIGAPE programs include live mentor support, doubt sessions, feedback reviews, and guided assistance on assignments and portfolio work." }
-        },
-        {
-          "@type": "Question",
-          "name": "What tools and platforms will I learn during the course?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Depending on the course, you may work with prompting frameworks, LLM tools, chatbot builders, automation platforms, Python workflows, and real-world AI productivity tools." }
-        },
-        {
-          "@type": "Question",
-          "name": "Is NIGAPE suitable for career switchers?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Many of our learners come from non-AI backgrounds and use NIGAPE to move into Prompt Engineering, AI operations, automation, and AI-assisted business roles." }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need my own laptop for the course?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. For most programs, students are expected to have access to a laptop so they can attend sessions, practice assignments, build projects, and work with AI tools independently." }
-        },
-        {
-          "@type": "Question",
-          "name": "Can working professionals join without leaving their job?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Many working professionals join our programs alongside their jobs through scheduled live sessions, guided assignments, and flexible learning support depending on the course." }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I choose the right NIGAPE course for my level?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You can choose based on your background, goals, and current experience. Beginners can start with AI literacy or foundational programs, while advanced learners can join professional or diploma tracks for deeper specialization." }
+          "name": "How do I enroll, and can I study online?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Apply online or call +91 74281 14918 for fees and batch timings. Online and offline options depend on the course." }
         }
       ]
     }
